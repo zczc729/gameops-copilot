@@ -1,0 +1,36 @@
+# GameOps Copilot 6-1B-8B -- COMPLETE REPLACEMENT PROPOSAL ONLY
+# Audited: 2026-11-04 Asia/Seoul, PostgreSQL 16.14.
+# Template only; not automatically mounted or installed by Compose.
+# Current Runbook: ../../docs/READER_AUTH_6-1G-R2.md
+# The 2026-11-04 preparation record is historical; verify each target separately.
+# Replace the entire active HBA only during a separately authorized change.
+# Appending this below the existing trust rules does not secure those paths.
+# No include directives, passwords, IP literals, or trust exceptions.
+# TCP ADDRESS "all" covers IPv4 and IPv6; this is NOT a network allowlist.
+
+# TYPE  DATABASE     USER                  ADDRESS  METHOD
+
+# 1-2. Unix socket: Reader may authenticate only to gameops.
+local   gameops      gameops_sql_reader             scram-sha-256
+local   all          gameops_sql_reader             reject
+
+# 3-4. TCP, including loopback and Docker-forwarded host connections.
+# Put the gameops allow before the Reader catch-all deny.
+host    gameops      gameops_sql_reader    all      scram-sha-256
+host    all          gameops_sql_reader    all      reject
+
+# 5-6. Exact admin role: preserve postgres maintenance, gameops, and
+# dynamically named gameops_test_*/gameops_verify_* database connections.
+# No +role membership matching and no general all-user SCRAM fallback.
+local   all          gameops_admin                  scram-sha-256
+host    all          gameops_admin         all      scram-sha-256
+
+# 7-8. DATABASE "all" does not match physical replication connections.
+# No replication consumers/slots/subscriptions/publications were observed.
+# Any future physical replication or pg_basebackup needs a separate review.
+local   replication  all                            reject
+host    replication  all                   all      reject
+
+# 9-10. Deny other roles on both socket and TCP paths.
+local   all          all                            reject
+host    all          all                   all      reject

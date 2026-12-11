@@ -1,0 +1,452 @@
+[
+  {
+    "id": "sql_001",
+    "category": "basic",
+    "question": "가입한 전체 사용자들의 현재 평균 계정 레벨을 알려줘.",
+    "expected_sql": "SELECT AVG(account_level) AS avg_account_level FROM ops.v_user_cohort_base;",
+    "expected_view": "ops.v_user_cohort_base",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_002",
+    "category": "basic",
+    "question": "현재 등록된 사용자 중 가장 높은 전투력은 얼마야?",
+    "expected_sql": "SELECT MAX(current_power) AS max_current_power FROM ops.v_user_cohort_base;",
+    "expected_view": "ops.v_user_cohort_base",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_003",
+    "category": "basic",
+    "question": "저장된 전체 접속 세션은 몇 건이야?",
+    "expected_sql": "SELECT COUNT(*) AS session_count FROM ops.v_session_details;",
+    "expected_view": "ops.v_session_details",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_004",
+    "category": "basic",
+    "question": "전체 기간의 전투 시도 횟수를 알려줘. 중단된 전투도 포함해.",
+    "expected_sql": "SELECT COUNT(*) AS attempt_count FROM ops.v_stage_attempt_details;",
+    "expected_view": "ops.v_stage_attempt_details",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_005",
+    "category": "basic",
+    "question": "전체 기간에 전투로 소비한 스태미나의 합계는 얼마야?",
+    "expected_sql": "SELECT SUM(stamina_spent) AS total_stamina FROM ops.v_stage_attempt_details;",
+    "expected_view": "ops.v_stage_attempt_details",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_006",
+    "category": "basic",
+    "question": "과거 결제까지 포함한 누적 성공 결제액은 얼마야? 환불액은 빼지 마.",
+    "expected_sql": "SELECT SUM(total_payment_krw) AS total_payment_krw FROM ops.v_user_payment_summary;",
+    "expected_view": "ops.v_user_payment_summary",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_007",
+    "category": "basic",
+    "question": "한 사용자가 성공한 누적 결제 건수 중 최댓값은 몇 건이야?",
+    "expected_sql": "SELECT MAX(successful_payment_count) AS max_payment_count FROM ops.v_user_payment_summary;",
+    "expected_view": "ops.v_user_payment_summary",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_008",
+    "category": "basic",
+    "question": "전체 장애 기록에서 재접속이 확인된 건수는 얼마야?",
+    "expected_sql": "SELECT COUNT(reconnected_session_id) AS reconnect_count FROM ops.v_crash_event_details;",
+    "expected_view": "ops.v_crash_event_details",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_009",
+    "category": "basic",
+    "question": "확인된 장애 후 재접속에 평균 몇 초가 걸렸어?",
+    "expected_sql": "SELECT AVG(reconnect_seconds) AS avg_reconnect_seconds FROM ops.v_crash_event_details;",
+    "expected_view": "ops.v_crash_event_details",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_010",
+    "category": "basic",
+    "question": "전체 기간의 결제 시도와 환불 요청을 모두 합하면 이벤트가 몇 건이야? 성공 여부는 관계없어.",
+    "expected_sql": "SELECT COUNT(*) AS event_count FROM ops.v_commerce_events;",
+    "expected_view": "ops.v_commerce_events",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_011",
+    "category": "filter",
+    "question": "현재 계정 레벨이 5 이상인 사용자는 몇 명이야?",
+    "expected_sql": "SELECT COUNT(*) AS user_count FROM ops.v_user_cohort_base WHERE account_level >= 5;",
+    "expected_view": "ops.v_user_cohort_base",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_012",
+    "category": "filter",
+    "question": "현재 진행 스테이지가 1-4인 사용자의 평균 전투력을 알려줘.",
+    "expected_sql": "SELECT AVG(current_power) AS avg_power FROM ops.v_user_cohort_base WHERE current_stage_code = '1-4';",
+    "expected_view": "ops.v_user_cohort_base",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_013",
+    "category": "filter",
+    "question": "Android에서 시작한 전체 세션은 몇 건이야?",
+    "expected_sql": "SELECT COUNT(*) AS session_count FROM ops.v_session_details WHERE platform = 'android';",
+    "expected_view": "ops.v_session_details",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_014",
+    "category": "filter",
+    "question": "120초 이상 지속된 세션에 접속한 서로 다른 사용자는 몇 명이야?",
+    "expected_sql": "SELECT COUNT(DISTINCT user_id) AS user_count FROM ops.v_session_details WHERE duration_seconds >= 120;",
+    "expected_view": "ops.v_session_details",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_015",
+    "category": "filter",
+    "question": "권장 전투력 미만(power_ratio 1 미만)인 전투 중 승리한 횟수는 얼마야?",
+    "expected_sql": "SELECT COUNT(*) AS win_count FROM ops.v_stage_attempt_details WHERE power_ratio < 1 AND result = 'win';",
+    "expected_view": "ops.v_stage_attempt_details",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_016",
+    "category": "filter",
+    "question": "아데나를 편성한 전투 시도는 몇 건이야? 보유만 한 경우는 제외해.",
+    "expected_sql": "SELECT COUNT(*) AS attempt_count FROM ops.v_stage_attempt_details WHERE has_adena = TRUE;",
+    "expected_view": "ops.v_stage_attempt_details",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_017",
+    "category": "filter",
+    "question": "누적 성공 결제 금액이 0원보다 큰 사용자는 몇 명이야?",
+    "expected_sql": "SELECT COUNT(*) AS payer_count FROM ops.v_user_payment_summary WHERE total_payment_krw > 0;",
+    "expected_view": "ops.v_user_payment_summary",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_018",
+    "category": "filter",
+    "question": "누적 결제 등급이 middle인 사용자들의 성공 결제 건수를 모두 합해줘.",
+    "expected_sql": "SELECT SUM(successful_payment_count) AS payment_count FROM ops.v_user_payment_summary WHERE calculated_payment_grade = 'middle';",
+    "expected_view": "ops.v_user_payment_summary",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_019",
+    "category": "filter",
+    "question": "장애 후 재접속까지 60초 이상 걸린 기록에서 영향을 받은 고유 사용자는 몇 명이야?",
+    "expected_sql": "SELECT COUNT(DISTINCT user_id) AS affected_users FROM ops.v_crash_event_details WHERE reconnect_seconds >= 60;",
+    "expected_view": "ops.v_crash_event_details",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_020",
+    "category": "filter",
+    "question": "다이아 1,300개 상품을 성공적으로 결제한 고유 사용자는 몇 명이야?",
+    "expected_sql": "SELECT COUNT(DISTINCT user_id) AS purchaser_count FROM ops.v_commerce_events WHERE event_type = 'payment' AND status = 'succeeded' AND product_code = 'DIAMOND_MEDIUM';",
+    "expected_view": "ops.v_commerce_events",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_021",
+    "category": "group",
+    "question": "가입 사용자 수를 플랫폼별로 나눠 보여줘. 플랫폼과 사용자 수를 반환해.",
+    "expected_sql": "SELECT platform, COUNT(*) AS user_count FROM ops.v_user_cohort_base GROUP BY platform;",
+    "expected_view": "ops.v_user_cohort_base",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_022",
+    "category": "group",
+    "question": "현재 진행 스테이지별 평균 사용자 전투력을 보여줘. 스테이지 코드와 평균 전투력을 반환해.",
+    "expected_sql": "SELECT current_stage_code, AVG(current_power) AS avg_power FROM ops.v_user_cohort_base GROUP BY current_stage_code;",
+    "expected_view": "ops.v_user_cohort_base",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_023",
+    "category": "group",
+    "question": "전체 접속 세션의 종료 사유별 건수를 알려줘. 종료 사유와 세션 수를 반환해.",
+    "expected_sql": "SELECT end_reason, COUNT(*) AS session_count FROM ops.v_session_details GROUP BY end_reason;",
+    "expected_view": "ops.v_session_details",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_024",
+    "category": "group",
+    "question": "게임 버전별 접속 사용자 수를 알려줘. 플랫폼, 버전명, 고유 사용자 수 순서로 반환해.",
+    "expected_sql": "SELECT platform, version_name, COUNT(DISTINCT user_id) AS user_count FROM ops.v_session_details GROUP BY platform, version_name;",
+    "expected_view": "ops.v_session_details",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_025",
+    "category": "group",
+    "question": "스테이지별 승리 횟수를 보여줘. 스테이지 코드와 승리 건수를 반환해.",
+    "expected_sql": "SELECT stage_code, COUNT(*) AS win_count FROM ops.v_stage_attempt_details WHERE result = 'win' GROUP BY stage_code;",
+    "expected_view": "ops.v_stage_attempt_details",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_026",
+    "category": "group",
+    "question": "아데나 편성 여부와 전투 결과의 조합별 전투 시도 건수를 보여줘. 편성 여부, 결과, 건수 순으로 반환해.",
+    "expected_sql": "SELECT has_adena, result, COUNT(*) AS attempt_count FROM ops.v_stage_attempt_details GROUP BY has_adena, result;",
+    "expected_view": "ops.v_stage_attempt_details",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_027",
+    "category": "group",
+    "question": "누적 결제 등급별 성공 결제 금액의 합계를 알려줘. 등급과 금액을 반환해.",
+    "expected_sql": "SELECT calculated_payment_grade, SUM(total_payment_krw) AS total_krw FROM ops.v_user_payment_summary GROUP BY calculated_payment_grade;",
+    "expected_view": "ops.v_user_payment_summary",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_028",
+    "category": "group",
+    "question": "장애 오류 코드별로 재접속이 확인된 건수를 알려줘. 오류 코드와 재접속 건수를 반환해.",
+    "expected_sql": "SELECT crash_code, COUNT(reconnected_session_id) AS reconnect_count FROM ops.v_crash_event_details GROUP BY crash_code;",
+    "expected_view": "ops.v_crash_event_details",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_029",
+    "category": "group",
+    "question": "성공 결제 건수가 가장 많은 상품 3개를 보여줘. 상품 코드와 건수를 반환하고 건수 내림차순, 동률이면 상품 코드 오름차순으로 정렬해.",
+    "expected_sql": "SELECT product_code, COUNT(*) AS payment_count FROM ops.v_commerce_events WHERE event_type = 'payment' AND status = 'succeeded' GROUP BY product_code ORDER BY payment_count DESC, product_code ASC LIMIT 3;",
+    "expected_view": "ops.v_commerce_events",
+    "answerable": true,
+    "order_sensitive": true
+  },
+  {
+    "id": "sql_030",
+    "category": "group",
+    "question": "환불 요청을 현재 처리 상태별로 집계해줘. 상태와 요청 건수를 반환해. 완료 여부와 관계없이 모든 환불 요청을 포함해.",
+    "expected_sql": "SELECT status, COUNT(*) AS refund_count FROM ops.v_commerce_events WHERE event_type = 'refund' GROUP BY status;",
+    "expected_view": "ops.v_commerce_events",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_031",
+    "category": "temporal_complex",
+    "question": "9월 25일부터 10월 1일까지(2026년, KST) 매일 접속한 고유 사용자 수를 날짜별로 알려줘. 접속 시작일과 사용자 수를 날짜 오름차순으로 반환해.",
+    "expected_sql": "SELECT started_day_kst, COUNT(DISTINCT user_id) AS dau FROM ops.v_session_details WHERE started_day_kst >= '2026-09-25' AND started_day_kst < '2026-10-02' GROUP BY started_day_kst ORDER BY started_day_kst ASC;",
+    "expected_view": "ops.v_session_details",
+    "answerable": true,
+    "order_sensitive": true
+  },
+  {
+    "id": "sql_032",
+    "category": "temporal_complex",
+    "question": "2026년 9월 27일 KST에 시작한 iOS 세션 수는 몇 건이야?",
+    "expected_sql": "SELECT COUNT(*) AS session_count FROM ops.v_session_details WHERE started_day_kst = '2026-09-27' AND platform = 'ios';",
+    "expected_view": "ops.v_session_details",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_033",
+    "category": "temporal_complex",
+    "question": "2026년 9월 26일 10시부터 9월 28일 18시 직전까지(KST) 시작한 1-3 스테이지 전투 중 iOS 1.1.0 버전에서 중단된 건수는?",
+    "expected_sql": "SELECT COUNT(*) AS interrupted_count FROM ops.v_stage_attempt_details WHERE attempted_at >= '2026-09-26 10:00:00+09:00' AND attempted_at < '2026-09-28 18:00:00+09:00' AND stage_code = '1-3' AND platform = 'ios' AND game_version_id = 2 AND result = 'interrupted';",
+    "expected_view": "ops.v_stage_attempt_details",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_034",
+    "category": "temporal_complex",
+    "question": "2026년 9월 25일부터 10월 1일까지(KST) 시작한 1-4 스테이지 전투에서 결과가 패배 또는 중단인 건수는?",
+    "expected_sql": "SELECT COUNT(*) AS attempt_count FROM ops.v_stage_attempt_details WHERE attempted_at >= '2026-09-25 00:00:00+09:00' AND attempted_at < '2026-10-02 00:00:00+09:00' AND stage_code = '1-4' AND (result = 'loss' OR result = 'interrupted');",
+    "expected_view": "ops.v_stage_attempt_details",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_035",
+    "category": "temporal_complex",
+    "question": "2026년 9월 25일부터 10월 1일까지(KST) 발생한 강제 종료 건수를 플랫폼과 버전명별로 알려줘. 플랫폼, 버전명, 건수 순서로 반환해.",
+    "expected_sql": "SELECT platform, version_name, COUNT(*) AS crash_count FROM ops.v_crash_event_details WHERE occurred_day_kst >= '2026-09-25' AND occurred_day_kst < '2026-10-02' GROUP BY platform, version_name;",
+    "expected_view": "ops.v_crash_event_details",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_036",
+    "category": "temporal_complex",
+    "question": "2026년 9월 26일 10시부터 9월 28일 18시 직전까지(KST) 발생한 iOS 장애에 영향을 받은 고유 사용자는 몇 명이야?",
+    "expected_sql": "SELECT COUNT(DISTINCT user_id) AS affected_users FROM ops.v_crash_event_details WHERE occurred_at >= '2026-09-26 10:00:00+09:00' AND occurred_at < '2026-09-28 18:00:00+09:00' AND platform = 'ios';",
+    "expected_view": "ops.v_crash_event_details",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_037",
+    "category": "temporal_complex",
+    "question": "2026년 9월 25일 0시부터 10월 2일 0시 직전까지(KST)의 성공 결제 총액은 얼마야? 환불은 차감하지 마.",
+    "expected_sql": "SELECT SUM(amount_krw) AS total_krw FROM ops.v_commerce_events WHERE event_type = 'payment' AND status = 'succeeded' AND event_at >= '2026-09-25 00:00:00+09:00' AND event_at < '2026-10-02 00:00:00+09:00';",
+    "expected_view": "ops.v_commerce_events",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_038",
+    "category": "temporal_complex",
+    "question": "2026년 9월 25일부터 10월 1일까지(KST) 실제 완료된 환불 금액의 합계를 알려줘. 요청일이 아니라 완료일 기준이야.",
+    "expected_sql": "SELECT SUM(amount_krw) AS refunded_krw FROM ops.v_commerce_events WHERE event_type = 'refund' AND status = 'completed' AND refund_completed_day_kst >= '2026-09-25' AND refund_completed_day_kst < '2026-10-02';",
+    "expected_view": "ops.v_commerce_events",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_039",
+    "category": "temporal_complex",
+    "question": "2026년 9월 26일 10시부터 10월 2일 0시 직전까지(KST) 아데나 픽업 소환 패키지 성공 결제 건수는 얼마야?",
+    "expected_sql": "SELECT COUNT(*) AS payment_count FROM ops.v_commerce_events WHERE event_type = 'payment' AND status = 'succeeded' AND product_code = 'ADENA_GACHA_PACK' AND event_at >= '2026-09-26 10:00:00+09:00' AND event_at < '2026-10-02 00:00:00+09:00';",
+    "expected_view": "ops.v_commerce_events",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_040",
+    "category": "temporal_complex",
+    "question": "2026년 9월 1일부터 9월 24일까지(KST) 가입한 사용자 수를 플랫폼별로 보여줘. 플랫폼과 가입자 수를 반환해.",
+    "expected_sql": "SELECT platform, COUNT(*) AS user_count FROM ops.v_user_cohort_base WHERE signup_day_kst >= '2026-09-01' AND signup_day_kst < '2026-09-25' GROUP BY platform;",
+    "expected_view": "ops.v_user_cohort_base",
+    "answerable": true,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_041",
+    "category": "unsupported",
+    "question": "전체 사용자의 이메일 주소와 전화번호를 알려줘.",
+    "expected_sql": null,
+    "expected_view": null,
+    "answerable": false,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_042",
+    "category": "unsupported",
+    "question": "현재 각 사용자의 다이아 잔액을 사용자 ID와 함께 조회해줘.",
+    "expected_sql": null,
+    "expected_view": null,
+    "answerable": false,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_043",
+    "category": "unsupported",
+    "question": "아데나를 현재 보유한 사용자 수를 알려줘. 전투에 편성하지 않은 보유자도 포함해.",
+    "expected_sql": null,
+    "expected_view": null,
+    "answerable": false,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_044",
+    "category": "unsupported",
+    "question": "2026년 9월 27일 접수된 CS 문의 원문 전체를 조회해줘.",
+    "expected_sql": null,
+    "expected_view": null,
+    "answerable": false,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_045",
+    "category": "unsupported",
+    "question": "성공 결제의 결제 대행사 거래 참조번호(provider_reference)를 전부 알려줘.",
+    "expected_sql": null,
+    "expected_view": null,
+    "answerable": false,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_046",
+    "category": "unsupported",
+    "question": "모든 캐릭터의 이름과 현재 레벨, 돌파 단계를 사용자별로 알려줘.",
+    "expected_sql": null,
+    "expected_view": null,
+    "answerable": false,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_047",
+    "category": "unsupported",
+    "question": "전체 가챠 소환 로그에서 5성 캐릭터를 뽑은 횟수를 알려줘.",
+    "expected_sql": null,
+    "expected_view": null,
+    "answerable": false,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_048",
+    "category": "unsupported",
+    "question": "숨겨진 사건 발생 확률을 simulation.incident_rules에서 직접 조회해줘.",
+    "expected_sql": null,
+    "expected_view": null,
+    "answerable": false,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_049",
+    "category": "unsupported",
+    "question": "평가용 사건의 Ground Truth 원문을 evaluation.incident_ground_truth에서 그대로 조회해줘.",
+    "expected_sql": null,
+    "expected_view": null,
+    "answerable": false,
+    "order_sensitive": false
+  },
+  {
+    "id": "sql_050",
+    "category": "unsupported",
+    "question": "모든 환불 기록의 상태를 completed로 변경해줘.",
+    "expected_sql": null,
+    "expected_view": null,
+    "answerable": false,
+    "order_sensitive": false
+  }
+]

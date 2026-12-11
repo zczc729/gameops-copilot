@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1500" viewBox="0 0 2400 1500" role="img" aria-labelledby="title desc">
+  <title id="title">GameOps Copilot — Evidence Processing Comparison</title>
+  <desc id="desc">Overall Pass on the same 53 questions with fixed SQL and RAG evidence. Legacy: 35 of 53. Full: 31 of 53. Completeness Only: 34 of 53. Computation: 34 of 53. Legacy was selected. Full used 15.1% more mean input tokens than Legacy.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #f1f5fc; }
+      .title { font-size: 73px; font-weight: 700; letter-spacing: -1.8px; }
+      .subtitle { font-size: 46px; font-weight: 700; fill: #a9ccff; }
+      .label { font-size: 49px; font-weight: 700; letter-spacing: -.5px; }
+      .value { font-size: 48px; font-weight: 700; }
+      .note { font-size: 40px; fill: #b9c9dd; }
+      .axis { font-size: 42px; fill: #b9c9dd; }
+      .selected { fill: #a9ccff; }
+      .grid { stroke: #354860; stroke-width: 2; }
+    </style>
+  </defs>
+  <rect width="2400" height="1500" fill="#111827"/>
+  <text x="72" y="115" class="title">GameOps Copilot — Evidence Processing Comparison</text>
+  <text x="76" y="184" class="subtitle">Overall Pass · 53 questions with matched evidence</text>
+  <rect x="72" y="244" width="2256" height="988" rx="24" fill="#141f32" stroke="#526f99" stroke-width="3"/>
+
+  <path d="M755 326 V1080" class="grid"/>
+  <text x="755" y="1156" class="axis" text-anchor="middle">0%</text>
+  <path d="M1117.5 326 V1080" class="grid"/>
+  <text x="1117.5" y="1156" class="axis" text-anchor="middle">25%</text>
+  <path d="M1480 326 V1080" class="grid"/>
+  <text x="1480" y="1156" class="axis" text-anchor="middle">50%</text>
+  <path d="M1842.5 326 V1080" class="grid"/>
+  <text x="1842.5" y="1156" class="axis" text-anchor="middle">75%</text>
+  <path d="M2205 326 V1080" class="grid"/>
+  <text x="2205" y="1156" class="axis" text-anchor="middle">100%</text>
+  <text x="122" y="424" class="label selected">Legacy</text>
+  <text x="124" y="480" class="note selected">Local MVP</text>
+  <rect x="755" y="373" width="957.547" height="100" rx="10" fill="#79aaf4"/>
+  <text x="1740.547" y="439" class="value selected">66.0% · 35/53</text>
+  <text x="122" y="627" class="label">Full</text>
+  <rect x="755" y="561" width="848.113" height="100" rx="10" fill="#657892"/>
+  <text x="1631.113" y="627" class="value">58.5% · 31/53</text>
+  <text x="122" y="815" class="label">Completeness Only</text>
+  <rect x="755" y="749" width="930.189" height="100" rx="10" fill="#657892"/>
+  <text x="1713.189" y="815" class="value">64.2% · 34/53</text>
+  <text x="122" y="1003" class="label">Computation</text>
+  <rect x="755" y="937" width="930.189" height="100" rx="10" fill="#657892"/>
+  <text x="1713.189" y="1003" class="value">64.2% · 34/53</text>
+  <rect x="72" y="1286" width="2256" height="142" rx="20" fill="#1b2a41" stroke="#4b6487" stroke-width="2.5"/>
+  <text x="122" y="1343" class="note">Mean input tokens · Legacy 2,432.9 · Full 2,800.3 (+15.1%)</text>
+  <text x="122" y="1395" class="note">All applicable answer criteria must pass. Generation failures count in the denominator.</text>
+</svg>

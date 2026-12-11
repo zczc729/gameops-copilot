@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1500" viewBox="0 0 2400 1500" role="img" aria-labelledby="title description">
+  <title id="title">GameOps Copilot — RAG Retrieval Pipeline</title>
+  <desc id="description">Local MVP. During FastAPI worker startup, a dedicated read-only RAG Reader loads all rows of ops.v_rag_knowledge_documents from PostgreSQL 16 in Docker. Each complete row becomes one document. Its title and content form the retrieval text. BAAI/bge-m3 encodes that text into normalized NumPy vectors. The recorded operating corpus has six documents and a 6 by 1024 vector array. RAG Search Service retains the documents, vectors, embedding model, and reranker in memory across requests. Both models are initialized on PyTorch MPS. When a route reaches the RAG node, the question is either the original question for RAG or a decomposed RAG question for Both. The service uses BGE-M3 to encode a normalized query vector, scores the document vectors by NumPy dot product, and selects the top three candidates. The Qwen/Qwen3-Reranker-0.6B CrossEncoder reranks the same three candidates using the query and each candidate's title and content. The RAG node stores the reranked documents and formatted evidence as rag_documents and rag_evidence. The graph continues to the Answer Node, which prepares context from the ranked documents.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #f1f5fc; }
+      .title { font-size: 76px; font-weight: 700; letter-spacing: -1.8px; }
+      .subtitle { font-size: 47px; font-weight: 700; fill: #a9ccff; }
+      .section { font-size: 46px; font-weight: 700; }
+      .node { font-size: 47px; font-weight: 700; letter-spacing: -.5px; }
+      .small-node { font-size: 43px; font-weight: 700; letter-spacing: -.5px; }
+      .body { font-size: 39px; fill: #d0dded; }
+      .note { font-size: 37px; fill: #d0dded; }
+      .blue-label { font-size: 38px; font-weight: 700; fill: #adceff; }
+      .teal-label { font-size: 38px; font-weight: 700; fill: #80e5d6; }
+      .code { font-family: "Courier New", monospace; font-weight: 700; }
+      .startup-panel { fill: #141f32; stroke: #526f99; stroke-width: 3; }
+      .startup-card { fill: #1a2c47; stroke: #749dd5; stroke-width: 3; }
+      .request-panel { fill: #142331; stroke: #476d79; stroke-width: 3; }
+      .request-card { fill: #172e39; stroke: #5babaa; stroke-width: 3; }
+      .service-scope { fill: #152935; stroke: #46717b; stroke-width: 2.5; }
+      .separator { fill: none; stroke: #526f99; stroke-width: 2; }
+      .flow { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+      .startup-flow { stroke: #8cbaff; marker-end: url(#startup-arrow); }
+      .request-flow { stroke: #64d7c7; marker-end: url(#request-arrow); }
+      .reuse-flow { stroke: #a9ccff; stroke-dasharray: 12 11; marker-end: url(#reuse-arrow); }
+    </style>
+    <marker id="startup-arrow" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="20" refX="19" refY="10" orient="auto">
+      <path d="M0 0 L19 10 L0 20 Z" fill="#8cbaff"/>
+    </marker>
+    <marker id="request-arrow" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="20" refX="19" refY="10" orient="auto">
+      <path d="M0 0 L19 10 L0 20 Z" fill="#64d7c7"/>
+    </marker>
+    <marker id="reuse-arrow" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="20" refX="19" refY="10" orient="auto">
+      <path d="M0 0 L19 10 L0 20 Z" fill="#a9ccff"/>
+    </marker>
+  </defs>
+
+  <rect width="2400" height="1500" fill="#111827"/>
+  <text x="72" y="113" class="title">GameOps Copilot — RAG Retrieval Pipeline</text>
+  <text x="76" y="178" class="subtitle">Local MVP</text>
+  <g aria-label="Connection legend">
+    <path d="M1832 69 H1910" class="flow startup-flow"/>
+    <text x="1934" y="81" class="note">Startup flow</text>
+    <path d="M1832 116 H1910" class="flow request-flow"/>
+    <text x="1934" y="128" class="note">Per-search flow</text>
+    <path d="M1832 163 H1910" class="flow reuse-flow"/>
+    <text x="1934" y="175" class="note">Resource reuse</text>
+  </g>
+
+  <g aria-label="Startup initialization">
+    <rect x="72" y="214" width="2256" height="470" rx="24" class="startup-panel"/>
+    <text x="108" y="281" class="section">Startup initialization</text>
+    <text x="2292" y="279" text-anchor="end" class="blue-label">Once per API worker</text>
+
+    <rect x="108" y="325" width="619" height="260" rx="16" class="startup-card"/>
+    <text x="136" y="395" class="node">PostgreSQL 16 · Docker</text>
+    <text x="136" y="454" class="body">Dedicated RAG Reader</text>
+    <text x="136" y="502" class="note">ops.v_rag_knowledge_documents</text>
+
+    <rect x="797" y="325" width="508" height="260" rx="16" class="startup-card"/>
+    <text x="825" y="395" class="node">Load &amp; normalize</text>
+    <text x="825" y="451" class="note">One full row per document</text>
+    <text x="825" y="507" class="blue-label">Retrieval text</text>
+    <text x="825" y="554" class="body">Title + content</text>
+
+    <rect x="1375" y="325" width="375" height="260" rx="16" class="startup-card"/>
+    <text x="1403" y="395" class="node">Document</text>
+    <text x="1403" y="446" class="node">embedding</text>
+    <text x="1403" y="502" class="body">BAAI/bge-m3</text>
+
+    <rect x="1820" y="325" width="472" height="260" rx="16" class="startup-card"/>
+    <text x="1848" y="395" class="small-node">RAG Search Service</text>
+    <text x="1848" y="447" class="body">6 documents</text>
+    <text x="1848" y="501" class="blue-label">6 × 1,024 NumPy array</text>
+    <text x="1848" y="552" class="note">Normalized · in memory</text>
+
+    <path d="M727 445 H797" class="flow startup-flow" data-from="postgresql" data-to="document-loading"/>
+    <path d="M1305 445 H1375" class="flow startup-flow" data-from="document-loading" data-to="document-embedding"/>
+    <path d="M1750 445 H1820" class="flow startup-flow" data-from="document-embedding" data-to="search-service"/>
+
+    <path d="M108 613 H2292" class="separator"/>
+    <text x="108" y="654" class="note">BGE-M3 and Qwen3 Reranker load on PyTorch MPS</text>
+  </g>
+
+  <g aria-label="Request-time retrieval and delivery to the Answer Node">
+    <rect x="72" y="752" width="2256" height="676" rx="24" class="request-panel"/>
+    <text x="108" y="817" class="section">Request-time retrieval</text>
+
+    <rect x="584" y="849" width="1708" height="268" rx="18" class="service-scope"/>
+    <text x="612" y="903" class="teal-label">RAG Search Service</text>
+
+    <rect x="108" y="923" width="412" height="176" rx="16" class="request-card"/>
+    <text x="136" y="970" class="small-node">RAG question</text>
+    <text x="136" y="1022" class="note">Original question or</text>
+    <text x="136" y="1064" class="note">RAG sub-question</text>
+
+    <rect x="612" y="923" width="448" height="176" rx="16" class="request-card"/>
+    <text x="638" y="970" class="small-node">Query embedding</text>
+    <text x="638" y="1022" class="body">BGE-M3</text>
+    <text x="638" y="1064" class="note">Normalized query vector</text>
+
+    <rect x="1120" y="923" width="490" height="176" rx="16" class="request-card"/>
+    <text x="1146" y="968" class="small-node">Dense retrieval</text>
+    <text x="1146" y="1010" class="note">NumPy dot product</text>
+    <text x="1146" y="1047" class="note">of normalized vectors</text>
+    <text x="1146" y="1081" class="teal-label">Select top 3 candidates</text>
+
+    <rect x="1670" y="923" width="594" height="176" rx="16" class="request-card"/>
+    <text x="1696" y="970" class="small-node">CrossEncoder reranking</text>
+    <text x="1696" y="1022" class="body">Qwen/Qwen3-Reranker-0.6B</text>
+    <text x="1696" y="1064" class="note">Reorders the same 3 candidates</text>
+
+    <rect x="108" y="1203" width="598" height="175" rx="16" class="request-card"/>
+    <text x="136" y="1269" class="node">Evidence formatting</text>
+    <text x="136" y="1326" class="note">Rank, title, source key, content</text>
+
+    <rect x="807" y="1203" width="737" height="175" rx="16" class="request-card"/>
+    <text x="835" y="1255" class="node">Agent state</text>
+    <text x="835" y="1306" class="note code">rag_documents</text>
+    <text x="835" y="1352" class="note code">rag_evidence</text>
+
+    <rect x="1645" y="1203" width="647" height="175" rx="16" class="request-card"/>
+    <text x="1673" y="1269" class="node">Answer Node</text>
+    <text x="1673" y="1326" class="note">Context from ranked documents</text>
+
+    <path d="M520 1004 H612" class="flow request-flow" data-from="question" data-to="query-embedding"/>
+    <path d="M1060 1004 H1120" class="flow request-flow" data-from="query-embedding" data-to="dense-retrieval"/>
+    <path d="M1610 1004 H1670" class="flow request-flow" data-from="dense-retrieval" data-to="reranking"/>
+    <path d="M2193 1099 V1165 H408 V1203" class="flow request-flow" data-from="reranking" data-to="evidence-formatting"/>
+    <text x="2167" y="1149" text-anchor="end" class="teal-label">Reranked documents</text>
+    <path d="M1175 1165 V1203" class="flow request-flow" data-from="reranking" data-to="agent-state"/>
+    <circle cx="1175" cy="1165" r="5.5" fill="#64d7c7"/>
+    <path d="M706 1339 H807" class="flow request-flow" data-from="evidence-formatting" data-to="agent-state"/>
+    <path d="M1544 1289 H1645" class="flow request-flow" data-from="agent-state" data-to="answer-node"/>
+  </g>
+
+  <g aria-label="Initialized service reused on each search">
+    <path d="M2056 585 V849" class="flow reuse-flow" data-from="search-service" data-to="request-time-search"/>
+    <text x="2029" y="731" text-anchor="end" class="blue-label">Reuse documents, vectors &amp; models</text>
+  </g>
+</svg>

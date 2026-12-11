@@ -1,0 +1,27 @@
+# GameOps Copilot 6-2A-4E. Reviewed R2 policy plus RAG Reader rules.
+# Explicit installation through scripts/configure_rag_reader_auth.py.
+# TCP address all preserves the R2 network scope.
+
+# 1-4. Existing SQL Reader policy, in its original order.
+local   gameops      gameops_sql_reader             scram-sha-256
+local   all          gameops_sql_reader             reject
+host    gameops      gameops_sql_reader    all      scram-sha-256
+host    all          gameops_sql_reader    all      reject
+
+# 5-8. RAG Reader. First match allows gameops, then rejects other databases.
+local   gameops      gameops_rag_reader             scram-sha-256
+local   all          gameops_rag_reader             reject
+host    gameops      gameops_rag_reader    all      scram-sha-256
+host    all          gameops_rag_reader    all      reject
+
+# 9-10. Existing administrator authentication for database maintenance.
+local   all          gameops_admin                  scram-sha-256
+host    all          gameops_admin         all      scram-sha-256
+
+# 11-12. Physical replication requires an explicit database match.
+local   replication  all                            reject
+host    replication  all                   all      reject
+
+# 13-14. Other roles.
+local   all          all                            reject
+host    all          all                   all      reject

@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1500" viewBox="0 0 2400 1500" role="img" aria-labelledby="title description">
+  <title id="title">GameOps Copilot — System Architecture</title>
+  <desc id="description">Local MVP on Apple Silicon macOS. The React frontend sends a question to FastAPI on a single Uvicorn worker. AgentService uses a non-blocking lock to run one LangGraph invocation and post-process its result. The Router chooses SQL, RAG or Both. Both tries SQL first and then retrieves RAG evidence. SQL generation rejection or failure skips SQL validation and execution. A handled SQL validation or execution failure produces a failure status with no SQL result. Both continues to RAG after any of those SQL outcomes. The SQL-only route goes to the Answer Node after SQL processing or a handled SQL failure. The Answer Node processes evidence within the context token budget, validates it, generates an answer, and appends SQL provenance when available. After the graph returns, AgentService deterministically builds a visualization for eligible SQL evidence. FastAPI returns the answer and a nullable visualization to the frontend. PostgreSQL 16 runs in Docker and exposes separate read-only SQL and RAG views. Worker startup loads the operations documents with the RAG Reader and builds an in-memory index. BGE-M3 and Qwen3-Reranker-0.6B run on PyTorch MPS. Router, Text-to-SQL and Answer use Gemma 4 E4B through Ollama MLX.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #f1f5fc; }
+      .title { font-size: 76px; font-weight: 700; letter-spacing: -1.8px; }
+      .subtitle { font-size: 47px; font-weight: 700; fill: #a9ccff; }
+      .section { font-size: 46px; font-weight: 700; letter-spacing: -.5px; }
+      .node { font-size: 47px; font-weight: 700; letter-spacing: -.5px; }
+      .answer-title { font-size: 53px; font-weight: 700; letter-spacing: -.6px; }
+      .item { font-size: 42px; font-weight: 700; }
+      .body { font-size: 38px; fill: #d0dded; }
+      .label { font-size: 37px; font-weight: 700; fill: #adceff; }
+      .note { font-size: 36px; fill: #d0dded; }
+      .infra-body { font-size: 37px; fill: #d0dded; }
+      .infra-title { font-size: 42px; font-weight: 700; }
+      .panel { fill: #152033; stroke: #3a4c67; stroke-width: 2.5; }
+      .graph-panel { fill: #141f32; stroke: #526f99; stroke-width: 3; }
+      .card { fill: #1b2a41; stroke: #4b6487; stroke-width: 2.5; }
+      .answer-card { fill: #1a2c47; stroke: #749dd5; stroke-width: 3; }
+      .infra-card { fill: #1a263a; stroke: #354b68; stroke-width: 2; }
+      .fit-card { fill: #233b5b; stroke: #4f709d; stroke-width: 2; }
+      .flow, .dependency { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .flow { stroke: #8cbaff; stroke-width: 5; }
+      .dependency { stroke: #a2b0c5; stroke-width: 4; stroke-dasharray: 11 10; }
+      .internal { fill: none; stroke: #7599c5; stroke-width: 3; stroke-linecap: round; }
+    </style>
+    <marker id="flow-arrow" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="16" refY="9" orient="auto">
+      <path d="M0 0 L17 9 L0 18 Z" fill="#8cbaff"/>
+    </marker>
+    <marker id="dependency-arrow" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto">
+      <path d="M0 0 L15 8 L0 16 Z" fill="#a2b0c5"/>
+    </marker>
+  </defs>
+
+  <rect width="2400" height="1500" fill="#111827"/>
+  <text x="72" y="113" class="title">GameOps Copilot — System Architecture</text>
+  <text x="76" y="178" class="subtitle">Local MVP</text>
+  <g aria-label="Connection legend">
+    <path class="flow" d="M1832 91 H1910" marker-end="url(#flow-arrow)"/>
+    <text x="1932" y="103" class="note">Execution flow</text>
+    <path class="dependency" d="M1832 150 H1910" marker-end="url(#dependency-arrow)"/>
+    <text x="1932" y="162" class="note">Infrastructure link</text>
+  </g>
+
+  <rect x="72" y="214" width="2256" height="290" rx="24" class="panel"/>
+  <rect x="72" y="549" width="2256" height="550" rx="24" class="graph-panel"/>
+  <rect x="72" y="1154" width="1038" height="274" rx="24" class="panel"/>
+  <rect x="1154" y="1154" width="1174" height="274" rx="24" class="panel"/>
+
+  <g aria-label="Infrastructure dependencies">
+    <path class="dependency" d="M1130 804 V819 H532 V987 M532 1013 V1154" marker-end="url(#dependency-arrow)"/>
+    <path class="dependency" d="M862 1154 V1068" marker-end="url(#dependency-arrow)"/>
+    <path class="dependency" d="M1314 1068 V1154" marker-end="url(#dependency-arrow)"/>
+    <path class="dependency" d="M2040 1068 V1154" marker-end="url(#dependency-arrow)"/>
+  </g>
+
+  <g aria-label="Application layer">
+    <text x="108" y="271" class="section">Application layer</text>
+    <path class="flow" d="M2188 338 V306 H319 V338" marker-end="url(#flow-arrow)"/>
+    <text x="1374" y="285" text-anchor="middle" class="label">FastAPI response · Answer with any SQL provenance + optional visualization</text>
+
+    <rect x="108" y="338" width="428" height="139" rx="16" class="card"/>
+    <text x="136" y="396" class="node">Frontend</text>
+    <text x="136" y="447" class="note">React · Vite · Recharts</text>
+
+    <rect x="594" y="338" width="518" height="139" rx="16" class="card"/>
+    <text x="622" y="386" class="node">FastAPI</text>
+    <text x="622" y="423" class="note">Single Uvicorn worker</text>
+    <text x="622" y="460" class="note">POST /api/v1/ask</text>
+
+    <rect x="1170" y="338" width="495" height="139" rx="16" class="card"/>
+    <text x="1198" y="396" class="node">AgentService</text>
+    <text x="1198" y="447" class="body">Single execution lock</text>
+
+    <rect x="1725" y="338" width="567" height="139" rx="16" class="card"/>
+    <text x="1753" y="386" class="node">Visualization if eligible</text>
+    <text x="1753" y="423" class="note">Deterministic · AgentService</text>
+    <text x="1753" y="460" class="note">From validated SQL evidence</text>
+
+    <path class="flow" d="M536 408 H594" marker-end="url(#flow-arrow)"/>
+    <path class="flow" d="M1112 408 H1170" marker-end="url(#flow-arrow)"/>
+    <path class="flow" d="M1414 477 V526 H403 V675" marker-end="url(#flow-arrow)"/>
+    <path class="flow" d="M2188 641 V477" marker-end="url(#flow-arrow)"/>
+    <text x="2163" y="536" text-anchor="end" class="label">Graph result</text>
+  </g>
+
+  <g aria-label="LangGraph agent orchestration">
+    <text x="108" y="609" class="section">LangGraph</text>
+
+    <rect x="108" y="675" width="350" height="133" rx="16" class="card"/>
+    <text x="136" y="732" class="node">Router</text>
+    <text x="136" y="778" class="body">Classify &amp; split</text>
+
+    <rect x="646" y="641" width="363" height="163" rx="16" class="card"/>
+    <text x="674" y="709" class="node">Text-to-SQL</text>
+    <text x="674" y="757" class="body">Generate query</text>
+
+    <rect x="1083" y="641" width="385" height="163" rx="16" class="card"/>
+    <text x="1110" y="689" class="node">SQL validation</text>
+    <text x="1110" y="740" class="node">&amp; execution</text>
+    <text x="1110" y="783" class="note">Read-only SELECT</text>
+
+    <rect x="646" y="945" width="822" height="123" rx="16" class="card"/>
+    <text x="674" y="997" class="node">Dense retrieval &amp; reranking</text>
+    <text x="674" y="1043" class="body">RAG · in-memory index built at startup</text>
+
+    <rect x="1680" y="641" width="612" height="427" rx="19" class="answer-card"/>
+    <text x="1714" y="700" class="answer-title">Answer Node</text>
+    <rect x="1714" y="723" width="544" height="114" rx="12" class="fit-card"/>
+    <text x="1740" y="769" class="item">Evidence processing</text>
+    <text x="1740" y="815" class="item">Context token budget</text>
+    <path class="internal" d="M1732 856 V1020"/>
+    <circle cx="1732" cy="883" r="5.5" fill="#a9ccff"/>
+    <circle cx="1732" cy="946" r="5.5" fill="#a9ccff"/>
+    <circle cx="1732" cy="1009" r="5.5" fill="#a9ccff"/>
+    <text x="1756" y="897" class="item">Evidence validation</text>
+    <text x="1756" y="960" class="item">Answer generation</text>
+    <text x="1756" y="1023" class="item">Answer provenance</text>
+
+    <path class="flow" d="M458 727 H646" marker-end="url(#flow-arrow)"/>
+    <text x="552" y="702" class="label" style="font-size:33px" text-anchor="middle">SQL / Both</text>
+    <path class="flow" d="M1009 727 H1083" marker-end="url(#flow-arrow)"/>
+    <path class="flow" d="M1468 727 H1680" marker-end="url(#flow-arrow)"/>
+    <text x="1574" y="706" class="label" text-anchor="middle">SQL</text>
+
+    <path class="flow" d="M283 808 V1000 H646" marker-end="url(#flow-arrow)"/>
+    <text x="439" y="980" class="label" text-anchor="middle">RAG</text>
+    <path class="flow" d="M1400 804 V945" marker-end="url(#flow-arrow)"/>
+    <text x="1377" y="889" text-anchor="end" class="label">Both</text>
+    <path class="flow" d="M1468 1000 H1680" marker-end="url(#flow-arrow)"/>
+
+    <path d="M648 839 V923" stroke="#7599c5" stroke-width="3" stroke-linecap="round"/>
+    <text x="670" y="860" class="note">SQL generation refused or failed,</text>
+    <text x="670" y="895" class="note">or SQL validation or execution failed</text>
+    <text x="670" y="930" class="label">SQL → Answer · Both → RAG</text>
+  </g>
+
+  <g aria-label="Docker PostgreSQL data">
+    <text x="108" y="1218" class="section">PostgreSQL 16 · Docker</text>
+    <rect x="108" y="1242" width="442" height="151" rx="14" class="infra-card"/>
+    <text x="134" y="1293" class="infra-title">SQL Reader</text>
+    <text x="134" y="1336" class="infra-body">6 allowlisted</text>
+    <text x="134" y="1376" class="infra-body">analytics views</text>
+
+    <rect x="568" y="1242" width="506" height="151" rx="14" class="infra-card"/>
+    <text x="594" y="1293" class="infra-title">RAG Reader</text>
+    <text x="594" y="1336" class="infra-body">Operations knowledge view</text>
+    <text x="594" y="1376" class="infra-body">Loads docs at startup</text>
+  </g>
+
+  <g aria-label="Native model runtimes">
+    <text x="1190" y="1218" class="section">Native models · Apple Silicon macOS</text>
+    <rect x="1190" y="1242" width="540" height="151" rx="14" class="infra-card"/>
+    <text x="1216" y="1293" class="infra-title">PyTorch MPS</text>
+    <text x="1216" y="1336" class="infra-body">BGE-M3</text>
+    <text x="1216" y="1376" class="infra-body">Qwen3-Reranker-0.6B</text>
+
+    <rect x="1748" y="1242" width="544" height="151" rx="14" class="infra-card"/>
+    <text x="1774" y="1293" class="infra-title">Ollama MLX</text>
+    <text x="1774" y="1336" class="infra-body">Gemma 4 E4B</text>
+    <text x="1774" y="1376" class="infra-body">Router · Text-to-SQL · Answer</text>
+  </g>
+</svg>

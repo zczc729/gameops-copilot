@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1500" viewBox="0 0 2400 1500" role="img" aria-labelledby="title description">
+  <title id="title">GameOps Copilot — Text-to-SQL Pipeline</title>
+  <desc id="description">Local MVP. Gemma 4 E4B receives a natural-language SQL question and Text-to-SQL Prompt V2 with static schema context for six analysis views. The context describes columns, row grain, allowed values, and aggregation rules. The completion requests a JSON object. A valid object with a non-empty sql string advances to SQLGlot AST validation. An explicit null signals generation rejection. A model call error or invalid response signals generation failure. SQLGlot validates a single PostgreSQL SELECT with allowlists for AST nodes, functions, and views, then normalizes the SQL. SQLAlchemy uses a read-only transaction with a five-second statement timeout and a two-second lock timeout. PostgreSQL 16 in Docker grants the dedicated SQL Reader SELECT access to the six analysis views. Validation and handled execution failures return no SQL result. On success, the executor fetches up to 501 rows to detect truncation, returns at most 500, and trims trailing rows as needed to keep the measured UTF-8 JSON size at or below 1 MiB. The caps apply to returned results after fetching and do not inject a SQL LIMIT or cap database receive memory. The result contains columns, rows, a truncation flag, and the normalized SQL used for execution.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #f1f5fc; }
+      .title { font-size: 76px; font-weight: 700; letter-spacing: -1.8px; }
+      .subtitle { font-size: 47px; font-weight: 700; fill: #a9ccff; }
+      .section { font-size: 44px; font-weight: 700; }
+      .node { font-size: 47px; font-weight: 700; letter-spacing: -.5px; }
+      .small-node { font-size: 43px; font-weight: 700; letter-spacing: -.5px; }
+      .body { font-size: 39px; fill: #d0dded; }
+      .note { font-size: 37px; fill: #d0dded; }
+      .label { font-size: 38px; font-weight: 700; fill: #adceff; }
+      .db-label { fill: #80e5d6; }
+      .status { fill: #ffc189; }
+      .code { font-family: "Courier New", monospace; font-weight: 700; }
+      .panel { fill: #152033; stroke: #3a4c67; stroke-width: 2.5; }
+      .pipeline-panel { fill: #141f32; stroke: #526f99; stroke-width: 3; }
+      .card { fill: #1b2a41; stroke: #4b6487; stroke-width: 2.5; }
+      .sql-card { fill: #1a2c47; stroke: #749dd5; stroke-width: 3; }
+      .db-card { fill: #172e39; stroke: #5babaa; stroke-width: 3; }
+      .status-card { fill: #302633; stroke: #a97860; stroke-width: 2.5; }
+      .result-rule { stroke: #4b6487; stroke-width: 2; }
+      .db-rule { stroke: #48797e; stroke-width: 2; }
+      .flow { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+      .normal-flow { stroke: #8cbaff; marker-end: url(#normal-arrow); }
+      .db-flow { stroke: #64d7c7; marker-end: url(#db-arrow); }
+      .status-flow { stroke: #ffad69; stroke-dasharray: 13 11; marker-end: url(#status-arrow); }
+    </style>
+    <marker id="normal-arrow" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="20" refX="19" refY="10" orient="auto">
+      <path d="M0 0 L19 10 L0 20 Z" fill="#8cbaff"/>
+    </marker>
+    <marker id="db-arrow" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="20" refX="19" refY="10" orient="auto">
+      <path d="M0 0 L19 10 L0 20 Z" fill="#64d7c7"/>
+    </marker>
+    <marker id="status-arrow" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="20" refX="19" refY="10" orient="auto">
+      <path d="M0 0 L19 10 L0 20 Z" fill="#ffad69"/>
+    </marker>
+  </defs>
+
+  <rect width="2400" height="1500" fill="#111827"/>
+  <text x="72" y="113" class="title">GameOps Copilot — Text-to-SQL Pipeline</text>
+  <text x="76" y="178" class="subtitle">Local MVP</text>
+  <g aria-label="Connection legend">
+    <path class="flow normal-flow" d="M1832 65 H1910"/>
+    <text x="1934" y="77" class="note">Normal flow</text>
+    <path class="flow db-flow" d="M1832 116 H1910"/>
+    <text x="1934" y="128" class="note">Database access</text>
+    <path class="flow status-flow" d="M1832 167 H1910"/>
+    <text x="1934" y="179" class="note">Rejection or failure</text>
+  </g>
+
+  <rect x="72" y="214" width="2256" height="534" rx="24" class="pipeline-panel"/>
+  <rect x="72" y="817" width="2256" height="611" rx="24" class="panel"/>
+
+  <g aria-label="Model input and output">
+    <text x="108" y="274" class="section">Model input &amp; output</text>
+
+    <rect x="108" y="310" width="567" height="145" rx="16" class="card"/>
+    <text x="137" y="370" class="node">Natural-language</text>
+    <text x="137" y="425" class="node">SQL question</text>
+
+    <rect x="108" y="489" width="567" height="228" rx="16" class="card"/>
+    <text x="137" y="541" class="node">Schema context</text>
+    <text x="137" y="585" class="body">Static · 6 analysis views</text>
+    <text x="137" y="623" class="note">Columns · row grain</text>
+    <text x="137" y="661" class="note">Allowed values</text>
+    <text x="137" y="699" class="note">Aggregation rules</text>
+
+    <rect x="788" y="385" width="450" height="185" rx="16" class="sql-card"/>
+    <text x="817" y="441" class="node">SQL generation</text>
+    <text x="817" y="493" class="body">Gemma 4 E4B</text>
+    <text x="817" y="538" class="body">Prompt V2</text>
+
+    <rect x="1346" y="385" width="524" height="185" rx="16" class="sql-card"/>
+    <text x="1375" y="437" class="node">JSON output</text>
+    <text x="1375" y="489" class="node">parsing &amp; validation</text>
+    <text x="1375" y="541" class="body">Object with a “sql” key</text>
+
+    <rect x="1970" y="292" width="322" height="195" rx="16" class="status-card"/>
+    <text x="1996" y="341" class="small-node status">Generation</text>
+    <text x="1996" y="387" class="small-node status">failed</text>
+    <text x="1996" y="430" class="note">Model call error</text>
+    <text x="1996" y="468" class="note">or invalid output</text>
+
+    <rect x="1970" y="523" width="322" height="163" rx="16" class="status-card"/>
+    <text x="1996" y="573" class="small-node status">Generation</text>
+    <text x="1996" y="619" class="small-node status">rejected</text>
+    <text x="1996" y="662" class="note code" style="font-size:35px">{"sql": null}</text>
+  </g>
+
+  <g aria-label="SQL validation, database access, and result">
+    <text x="108" y="880" class="section">Validate &amp; execute</text>
+
+    <rect x="108" y="932" width="542" height="208" rx="16" class="sql-card"/>
+    <text x="137" y="996" class="small-node">SQLGlot AST validation</text>
+    <text x="137" y="1050" class="body">Single SELECT statement</text>
+    <text x="137" y="1100" class="body">AST and view allowlists</text>
+
+    <rect x="762" y="932" width="756" height="208" rx="16" class="db-card"/>
+    <text x="794" y="996" class="node">SQLAlchemy execution</text>
+    <text x="794" y="1050" class="body">Read-only transaction</text>
+    <text x="794" y="1100" class="note">Statement timeout 5 s</text>
+    <path d="M1174 1070 V1109" class="db-rule"/>
+    <text x="1200" y="1100" class="note">Lock timeout 2 s</text>
+
+    <rect x="1630" y="932" width="662" height="365" rx="16" class="sql-card"/>
+    <text x="1662" y="996" class="node">SQL result</text>
+    <text x="1662" y="1050" class="body">Columns · Rows · Truncated</text>
+    <path d="M1662 1076 H2260" class="result-rule"/>
+    <text x="1662" y="1127" class="small-node">Executor return limits</text>
+    <text x="1662" y="1181" class="node label">≤ 500 rows · ≤ 1 MiB</text>
+    <text x="1662" y="1229" class="note">Byte cap uses UTF-8 JSON size</text>
+    <text x="1662" y="1271" class="note">Caps apply after fetch</text>
+
+    <rect x="762" y="1242" width="756" height="152" rx="16" class="db-card"/>
+    <text x="794" y="1293" class="small-node">PostgreSQL 16 · Docker</text>
+    <text x="794" y="1339" class="label db-label">Dedicated SQL Reader</text>
+    <text x="794" y="1380" class="note">SELECT on 6 allowlisted views</text>
+
+    <rect x="108" y="1242" width="542" height="152" rx="16" class="status-card"/>
+    <text x="137" y="1304" class="small-node status">Validation failed</text>
+    <text x="137" y="1357" class="body">No SQL result</text>
+
+    <rect x="1630" y="1326" width="662" height="68" rx="16" class="status-card"/>
+    <text x="1662" y="1373" class="note"><tspan class="status" font-weight="700">Execution failed</tspan><tspan> · No SQL result</tspan></text>
+  </g>
+
+  <g aria-label="Execution and SQL data flow">
+    <path class="flow normal-flow" d="M675 382 H727 V437 H788" data-from="question" data-to="generation"/>
+    <path class="flow normal-flow" d="M675 608 H727 V519 H788" data-from="schema-context" data-to="generation"/>
+    <path class="flow normal-flow" d="M1238 478 H1346" data-from="generation" data-to="json-validation"/>
+
+    <path class="flow status-flow" d="M1014 385 V321 H1970" data-from="generation" data-to="generation-failed"/>
+    <path class="flow status-flow" d="M1870 423 H1970" data-from="json-validation" data-to="generation-failed"/>
+    <path class="flow status-flow" d="M1870 530 H1919 V602 H1970" data-from="json-validation" data-to="generation-rejected"/>
+
+    <path class="flow normal-flow" d="M1593 570 V782 H604 V932" data-from="json-validation" data-to="ast-validation"/>
+    <text x="1618" y="717" class="label">Non-empty SQL string</text>
+    <path class="flow normal-flow" d="M650 1034 H762" data-from="ast-validation" data-to="sqlalchemy"/>
+    <path class="flow normal-flow" d="M1518 1034 H1630" data-from="sqlalchemy" data-to="sql-result"/>
+
+    <path class="flow db-flow" d="M963 1140 V1242" data-from="sqlalchemy" data-to="postgresql"/>
+    <text x="989" y="1205" class="label db-label">SELECT</text>
+    <path class="flow db-flow" d="M1327 1242 V1140" data-from="postgresql" data-to="sqlalchemy"/>
+    <text x="1352" y="1205" class="label db-label">Rows</text>
+
+    <path class="flow status-flow" d="M379 1140 V1242" data-from="ast-validation" data-to="validation-failed"/>
+    <path class="flow status-flow" d="M1518 1096 H1574 V1360 H1630" data-from="sqlalchemy" data-to="execution-failed"/>
+  </g>
+</svg>

@@ -1,0 +1,62 @@
+[
+    {
+    "question_id": "R01",
+    "question": "아데나 캐릭터는 언제 출시됐어?",
+    "expected_route": "rag"
+    },
+    {
+    "question_id": "R02",
+    "question": "iOS 앱 강제 종료 문제를 해결한 버전은?",
+    "expected_route": "rag"
+    },
+    {
+    "question_id": "R03",
+    "question": "iOS 강제 종료의 기술적인 원인은 뭐야?",
+    "expected_route": "rag"
+    },
+    {
+    "question_id": "R04",
+    "question": "단순 변심으로 결제 환불이 자동 승인돼?",
+    "expected_route": "rag"
+    },
+    {
+    "question_id": "R05",
+    "question": "스테이지 1-4의 패배율은 얼마야?",
+    "expected_route": "sql"
+    },
+    {
+    "question_id": "R06",
+    "question": "iOS와 Android의 스테이지 클리어율을 비교해 줘.",
+    "expected_route": "sql"
+    },
+    {
+    "question_id": "R07",
+    "question": "전체 결제 금액은 얼마야?",
+    "expected_route": "sql"
+    },
+    {
+    "question_id": "R08",
+    "question": "가장 많은 사용자가 실패한 스테이지는 어디야?",
+    "expected_route": "sql"
+    },
+    {
+    "question_id": "R09",
+    "question": "스테이지 1-4의 패배율 변화와 관련 패치 내용을 분석해 줘.",
+    "expected_route": "both"
+    },
+    {
+    "question_id": "R10",
+    "question": "iOS 강제 종료가 사용자에게 미친 영향과 장애 원인을 설명해 줘.",
+    "expected_route": "both"
+    },
+    {
+    "question_id": "R11",
+    "question": "아데나 출시 이후 플레이 지표가 어떻게 달라졌고, 관련 운영 공지는 뭐야?",
+    "expected_route": "both"
+    },
+    {
+    "question_id": "R12",
+    "question": "결제 현황을 분석하고 운영 정책상 환불 조건도 알려줘.",
+    "expected_route": "both"
+    }
+]

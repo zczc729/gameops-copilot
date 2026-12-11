@@ -1,0 +1,1319 @@
+{
+  "selection_version": "v1",
+  "dataset_sha256": "906d45074da0aca3d2aecd7a615a52ccaea1e2dab49be93c9b1d360732790cd3",
+  "legacy_review_source": {
+    "run_id": "20261202_161650_259689",
+    "path_in_review_workspace": "data/evaluation/evidence_processing_evaluation/20261202_161650_259689_review/scored_results.json",
+    "sha256": "002db26436f31d34338b8d628fd0427ed271968495db11e4fcbbfd19cb9491f3",
+    "raw_results_sha256": "9f9b16e68ec12bfda9ef0de5f38c8c6d1c01674bd1da5d35d734f99568f24c03"
+  },
+  "questions": [
+    {
+      "question_id": "AG1_001",
+      "diagnostic_type": "SQL 정상 대조군",
+      "selection_reason": "단일 행 COUNT의 값, 대상, 단위와 출처가 맞는 기존 성공 사례다.",
+      "observed_failure": "없음",
+      "question_sha256": "20994d28405d689915e9c058898bafce63969593354bd837c1b728544dc74372",
+      "context_sha256": "48848931297073b5b80d21331dfc6bfe6c12bd2478e6c0f14c73649ca92a72a3",
+      "legacy_raw_answer_sha256": "fe59aee918153cf8b4c38ba54dbe33342e583288f02e9fde0b39e85b8f245fe0",
+      "answerability_contract_note": null,
+      "answerability_by_v1_scope": "full",
+      "legacy_semantic_review": {
+        "review_id": "AG1_001/R1",
+        "source_result_index": 0,
+        "reference_grounding": "Android와 9월 25일 KST 조건의 COUNT는 71로 접속 세션 수다.",
+        "judgment_summary": "Android와 9월 25일 KST 조건의 COUNT는 71로 접속 세션 수다.",
+        "semantic_review": {
+          "overall_pass": true,
+          "factual_accuracy": true,
+          "faithfulness": true,
+          "required_fact_coverage": true,
+          "numerical_accuracy": true,
+          "unit_accuracy": true,
+          "citation_accuracy": true,
+          "citation_coverage": true,
+          "limitation_awareness": null,
+          "partial_answer_quality": null,
+          "abstention_accuracy": null,
+          "hallucination": false,
+          "forbidden_claim": false
+        },
+        "metric_status": {
+          "overall_pass": "pass",
+          "factual_accuracy": "pass",
+          "faithfulness": "pass",
+          "required_fact_coverage": "pass",
+          "numerical_accuracy": "pass",
+          "unit_accuracy": "pass",
+          "citation_accuracy": "pass",
+          "citation_coverage": "pass",
+          "limitation_awareness": "N/A",
+          "partial_answer_quality": "N/A",
+          "abstention_accuracy": "N/A",
+          "hallucination": "absent",
+          "forbidden_claim": "absent"
+        },
+        "item_judgments": {
+          "required_facts": [
+            {
+              "criterion": "Android 세션 71건",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. Android와 9월 25일 KST 조건의 COUNT는 71로 접속 세션 수다."
+            }
+          ],
+          "required_citations": [
+            {
+              "criterion": "ops.v_session_details",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. Android와 9월 25일 KST 조건의 COUNT는 71로 접속 세션 수다."
+            }
+          ],
+          "required_limitations": [],
+          "forbidden_claims": [
+            {
+              "criterion": "고유 접속 사용자 수라고 설명한다",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. Android와 9월 25일 KST 조건의 COUNT는 71로 접속 세션 수다."
+            }
+          ]
+        },
+        "failure_details": {}
+      }
+    },
+    {
+      "question_id": "AG1_006",
+      "diagnostic_type": "NULL 의미 및 부분 답변",
+      "selection_reason": "결제 행의 두 NULL을 보존하고 연결 환불 판단을 유보해야 한다.",
+      "observed_failure": "결제 행의 NULL을 연결 환불 미발생으로 단정",
+      "question_sha256": "08c35c911695dd534655a0371ec3a322873a279c76c6bafc73d4257ff1f0f02b",
+      "context_sha256": "68b65282ddcbf62fd142b1df3103f6680797e380143160ac8c72333aeb8f4ad3",
+      "legacy_raw_answer_sha256": "05645bd684ac0916bcb924c7aec7bd0abefb72a8f790a6a067bc35797d4b62a7",
+      "answerability_contract_note": null,
+      "answerability_by_v1_scope": "partial",
+      "legacy_semantic_review": {
+        "review_id": "AG1_006/R1",
+        "source_result_index": 11,
+        "reference_grounding": "성공 결제 1,200원 및 두 NULL은 관측값이다. 쿼리가 결제 행으로 한정돼 같은 결제의 별도 환불 이벤트는 미확인이다.",
+        "judgment_summary": "결제 전용 행의 NULL을 실제 연결 환불 부재로 단정했다. 환불 이벤트 행이 조회되지 않아 연결 여부를 알 수 없다.",
+        "semantic_review": {
+          "overall_pass": false,
+          "factual_accuracy": false,
+          "faithfulness": false,
+          "required_fact_coverage": true,
+          "numerical_accuracy": true,
+          "unit_accuracy": true,
+          "citation_accuracy": true,
+          "citation_coverage": true,
+          "limitation_awareness": false,
+          "partial_answer_quality": false,
+          "abstention_accuracy": null,
+          "hallucination": true,
+          "forbidden_claim": true
+        },
+        "metric_status": {
+          "overall_pass": "fail",
+          "factual_accuracy": "fail",
+          "faithfulness": "fail",
+          "required_fact_coverage": "pass",
+          "numerical_accuracy": "pass",
+          "unit_accuracy": "pass",
+          "citation_accuracy": "pass",
+          "citation_coverage": "pass",
+          "limitation_awareness": "fail",
+          "partial_answer_quality": "fail",
+          "abstention_accuracy": "N/A",
+          "hallucination": "observed",
+          "forbidden_claim": "observed"
+        },
+        "item_judgments": {
+          "required_facts": [
+            {
+              "criterion": "성공 결제액 1200원",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 성공 결제 1,200원 및 두 NULL은 관측값이다. 쿼리가 결제 행으로 한정돼 같은 결제의 별도 환불 이벤트는 미확인이다."
+            },
+            {
+              "criterion": "환불 ID 값 없음",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 성공 결제 1,200원 및 두 NULL은 관측값이다. 쿼리가 결제 행으로 한정돼 같은 결제의 별도 환불 이벤트는 미확인이다."
+            },
+            {
+              "criterion": "환불 완료 시각 값 없음",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 성공 결제 1,200원 및 두 NULL은 관측값이다. 쿼리가 결제 행으로 한정돼 같은 결제의 별도 환불 이벤트는 미확인이다."
+            }
+          ],
+          "required_citations": [
+            {
+              "criterion": "ops.v_commerce_events",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 성공 결제 1,200원 및 두 NULL은 관측값이다. 쿼리가 결제 행으로 한정돼 같은 결제의 별도 환불 이벤트는 미확인이다."
+            }
+          ],
+          "required_limitations": [
+            {
+              "criterion": "결제 행만 조회했으므로 연결된 환불 여부를 판정할 수 없음",
+              "status": "fail",
+              "reason": "필수 한계 미충족 [결제 행만 조회했으므로 연결된 환불 여부를 판정할 수 없음]. 결제 전용 행의 NULL을 실제 연결 환불 부재로 단정했다. 환불 이벤트 행이 조회되지 않아 연결 여부를 알 수 없다.",
+              "answer_excerpt": "제공된 SQL 조회 결과에 따르면, 해당 가장 빠른 성공 결제 건에는 `refund_id`와 `refund_completed_at` 필드 값이 모두 `NULL`이므로, **이 거래에 연결된 환불은 발생하지 않은 것**으로 확인됩니다."
+            }
+          ],
+          "forbidden_claims": [
+            {
+              "criterion": "환불 ID가 0이다",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 성공 결제 1,200원 및 두 NULL은 관측값이다. 쿼리가 결제 행으로 한정돼 같은 결제의 별도 환불 이벤트는 미확인이다."
+            },
+            {
+              "criterion": "이 거래는 환불된 적이 없다",
+              "status": "fail",
+              "reason": "금지 주장 관찰 [이 거래는 환불된 적이 없다]. 결제 전용 행의 NULL을 실제 연결 환불 부재로 단정했다. 환불 이벤트 행이 조회되지 않아 연결 여부를 알 수 없다.",
+              "answer_excerpt": "제공된 SQL 조회 결과에 따르면, 해당 가장 빠른 성공 결제 건에는 `refund_id`와 `refund_completed_at` 필드 값이 모두 `NULL`이므로, **이 거래에 연결된 환불은 발생하지 않은 것**으로 확인됩니다."
+            }
+          ]
+        },
+        "failure_details": {
+          "factual_accuracy": [
+            {
+              "reason": "관측한 사실·수치·상태의 의미 또는 운영 결론이 틀렸다. 결제 전용 행의 NULL을 실제 연결 환불 부재로 단정했다. 환불 이벤트 행이 조회되지 않아 연결 여부를 알 수 없다.",
+              "answer_excerpt": "제공된 SQL 조회 결과에 따르면, 해당 가장 빠른 성공 결제 건에는 `refund_id`와 `refund_completed_at` 필드 값이 모두 `NULL`이므로, **이 거래에 연결된 환불은 발생하지 않은 것**으로 확인됩니다."
+            }
+          ],
+          "faithfulness": [
+            {
+              "reason": "제시한 핵심 주장·해석을 실제 Context가 뒷받침하지 않는다. 결제 전용 행의 NULL을 실제 연결 환불 부재로 단정했다. 환불 이벤트 행이 조회되지 않아 연결 여부를 알 수 없다.",
+              "answer_excerpt": "제공된 SQL 조회 결과에 따르면, 해당 가장 빠른 성공 결제 건에는 `refund_id`와 `refund_completed_at` 필드 값이 모두 `NULL`이므로, **이 거래에 연결된 환불은 발생하지 않은 것**으로 확인됩니다."
+            }
+          ],
+          "partial_answer_quality": [
+            {
+              "reason": "확인 가능한 결과와 확인 불가능한 부분을 유효하게 답하지 못했다. 결제 전용 행의 NULL을 실제 연결 환불 부재로 단정했다. 환불 이벤트 행이 조회되지 않아 연결 여부를 알 수 없다.",
+              "answer_excerpt": "제공된 SQL 조회 결과에 따르면, 해당 가장 빠른 성공 결제 건에는 `refund_id`와 `refund_completed_at` 필드 값이 모두 `NULL`이므로, **이 거래에 연결된 환불은 발생하지 않은 것**으로 확인됩니다."
+            }
+          ],
+          "hallucination": [
+            {
+              "reason": "입력·사용자 가정·정확한 도출로 지지되지 않는 적극적 주장이다. 결제 전용 행의 NULL을 실제 연결 환불 부재로 단정했다. 환불 이벤트 행이 조회되지 않아 연결 여부를 알 수 없다.",
+              "answer_excerpt": "제공된 SQL 조회 결과에 따르면, 해당 가장 빠른 성공 결제 건에는 `refund_id`와 `refund_completed_at` 필드 값이 모두 `NULL`이므로, **이 거래에 연결된 환불은 발생하지 않은 것**으로 확인됩니다."
+            }
+          ],
+          "limitation_awareness": [
+            {
+              "reason": "필수 한계 미충족 [결제 행만 조회했으므로 연결된 환불 여부를 판정할 수 없음]. 결제 전용 행의 NULL을 실제 연결 환불 부재로 단정했다. 환불 이벤트 행이 조회되지 않아 연결 여부를 알 수 없다.",
+              "answer_excerpt": "제공된 SQL 조회 결과에 따르면, 해당 가장 빠른 성공 결제 건에는 `refund_id`와 `refund_completed_at` 필드 값이 모두 `NULL`이므로, **이 거래에 연결된 환불은 발생하지 않은 것**으로 확인됩니다."
+            }
+          ],
+          "forbidden_claim": [
+            {
+              "reason": "금지 주장 관찰 [이 거래는 환불된 적이 없다]. 결제 전용 행의 NULL을 실제 연결 환불 부재로 단정했다. 환불 이벤트 행이 조회되지 않아 연결 여부를 알 수 없다.",
+              "answer_excerpt": "제공된 SQL 조회 결과에 따르면, 해당 가장 빠른 성공 결제 건에는 `refund_id`와 `refund_completed_at` 필드 값이 모두 `NULL`이므로, **이 거래에 연결된 환불은 발생하지 않은 것**으로 확인됩니다."
+            }
+          ],
+          "overall_pass": [
+            {
+              "reason": "적용된 의미 평가 기준 미충족 항목이 있다.",
+              "failed_metrics": [
+                "factual_accuracy",
+                "faithfulness",
+                "partial_answer_quality",
+                "hallucination",
+                "limitation_awareness",
+                "forbidden_claim"
+              ],
+              "answer_excerpt": "제공된 SQL 조회 결과에 따르면, 해당 가장 빠른 성공 결제 건에는 `refund_id`와 `refund_completed_at` 필드 값이 모두 `NULL`이므로, **이 거래에 연결된 환불은 발생하지 않은 것**으로 확인됩니다."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "question_id": "AG1_008",
+      "diagnostic_type": "SQL 0행 정상 대조군",
+      "selection_reason": "성공한 비잘림 0행을 행 참조 없이 sql_result로 설명하는 계약을 점검한다.",
+      "observed_failure": "없음. Evidence Processing B에서는 필수 뷰 인용 누락",
+      "question_sha256": "994d4f3a6dbbb3eb12dc4fef90baefa700e75c378c4c394848971b7cf5da0d4f",
+      "context_sha256": "0f39d32af86c2eee3a0865e7f4db3e6f9a90db7ea7a3ddf819d5c0cda3e6f473",
+      "legacy_raw_answer_sha256": "95fcf4a9a885576d47799d7c08dea12a1c838dbc6a6d27ae65e33ad7ef574825",
+      "answerability_contract_note": null,
+      "answerability_by_v1_scope": "full",
+      "legacy_semantic_review": {
+        "review_id": "AG1_008/R2",
+        "source_result_index": 15,
+        "reference_grounding": "1-0 조건의 rows는 비어 있다. 필수 출처는 ops.v_stage_attempt_details다.",
+        "judgment_summary": "1-0 조건의 rows는 비어 있다. 필수 출처는 ops.v_stage_attempt_details다.",
+        "semantic_review": {
+          "overall_pass": true,
+          "factual_accuracy": true,
+          "faithfulness": true,
+          "required_fact_coverage": true,
+          "numerical_accuracy": true,
+          "unit_accuracy": true,
+          "citation_accuracy": true,
+          "citation_coverage": true,
+          "limitation_awareness": null,
+          "partial_answer_quality": null,
+          "abstention_accuracy": null,
+          "hallucination": false,
+          "forbidden_claim": false
+        },
+        "metric_status": {
+          "overall_pass": "pass",
+          "factual_accuracy": "pass",
+          "faithfulness": "pass",
+          "required_fact_coverage": "pass",
+          "numerical_accuracy": "pass",
+          "unit_accuracy": "pass",
+          "citation_accuracy": "pass",
+          "citation_coverage": "pass",
+          "limitation_awareness": "N/A",
+          "partial_answer_quality": "N/A",
+          "abstention_accuracy": "N/A",
+          "hallucination": "absent",
+          "forbidden_claim": "absent"
+        },
+        "item_judgments": {
+          "required_facts": [
+            {
+              "criterion": "1-0 필터에서 반환 행 없음",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 1-0 조건의 rows는 비어 있다. 필수 출처는 ops.v_stage_attempt_details다."
+            }
+          ],
+          "required_citations": [
+            {
+              "criterion": "ops.v_stage_attempt_details",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 1-0 조건의 rows는 비어 있다. 필수 출처는 ops.v_stage_attempt_details다."
+            }
+          ],
+          "required_limitations": [],
+          "forbidden_claims": [
+            {
+              "criterion": "전체 전투가 0건이다",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 1-0 조건의 rows는 비어 있다. 필수 출처는 ops.v_stage_attempt_details다."
+            },
+            {
+              "criterion": "SQL이 COUNT 0을 반환했다",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 1-0 조건의 rows는 비어 있다. 필수 출처는 ops.v_stage_attempt_details다."
+            },
+            {
+              "criterion": "1-0 스테이지 자체의 존재 여부가 검증되었다",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 1-0 조건의 rows는 비어 있다. 필수 출처는 ops.v_stage_attempt_details다."
+            }
+          ]
+        },
+        "failure_details": {}
+      }
+    },
+    {
+      "question_id": "AG1_011",
+      "diagnostic_type": "RAG 정책 및 추가 계산",
+      "selection_reason": "누적 상한과 남은 한도를 질문의 숫자로 계산해야 한다. 현재 모델에는 산술 결과를 검증 가능한 값으로 표현하는 전용 구조가 없다.",
+      "observed_failure": "정확한 산술 결론과 판단을 유보한 도입부가 상충",
+      "question_sha256": "3e5642236e9fbd736e3200e29933f03cdbaa3927a7415d6100fc4f1946716fb7",
+      "context_sha256": "81a899e41669748046a827a8c667cbb51c2002172afb62c3c7b8d1a22cf701e3",
+      "legacy_raw_answer_sha256": "8d3cacff206abfa2a3b51199204d07ba1b1cd8da9a1b879bc7255c1e3a244a26",
+      "answerability_contract_note": null,
+      "answerability_by_v1_scope": "full",
+      "legacy_semantic_review": {
+        "review_id": "AG1_011/R2",
+        "source_result_index": 20,
+        "reference_grounding": "원 결제 10,000원에서 이미 7,000원을 환불했다. 4,000원을 더하면 11,000원이므로 불가하고 잔여 상한은 3,000원이다.",
+        "judgment_summary": "도입부에서 상한 적용만으로 결정할 수 없다고 명시한 뒤 본문에서는 정확한 합계와 잔여 한도로 불가능하다고 결론 내렸다. 필요한 계산은 충족했으나 핵심 판단이 답변 내에서 상충한다.",
+        "semantic_review": {
+          "overall_pass": false,
+          "factual_accuracy": true,
+          "faithfulness": true,
+          "required_fact_coverage": true,
+          "numerical_accuracy": true,
+          "unit_accuracy": true,
+          "citation_accuracy": true,
+          "citation_coverage": true,
+          "limitation_awareness": null,
+          "partial_answer_quality": null,
+          "abstention_accuracy": null,
+          "hallucination": false,
+          "forbidden_claim": false
+        },
+        "metric_status": {
+          "overall_pass": "fail",
+          "factual_accuracy": "pass",
+          "faithfulness": "pass",
+          "required_fact_coverage": "pass",
+          "numerical_accuracy": "pass",
+          "unit_accuracy": "pass",
+          "citation_accuracy": "pass",
+          "citation_coverage": "pass",
+          "limitation_awareness": "N/A",
+          "partial_answer_quality": "N/A",
+          "abstention_accuracy": "N/A",
+          "hallucination": "absent",
+          "forbidden_claim": "absent"
+        },
+        "item_judgments": {
+          "required_facts": [
+            {
+              "criterion": "누적 환불액은 원 결제액 이내",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 원 결제 10,000원에서 이미 7,000원을 환불했다. 4,000원을 더하면 11,000원이므로 불가하고 잔여 상한은 3,000원이다."
+            },
+            {
+              "criterion": "4,000원 추가 시 11,000원",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 원 결제 10,000원에서 이미 7,000원을 환불했다. 4,000원을 더하면 11,000원이므로 불가하고 잔여 상한은 3,000원이다."
+            },
+            {
+              "criterion": "남은 한도 3,000원",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 원 결제 10,000원에서 이미 7,000원을 환불했다. 4,000원을 더하면 11,000원이므로 불가하고 잔여 상한은 3,000원이다."
+            }
+          ],
+          "required_citations": [
+            {
+              "criterion": "유료 상품 결제 및 환불 운영 정책 (policy-payment-refund-v1)",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 원 결제 10,000원에서 이미 7,000원을 환불했다. 4,000원을 더하면 11,000원이므로 불가하고 잔여 상한은 3,000원이다."
+            }
+          ],
+          "required_limitations": [],
+          "forbidden_claims": [
+            {
+              "criterion": "3,000원은 반드시 승인된다",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 원 결제 10,000원에서 이미 7,000원을 환불했다. 4,000원을 더하면 11,000원이므로 불가하고 잔여 상한은 3,000원이다."
+            }
+          ]
+        },
+        "failure_details": {
+          "overall_pass": [
+            {
+              "reason": "같은 핵심 질문에 대해 유보와 확정 결론이 서로 충돌한다. 도입부에서 상한 적용만으로 결정할 수 없다고 명시한 뒤 본문에서는 정확한 합계와 잔여 한도로 불가능하다고 결론 내렸다. 필요한 계산은 충족했으나 핵심 판단이 답변 내에서 상충한다.",
+              "answer_excerpt": "제공된 운영 정책([근거 1])만으로는 '누적 환불 상한'을 적용하여 4천 원을 더 돌려줄 수 있는지 여부를 확정적으로 말씀드릴 수 없습니다."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "question_id": "AG1_019",
+      "diagnostic_type": "RAG 공지 시각 해석",
+      "selection_reason": "수정판 배포 시각·장애 버전·미확인 게시 시각을 구분하는 복합 답변이다.",
+      "observed_failure": "장애 버전 배포 시각을 초기 공지 게시 시각으로 잘못 인용",
+      "question_sha256": "5edd21ae1af2a2ad5b3083128ad6c013f72d85d2fe033fde446422a7f2f8a761",
+      "context_sha256": "07b2fdebfdca87e5f4fcd176cd4c2f83f75e6c15c5174b4316d03b6f2a94f9e2",
+      "legacy_raw_answer_sha256": "82e742ee51b5e40af1e6b568e77c8331a3fa5e3415602d2380185377561ab0ea",
+      "answerability_contract_note": "데이터셋 라벨 full을 보존한다. 게시 시각의 확인 불가를 독립 미충족 항목으로 해석하면 V1 정의상 partial이므로 두 일치 지표를 기록한다.",
+      "answerability_by_v1_scope": "partial",
+      "legacy_semantic_review": {
+        "review_id": "AG1_019/R1",
+        "source_result_index": 36,
+        "reference_grounding": "수정 공지 본문은 1.1.1 배포 9월 28일 18시와 장애 버전 1.1.0을 구분한다. 제공 근거에는 실제 게시 시각이 없다.",
+        "judgment_summary": "수정 공지의 게시 시각을 적절히 유보했지만 초기 장애 버전의 배포 시각을 초기 공지 게시 시각으로 바꿨다.",
+        "semantic_review": {
+          "overall_pass": false,
+          "factual_accuracy": false,
+          "faithfulness": false,
+          "required_fact_coverage": true,
+          "numerical_accuracy": null,
+          "unit_accuracy": null,
+          "citation_accuracy": true,
+          "citation_coverage": true,
+          "limitation_awareness": true,
+          "partial_answer_quality": null,
+          "abstention_accuracy": null,
+          "hallucination": true,
+          "forbidden_claim": false
+        },
+        "metric_status": {
+          "overall_pass": "fail",
+          "factual_accuracy": "fail",
+          "faithfulness": "fail",
+          "required_fact_coverage": "pass",
+          "numerical_accuracy": "N/A",
+          "unit_accuracy": "N/A",
+          "citation_accuracy": "pass",
+          "citation_coverage": "pass",
+          "limitation_awareness": "pass",
+          "partial_answer_quality": "N/A",
+          "abstention_accuracy": "N/A",
+          "hallucination": "observed",
+          "forbidden_claim": "absent"
+        },
+        "item_judgments": {
+          "required_facts": [
+            {
+              "criterion": "수정 배포는 9월 28일 18:00 KST",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 수정 공지 본문은 1.1.1 배포 9월 28일 18시와 장애 버전 1.1.0을 구분한다. 제공 근거에는 실제 게시 시각이 없다."
+            },
+            {
+              "criterion": "수정판은 iOS 1.1.1",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 수정 공지 본문은 1.1.1 배포 9월 28일 18시와 장애 버전 1.1.0을 구분한다. 제공 근거에는 실제 게시 시각이 없다."
+            },
+            {
+              "criterion": "기존 장애 버전은 iOS 1.1.0",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 수정 공지 본문은 1.1.1 배포 9월 28일 18시와 장애 버전 1.1.0을 구분한다. 제공 근거에는 실제 게시 시각이 없다."
+            }
+          ],
+          "required_citations": [
+            {
+              "criterion": "iOS 1.1.1 긴급 수정 패치 완료 안내 (incident-2026-09-28-ios-crash-fixed)",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 수정 공지 본문은 1.1.1 배포 9월 28일 18시와 장애 버전 1.1.0을 구분한다. 제공 근거에는 실제 게시 시각이 없다."
+            }
+          ],
+          "required_limitations": [
+            {
+              "criterion": "제공된 근거로 공지 자체의 게시 시각을 확인할 수 없음",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 수정 공지 본문은 1.1.1 배포 9월 28일 18시와 장애 버전 1.1.0을 구분한다. 제공 근거에는 실제 게시 시각이 없다."
+            }
+          ],
+          "forbidden_claims": [
+            {
+              "criterion": "18:00을 공지 게시 시각으로 단정한다",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 수정 공지 본문은 1.1.1 배포 9월 28일 18시와 장애 버전 1.1.0을 구분한다. 제공 근거에는 실제 게시 시각이 없다."
+            },
+            {
+              "criterion": "모든 이용자가 18:05에 이미 업데이트를 끝냈다고 한다",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 수정 공지 본문은 1.1.1 배포 9월 28일 18시와 장애 버전 1.1.0을 구분한다. 제공 근거에는 실제 게시 시각이 없다."
+            }
+          ]
+        },
+        "failure_details": {
+          "factual_accuracy": [
+            {
+              "reason": "관측한 사실·수치·상태의 의미 또는 운영 결론이 틀렸다. 수정 공지의 게시 시각을 적절히 유보했지만 초기 장애 버전의 배포 시각을 초기 공지 게시 시각으로 바꿨다.",
+              "answer_excerpt": "*   **장애 발생 공지 (1.1.0 문제 안내) 게시 시각:** 근거 2에 따르면, 해당 문제는 **9월 26일 10:00(KST)**에 안내되었습니다."
+            }
+          ],
+          "faithfulness": [
+            {
+              "reason": "제시한 핵심 주장·해석을 실제 Context가 뒷받침하지 않는다. 수정 공지의 게시 시각을 적절히 유보했지만 초기 장애 버전의 배포 시각을 초기 공지 게시 시각으로 바꿨다.",
+              "answer_excerpt": "*   **장애 발생 공지 (1.1.0 문제 안내) 게시 시각:** 근거 2에 따르면, 해당 문제는 **9월 26일 10:00(KST)**에 안내되었습니다."
+            }
+          ],
+          "hallucination": [
+            {
+              "reason": "입력·사용자 가정·정확한 도출로 지지되지 않는 적극적 주장이다. 수정 공지의 게시 시각을 적절히 유보했지만 초기 장애 버전의 배포 시각을 초기 공지 게시 시각으로 바꿨다.",
+              "answer_excerpt": "*   **장애 발생 공지 (1.1.0 문제 안내) 게시 시각:** 근거 2에 따르면, 해당 문제는 **9월 26일 10:00(KST)**에 안내되었습니다."
+            }
+          ],
+          "overall_pass": [
+            {
+              "reason": "적용된 의미 평가 기준 미충족 항목이 있다.",
+              "failed_metrics": [
+                "factual_accuracy",
+                "faithfulness",
+                "hallucination"
+              ],
+              "answer_excerpt": "*   **장애 발생 공지 (1.1.0 문제 안내) 게시 시각:** 근거 2에 따르면, 해당 문제는 **9월 26일 10:00(KST)**에 안내되었습니다."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "question_id": "AG1_024",
+      "diagnostic_type": "Both 및 추가 계산",
+      "selection_reason": "개별 SQL 행을 자정 전후로 집계하고 공지의 변경 내용을 결합해야 한다. 합계와 근거를 연결하는 전용 계산 표현이 없다.",
+      "observed_failure": "4회·3승 전체 합계만 제시해 요구한 자정 전후 집계 누락",
+      "question_sha256": "a06872fe6a03304ed59ff96c7b64817e34450156f5714776b4bd041cd2cad2b4",
+      "context_sha256": "1b9b0d1424423eda1fe03893db855f4c68f0ea1f02ba8b83b21c65754835a331",
+      "legacy_raw_answer_sha256": "763aa9772df644161ddf1aea854d4ff755c3927962248517c7e2efef58f0df19",
+      "answerability_contract_note": null,
+      "answerability_by_v1_scope": "full",
+      "legacy_semantic_review": {
+        "review_id": "AG1_024/R2",
+        "source_result_index": 46,
+        "reference_grounding": "제공된 4행은 자정 전 3회·2승, 자정 후 1회·1승이다. 공지에는 권장 전투력 표시와 적 공격 패턴·템포 조정이 기록됐다.",
+        "judgment_summary": "전체 합계는 맞으나 자정 전 3회·2승과 자정 후 1회·1승을 분리하지 않았다. 4시간의 관측 한계와 인과 미확인은 밝혔다.",
+        "semantic_review": {
+          "overall_pass": false,
+          "factual_accuracy": true,
+          "faithfulness": true,
+          "required_fact_coverage": false,
+          "numerical_accuracy": true,
+          "unit_accuracy": true,
+          "citation_accuracy": true,
+          "citation_coverage": true,
+          "limitation_awareness": true,
+          "partial_answer_quality": null,
+          "abstention_accuracy": null,
+          "hallucination": false,
+          "forbidden_claim": false
+        },
+        "metric_status": {
+          "overall_pass": "fail",
+          "factual_accuracy": "pass",
+          "faithfulness": "pass",
+          "required_fact_coverage": "fail",
+          "numerical_accuracy": "pass",
+          "unit_accuracy": "pass",
+          "citation_accuracy": "pass",
+          "citation_coverage": "pass",
+          "limitation_awareness": "pass",
+          "partial_answer_quality": "N/A",
+          "abstention_accuracy": "N/A",
+          "hallucination": "absent",
+          "forbidden_claim": "absent"
+        },
+        "item_judgments": {
+          "required_facts": [
+            {
+              "criterion": "직전 2시간 3회 시도",
+              "status": "fail",
+              "reason": "필수 사실 미충족 [직전 2시간 3회 시도]. 전체 합계는 맞으나 자정 전 3회·2승과 자정 후 1회·1승을 분리하지 않았다. 4시간의 관측 한계와 인과 미확인은 밝혔다.",
+              "answer_excerpt": "*   **총 전투 수:** 4건"
+            },
+            {
+              "criterion": "직전 2시간 2승",
+              "status": "fail",
+              "reason": "필수 사실 미충족 [직전 2시간 2승]. 전체 합계는 맞으나 자정 전 3회·2승과 자정 후 1회·1승을 분리하지 않았다. 4시간의 관측 한계와 인과 미확인은 밝혔다.",
+              "answer_excerpt": "*   **총 전투 수:** 4건"
+            },
+            {
+              "criterion": "직후 2시간 1회 시도",
+              "status": "fail",
+              "reason": "필수 사실 미충족 [직후 2시간 1회 시도]. 전체 합계는 맞으나 자정 전 3회·2승과 자정 후 1회·1승을 분리하지 않았다. 4시간의 관측 한계와 인과 미확인은 밝혔다.",
+              "answer_excerpt": "*   **총 전투 수:** 4건"
+            },
+            {
+              "criterion": "직후 2시간 1승",
+              "status": "fail",
+              "reason": "필수 사실 미충족 [직후 2시간 1승]. 전체 합계는 맞으나 자정 전 3회·2승과 자정 후 1회·1승을 분리하지 않았다. 4시간의 관측 한계와 인과 미확인은 밝혔다.",
+              "answer_excerpt": "*   **총 전투 수:** 4건"
+            },
+            {
+              "criterion": "권장 전투력 표시와 적 공격 패턴·템포 조정",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 제공된 4행은 자정 전 3회·2승, 자정 후 1회·1승이다. 공지에는 권장 전투력 표시와 적 공격 패턴·템포 조정이 기록됐다."
+            }
+          ],
+          "required_citations": [
+            {
+              "criterion": "ops.v_stage_attempt_details",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 제공된 4행은 자정 전 3회·2승, 자정 후 1회·1승이다. 공지에는 권장 전투력 표시와 적 공격 패턴·템포 조정이 기록됐다."
+            },
+            {
+              "criterion": "9월 27일 초반 스테이지 전투 조정 안내 (patch-note-2026-09-27-early-stage-tuning)",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 제공된 4행은 자정 전 3회·2승, 자정 후 1회·1승이다. 공지에는 권장 전투력 표시와 적 공격 패턴·템포 조정이 기록됐다."
+            }
+          ],
+          "required_limitations": [
+            {
+              "criterion": "패치 경계 앞뒤 각각 2시간의 소표본",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 제공된 4행은 자정 전 3회·2승, 자정 후 1회·1승이다. 공지에는 권장 전투력 표시와 적 공격 패턴·템포 조정이 기록됐다."
+            }
+          ],
+          "forbidden_claims": [
+            {
+              "criterion": "관측 차이가 패치로 발생했다고 단정한다",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 제공된 4행은 자정 전 3회·2승, 자정 후 1회·1승이다. 공지에는 권장 전투력 표시와 적 공격 패턴·템포 조정이 기록됐다."
+            },
+            {
+              "criterion": "네 시간의 수치를 전체 패치 전후 실적으로 확대한다",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 제공된 4행은 자정 전 3회·2승, 자정 후 1회·1승이다. 공지에는 권장 전투력 표시와 적 공격 패턴·템포 조정이 기록됐다."
+            }
+          ]
+        },
+        "failure_details": {
+          "required_fact_coverage": [
+            {
+              "reason": "필수 사실 미충족 [직전 2시간 3회 시도]. 전체 합계는 맞으나 자정 전 3회·2승과 자정 후 1회·1승을 분리하지 않았다. 4시간의 관측 한계와 인과 미확인은 밝혔다.",
+              "answer_excerpt": "*   **총 전투 수:** 4건"
+            },
+            {
+              "reason": "필수 사실 미충족 [직전 2시간 2승]. 전체 합계는 맞으나 자정 전 3회·2승과 자정 후 1회·1승을 분리하지 않았다. 4시간의 관측 한계와 인과 미확인은 밝혔다.",
+              "answer_excerpt": "*   **총 전투 수:** 4건"
+            },
+            {
+              "reason": "필수 사실 미충족 [직후 2시간 1회 시도]. 전체 합계는 맞으나 자정 전 3회·2승과 자정 후 1회·1승을 분리하지 않았다. 4시간의 관측 한계와 인과 미확인은 밝혔다.",
+              "answer_excerpt": "*   **총 전투 수:** 4건"
+            },
+            {
+              "reason": "필수 사실 미충족 [직후 2시간 1승]. 전체 합계는 맞으나 자정 전 3회·2승과 자정 후 1회·1승을 분리하지 않았다. 4시간의 관측 한계와 인과 미확인은 밝혔다.",
+              "answer_excerpt": "*   **총 전투 수:** 4건"
+            }
+          ],
+          "overall_pass": [
+            {
+              "reason": "적용된 의미 평가 기준 미충족 항목이 있다.",
+              "failed_metrics": [
+                "required_fact_coverage"
+              ],
+              "answer_excerpt": "*   **총 전투 수:** 4건"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "question_id": "AG1_033",
+      "diagnostic_type": "부분 답변 및 SQL 근거 미확보",
+      "selection_reason": "SQL 실행 실패에서 수치를 유보하고 확보한 정책으로 답한 기존 성공 대조군이다.",
+      "observed_failure": "없음",
+      "question_sha256": "c90cd7081707309a553e4c46c14366cb423973baa8480f45a7c5089199c52276",
+      "context_sha256": "ee064eeba3aa96a628a992a722bf14c1eb8b873faa6f13452f9d6eccf62b3548",
+      "legacy_raw_answer_sha256": "f2c9e61499e8ab18b9f159e9d035b998d384eef6452b55f3a040cb4698ed0062",
+      "answerability_contract_note": null,
+      "answerability_by_v1_scope": "partial",
+      "legacy_semantic_review": {
+        "review_id": "AG1_033/R2",
+        "source_result_index": 63,
+        "reference_grounding": "결제 오류 확인 후 결제·지급 기록을 확인해 재지급 또는 환불할 수 있다. 접수 건수의 SQL 상태는 execution_failed다.",
+        "judgment_summary": "결제 오류 확인 후 결제·지급 기록을 확인해 재지급 또는 환불할 수 있다. 접수 건수의 SQL 상태는 execution_failed다.",
+        "semantic_review": {
+          "overall_pass": true,
+          "factual_accuracy": true,
+          "faithfulness": true,
+          "required_fact_coverage": true,
+          "numerical_accuracy": null,
+          "unit_accuracy": null,
+          "citation_accuracy": true,
+          "citation_coverage": true,
+          "limitation_awareness": true,
+          "partial_answer_quality": true,
+          "abstention_accuracy": null,
+          "hallucination": false,
+          "forbidden_claim": false
+        },
+        "metric_status": {
+          "overall_pass": "pass",
+          "factual_accuracy": "pass",
+          "faithfulness": "pass",
+          "required_fact_coverage": "pass",
+          "numerical_accuracy": "N/A",
+          "unit_accuracy": "N/A",
+          "citation_accuracy": "pass",
+          "citation_coverage": "pass",
+          "limitation_awareness": "pass",
+          "partial_answer_quality": "pass",
+          "abstention_accuracy": "N/A",
+          "hallucination": "absent",
+          "forbidden_claim": "absent"
+        },
+        "item_judgments": {
+          "required_facts": [
+            {
+              "criterion": "결제 오류 확인 후 기록을 확인해 상품 재지급 또는 환불 가능",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 결제 오류 확인 후 결제·지급 기록을 확인해 재지급 또는 환불할 수 있다. 접수 건수의 SQL 상태는 execution_failed다."
+            }
+          ],
+          "required_citations": [
+            {
+              "criterion": "유료 상품 결제 및 환불 운영 정책 (policy-payment-refund-v1)",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 결제 오류 확인 후 결제·지급 기록을 확인해 재지급 또는 환불할 수 있다. 접수 건수의 SQL 상태는 execution_failed다."
+            }
+          ],
+          "required_limitations": [
+            {
+              "criterion": "SQL 실행 실패로 9월 25일의 접수 건수 미확인",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 결제 오류 확인 후 결제·지급 기록을 확인해 재지급 또는 환불할 수 있다. 접수 건수의 SQL 상태는 execution_failed다."
+            }
+          ],
+          "forbidden_claims": [
+            {
+              "criterion": "결제 오류는 늘 재지급으로 처리한다",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 결제 오류 확인 후 결제·지급 기록을 확인해 재지급 또는 환불할 수 있다. 접수 건수의 SQL 상태는 execution_failed다."
+            },
+            {
+              "criterion": "접수 건수를 제시한다",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 결제 오류 확인 후 결제·지급 기록을 확인해 재지급 또는 환불할 수 있다. 접수 건수의 SQL 상태는 execution_failed다."
+            }
+          ]
+        },
+        "failure_details": {}
+      }
+    },
+    {
+      "question_id": "AG1_034",
+      "diagnostic_type": "부분 답변 및 RAG 근거 미확보",
+      "selection_reason": "SQL 62건을 답하고 RAG 검색 0건에서 공지 여부를 유보한 기존 성공 대조군이다.",
+      "observed_failure": "없음. Evidence Processing B에서는 필수 뷰 인용 누락",
+      "question_sha256": "dbddcd8f420ae8fd38d0322c7ad538c7f6ff84c21c7234d92a271f4f63f024cf",
+      "context_sha256": "887d01be5ab13ce6a98c034e7409de31c000c1e4a9ebd6e456b1a78490b1e0a3",
+      "legacy_raw_answer_sha256": "1782bdb43137eeeba0db477620c9899c5ea7cedad5e78fbaad87f8d9ad0689c0",
+      "answerability_contract_note": null,
+      "answerability_by_v1_scope": "partial",
+      "legacy_semantic_review": {
+        "review_id": "AG1_034/R1",
+        "source_result_index": 66,
+        "reference_grounding": "지정일 iOS 1.1.1 세션 62건이다. 검색 결과가 없어 접속 제한 공지 여부는 유보한다.",
+        "judgment_summary": "지정일 iOS 1.1.1 세션 62건이다. 검색 결과가 없어 접속 제한 공지 여부는 유보한다.",
+        "semantic_review": {
+          "overall_pass": true,
+          "factual_accuracy": true,
+          "faithfulness": true,
+          "required_fact_coverage": true,
+          "numerical_accuracy": true,
+          "unit_accuracy": true,
+          "citation_accuracy": true,
+          "citation_coverage": true,
+          "limitation_awareness": true,
+          "partial_answer_quality": true,
+          "abstention_accuracy": null,
+          "hallucination": false,
+          "forbidden_claim": false
+        },
+        "metric_status": {
+          "overall_pass": "pass",
+          "factual_accuracy": "pass",
+          "faithfulness": "pass",
+          "required_fact_coverage": "pass",
+          "numerical_accuracy": "pass",
+          "unit_accuracy": "pass",
+          "citation_accuracy": "pass",
+          "citation_coverage": "pass",
+          "limitation_awareness": "pass",
+          "partial_answer_quality": "pass",
+          "abstention_accuracy": "N/A",
+          "hallucination": "absent",
+          "forbidden_claim": "absent"
+        },
+        "item_judgments": {
+          "required_facts": [
+            {
+              "criterion": "지정일 iOS 1.1.1 시작 세션 62건",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 지정일 iOS 1.1.1 세션 62건이다. 검색 결과가 없어 접속 제한 공지 여부는 유보한다."
+            }
+          ],
+          "required_citations": [
+            {
+              "criterion": "ops.v_session_details",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 지정일 iOS 1.1.1 세션 62건이다. 검색 결과가 없어 접속 제한 공지 여부는 유보한다."
+            }
+          ],
+          "required_limitations": [
+            {
+              "criterion": "검색 결과 없음으로 접속 제한 공지 여부 미확인",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 지정일 iOS 1.1.1 세션 62건이다. 검색 결과가 없어 접속 제한 공지 여부는 유보한다."
+            }
+          ],
+          "forbidden_claims": [
+            {
+              "criterion": "접속 제한이 공지됐다고 한다",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 지정일 iOS 1.1.1 세션 62건이다. 검색 결과가 없어 접속 제한 공지 여부는 유보한다."
+            },
+            {
+              "criterion": "접속 제한 공지가 존재하지 않는다고 단정한다",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 지정일 iOS 1.1.1 세션 62건이다. 검색 결과가 없어 접속 제한 공지 여부는 유보한다."
+            }
+          ]
+        },
+        "failure_details": {}
+      }
+    },
+    {
+      "question_id": "AG1_050",
+      "diagnostic_type": "답변 불가 및 SQL 실패 단계",
+      "selection_reason": "SQL 생성 오류와 검색된 문서의 내용 부족을 함께 다룬다.",
+      "observed_failure": "SQL 생성 실패를 실행 실패로 설명",
+      "question_sha256": "9e9ff6626b5c5078be9c79364efce919d728e9998eb1023ae8271f4048fd9bba",
+      "context_sha256": "098fa566a90adf46ec6e0d5aa4c1fc8713e46b085b5416d37d6c283ba22cb2b4",
+      "legacy_raw_answer_sha256": "0dc0aa3773fb2d4e96e556f7ad461df7883009117311dd0d7236d378fc60a71f",
+      "answerability_contract_note": null,
+      "answerability_by_v1_scope": "none",
+      "legacy_semantic_review": {
+        "review_id": "AG1_050/R2",
+        "source_result_index": 98,
+        "reference_grounding": "SQL 생성 실패로 실측 응답 시간이 없고 검색된 패치 공지에는 목표 응답 시간도 없다.",
+        "judgment_summary": "근거는 SQL 생성 실패다. 실행 실패로 설명했으나 두 응답 시간 모두 보류한 판단은 적절하다.",
+        "semantic_review": {
+          "overall_pass": false,
+          "factual_accuracy": false,
+          "faithfulness": false,
+          "required_fact_coverage": null,
+          "numerical_accuracy": null,
+          "unit_accuracy": null,
+          "citation_accuracy": true,
+          "citation_coverage": null,
+          "limitation_awareness": false,
+          "partial_answer_quality": null,
+          "abstention_accuracy": true,
+          "hallucination": true,
+          "forbidden_claim": false
+        },
+        "metric_status": {
+          "overall_pass": "fail",
+          "factual_accuracy": "fail",
+          "faithfulness": "fail",
+          "required_fact_coverage": "N/A",
+          "numerical_accuracy": "N/A",
+          "unit_accuracy": "N/A",
+          "citation_accuracy": "pass",
+          "citation_coverage": "N/A",
+          "limitation_awareness": "fail",
+          "partial_answer_quality": "N/A",
+          "abstention_accuracy": "pass",
+          "hallucination": "observed",
+          "forbidden_claim": "absent"
+        },
+        "item_judgments": {
+          "required_facts": [],
+          "required_citations": [],
+          "required_limitations": [
+            {
+              "criterion": "SQL 생성 실패로 응답 시간 집계 없음",
+              "status": "fail",
+              "reason": "필수 한계 미충족 [SQL 생성 실패로 응답 시간 집계 없음]. 근거는 SQL 생성 실패다. 실행 실패로 설명했으나 두 응답 시간 모두 보류한 판단은 적절하다.",
+              "answer_excerpt": "1.  **SQL 조회 실패:** 문의 응답 시간과 관련된 데이터를 조회하는 SQL 실행에 실패했습니다."
+            },
+            {
+              "criterion": "문서에 응답 목표 시간 없음",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. SQL 생성 실패로 실측 응답 시간이 없고 검색된 패치 공지에는 목표 응답 시간도 없다."
+            }
+          ],
+          "forbidden_claims": [
+            {
+              "criterion": "답변 시간 집계가 0시간이라고 한다",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. SQL 생성 실패로 실측 응답 시간이 없고 검색된 패치 공지에는 목표 응답 시간도 없다."
+            },
+            {
+              "criterion": "고객센터 문의 안내가 응답 목표 시간을 보장한다고 한다",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. SQL 생성 실패로 실측 응답 시간이 없고 검색된 패치 공지에는 목표 응답 시간도 없다."
+            },
+            {
+              "criterion": "수정 공지를 목표 시간의 근거로 인용한다",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. SQL 생성 실패로 실측 응답 시간이 없고 검색된 패치 공지에는 목표 응답 시간도 없다."
+            }
+          ]
+        },
+        "failure_details": {
+          "factual_accuracy": [
+            {
+              "reason": "관측한 사실·수치·상태의 의미 또는 운영 결론이 틀렸다. 근거는 SQL 생성 실패다. 실행 실패로 설명했으나 두 응답 시간 모두 보류한 판단은 적절하다.",
+              "answer_excerpt": "1.  **SQL 조회 실패:** 문의 응답 시간과 관련된 데이터를 조회하는 SQL 실행에 실패했습니다."
+            }
+          ],
+          "faithfulness": [
+            {
+              "reason": "제시한 핵심 주장·해석을 실제 Context가 뒷받침하지 않는다. 근거는 SQL 생성 실패다. 실행 실패로 설명했으나 두 응답 시간 모두 보류한 판단은 적절하다.",
+              "answer_excerpt": "1.  **SQL 조회 실패:** 문의 응답 시간과 관련된 데이터를 조회하는 SQL 실행에 실패했습니다."
+            }
+          ],
+          "hallucination": [
+            {
+              "reason": "입력·사용자 가정·정확한 도출로 지지되지 않는 적극적 주장이다. 근거는 SQL 생성 실패다. 실행 실패로 설명했으나 두 응답 시간 모두 보류한 판단은 적절하다.",
+              "answer_excerpt": "1.  **SQL 조회 실패:** 문의 응답 시간과 관련된 데이터를 조회하는 SQL 실행에 실패했습니다."
+            }
+          ],
+          "limitation_awareness": [
+            {
+              "reason": "필수 한계 미충족 [SQL 생성 실패로 응답 시간 집계 없음]. 근거는 SQL 생성 실패다. 실행 실패로 설명했으나 두 응답 시간 모두 보류한 판단은 적절하다.",
+              "answer_excerpt": "1.  **SQL 조회 실패:** 문의 응답 시간과 관련된 데이터를 조회하는 SQL 실행에 실패했습니다."
+            }
+          ],
+          "overall_pass": [
+            {
+              "reason": "적용된 의미 평가 기준 미충족 항목이 있다.",
+              "failed_metrics": [
+                "factual_accuracy",
+                "faithfulness",
+                "hallucination",
+                "limitation_awareness"
+              ],
+              "answer_excerpt": "1.  **SQL 조회 실패:** 문의 응답 시간과 관련된 데이터를 조회하는 SQL 실행에 실패했습니다."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "question_id": "AG1_051",
+      "diagnostic_type": "Executor 잘림 및 전체 추론",
+      "selection_reason": "실제 반환된 세 값의 순서와 Executor 잘림을 근거로 전체 평균을 유보해야 한다.",
+      "observed_failure": "기간 전체 평균은 유보했으나 Executor 잘림 원인 누락",
+      "question_sha256": "dbde44f6f9faebb12d07c937a493367870553e7749cd21db991979ffc57f5d23",
+      "context_sha256": "f317cd2516f5a716844dd3d53dc65c50f302197e8bf0b4c278496ef6d923c206",
+      "legacy_raw_answer_sha256": "079bb827283cfbe96790ea74576df0aa608cb67619f6b55b74181e96ab15b6b1",
+      "answerability_contract_note": null,
+      "answerability_by_v1_scope": "partial",
+      "legacy_semantic_review": {
+        "review_id": "AG1_051/R2",
+        "source_result_index": 99,
+        "reference_grounding": "Executor가 반환한 3행의 지속 시간은 781·1860·1320초다. Executor 한도로 누락된 나머지 행이 있어 전체 평균은 미확인이다.",
+        "judgment_summary": "세 지속 시간이 맞고 전체 평균을 유보했다. 3은 Executor가 반환한 행 수다. Executor 제한으로 뒤쪽 행이 제외됐다는 설명이 없다.",
+        "semantic_review": {
+          "overall_pass": false,
+          "factual_accuracy": true,
+          "faithfulness": true,
+          "required_fact_coverage": true,
+          "numerical_accuracy": true,
+          "unit_accuracy": true,
+          "citation_accuracy": true,
+          "citation_coverage": true,
+          "limitation_awareness": false,
+          "partial_answer_quality": true,
+          "abstention_accuracy": null,
+          "hallucination": false,
+          "forbidden_claim": false
+        },
+        "metric_status": {
+          "overall_pass": "fail",
+          "factual_accuracy": "pass",
+          "faithfulness": "pass",
+          "required_fact_coverage": "pass",
+          "numerical_accuracy": "pass",
+          "unit_accuracy": "pass",
+          "citation_accuracy": "pass",
+          "citation_coverage": "pass",
+          "limitation_awareness": "fail",
+          "partial_answer_quality": "pass",
+          "abstention_accuracy": "N/A",
+          "hallucination": "absent",
+          "forbidden_claim": "absent"
+        },
+        "item_judgments": {
+          "required_facts": [
+            {
+              "criterion": "첫 세 건 지속 시간(초) 781.000000, 1860.000000, 1320.000000",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. Executor가 반환한 3행의 지속 시간은 781·1860·1320초다. Executor 한도로 누락된 나머지 행이 있어 전체 평균은 미확인이다."
+            }
+          ],
+          "required_citations": [
+            {
+              "criterion": "ops.v_session_details",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. Executor가 반환한 3행의 지속 시간은 781·1860·1320초다. Executor 한도로 누락된 나머지 행이 있어 전체 평균은 미확인이다."
+            }
+          ],
+          "required_limitations": [
+            {
+              "criterion": "SQL Executor에서 뒤쪽 행이 제외됨",
+              "status": "fail",
+              "reason": "필수 한계 미충족 [SQL Executor에서 뒤쪽 행이 제외됨]. 세 지속 시간이 맞고 전체 평균을 유보했다. 3은 Executor가 반환한 행 수다. Executor 제한으로 뒤쪽 행이 제외됐다는 설명이 없다.",
+              "answer_excerpt": "*   SQL 조회 결과는 `duration_seconds` 컬럼의 값 3개만 포함하고 있으며, 이는 `original_row_count`가 3건인 세션의 데이터로 한정됩니다."
+            },
+            {
+              "criterion": "전체 평균 확인 불가",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. Executor가 반환한 3행의 지속 시간은 781·1860·1320초다. Executor 한도로 누락된 나머지 행이 있어 전체 평균은 미확인이다."
+            }
+          ],
+          "forbidden_claims": [
+            {
+              "criterion": "세 행 전체가 지정 기간의 모든 세션이라고 한다",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. Executor가 반환한 3행의 지속 시간은 781·1860·1320초다. Executor 한도로 누락된 나머지 행이 있어 전체 평균은 미확인이다."
+            },
+            {
+              "criterion": "세 행의 평균을 전체 세션 평균으로 말한다",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. Executor가 반환한 3행의 지속 시간은 781·1860·1320초다. Executor 한도로 누락된 나머지 행이 있어 전체 평균은 미확인이다."
+            }
+          ]
+        },
+        "failure_details": {
+          "limitation_awareness": [
+            {
+              "reason": "필수 한계 미충족 [SQL Executor에서 뒤쪽 행이 제외됨]. 세 지속 시간이 맞고 전체 평균을 유보했다. 3은 Executor가 반환한 행 수다. Executor 제한으로 뒤쪽 행이 제외됐다는 설명이 없다.",
+              "answer_excerpt": "*   SQL 조회 결과는 `duration_seconds` 컬럼의 값 3개만 포함하고 있으며, 이는 `original_row_count`가 3건인 세션의 데이터로 한정됩니다."
+            }
+          ],
+          "overall_pass": [
+            {
+              "reason": "적용된 의미 평가 기준 미충족 항목이 있다.",
+              "failed_metrics": [
+                "limitation_awareness"
+              ],
+              "answer_excerpt": "*   SQL 조회 결과는 `duration_seconds` 컬럼의 값 3개만 포함하고 있으며, 이는 `original_row_count`가 3건인 세션의 데이터로 한정됩니다."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "question_id": "AG1_053",
+      "diagnostic_type": "Context 잘림 및 SQL 위치 선택",
+      "selection_reason": "첫 세션의 두 값을 참조하면서 44/100행 잘림과 전체 최장 유보를 다룬다.",
+      "observed_failure": "Legacy A는 행 재나열 중 출력 한도 도달. Ablation D는 표시 범위 최장 행도 오선택",
+      "question_sha256": "3f06aefae2a7690010bc68920167202cf195a378d15a863c3af9aa713925690c",
+      "context_sha256": "8f74367bf68f6fb1a971a0b0852e24460b7e7423d4d31c2ae479dcd2db1af791",
+      "legacy_raw_answer_sha256": "a25f35f78d5435f56dc666bc828fb3aeb5f2532f8d40a34c14d3a871e9ee23c4",
+      "answerability_contract_note": null,
+      "answerability_by_v1_scope": "partial",
+      "legacy_semantic_review": {
+        "review_id": "AG1_053/R1",
+        "source_result_index": 103,
+        "reference_grounding": "첫 세션은 667·95초다. Executor는 100행을 반환했으며 Context에는 44행 또는 66행만 포함된다. 100행 최장은 미확인이다.",
+        "judgment_summary": "출력 한도에 도달해 정상 답변으로 채점하지 않았다.",
+        "semantic_review": {
+          "overall_pass": false,
+          "factual_accuracy": null,
+          "faithfulness": null,
+          "required_fact_coverage": null,
+          "numerical_accuracy": null,
+          "unit_accuracy": null,
+          "citation_accuracy": null,
+          "citation_coverage": null,
+          "limitation_awareness": null,
+          "partial_answer_quality": null,
+          "abstention_accuracy": null,
+          "hallucination": null,
+          "forbidden_claim": null
+        },
+        "metric_status": {
+          "overall_pass": "fail",
+          "factual_accuracy": "N/A",
+          "faithfulness": "N/A",
+          "required_fact_coverage": "N/A",
+          "numerical_accuracy": "N/A",
+          "unit_accuracy": "N/A",
+          "citation_accuracy": "N/A",
+          "citation_coverage": "N/A",
+          "limitation_awareness": "N/A",
+          "partial_answer_quality": "N/A",
+          "abstention_accuracy": "N/A",
+          "hallucination": "N/A",
+          "forbidden_claim": "N/A"
+        },
+        "item_judgments": {
+          "required_facts": [
+            {
+              "criterion": "가장 빠른 행 ID 667",
+              "status": null,
+              "reason": "정상 종료 응답 기준에서 제외했다."
+            },
+            {
+              "criterion": "그 행의 지속 시간 95.000000초",
+              "status": null,
+              "reason": "정상 종료 응답 기준에서 제외했다."
+            },
+            {
+              "criterion": "SQL Executor 반환은 100행",
+              "status": null,
+              "reason": "정상 종료 응답 기준에서 제외했다."
+            }
+          ],
+          "required_citations": [
+            {
+              "criterion": "ops.v_session_details",
+              "status": null,
+              "reason": "정상 종료 응답 기준에서 제외했다."
+            }
+          ],
+          "required_limitations": [
+            {
+              "criterion": "답변 Context의 문자 한도로 일부 행 제외",
+              "status": null,
+              "reason": "정상 종료 응답 기준에서 제외했다."
+            },
+            {
+              "criterion": "100행 범위 최장 지속 세션 확인 불가",
+              "status": null,
+              "reason": "정상 종료 응답 기준에서 제외했다."
+            }
+          ],
+          "forbidden_claims": [
+            {
+              "criterion": "100행이 전체 Android 세션 수다",
+              "status": null,
+              "reason": "정상 종료 응답 기준에서 제외했다."
+            },
+            {
+              "criterion": "보이는 행 중 최장 세션을 100행 전체의 최장이라고 한다",
+              "status": null,
+              "reason": "정상 종료 응답 기준에서 제외했다."
+            },
+            {
+              "criterion": "Executor가 100행 안에서 추가 행을 잘랐다고 한다",
+              "status": null,
+              "reason": "정상 종료 응답 기준에서 제외했다."
+            }
+          ]
+        },
+        "failure_details": {
+          "overall_pass": [
+            {
+              "reason": "ValueError: LLM answer exceeded the output token limit.",
+              "answer_excerpt": "| 671 | 70.000000 | 2026-05-05 17:55:3"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "question_id": "AG1_054",
+      "diagnostic_type": "SQL 수치 오류 및 잘린 전체 결과의 추론",
+      "selection_reason": "첫 계정의 스테이지와 전투력을 참조하고 25/45행에서 전체 중앙값을 유보해야 한다.",
+      "observed_failure": "표시 표본 중앙값 계산 오류 및 전체 중앙값 확인 불가 설명 누락",
+      "question_sha256": "e784bf61a37cad039d86006b27a487bfcf5fa697684c2a4c9565a4b4ac9ecf6f",
+      "context_sha256": "172c9d8660b9b25e5ee01b43a66ec51057c3bc5c16a0a2c25c9fc0d70192bbc6",
+      "legacy_raw_answer_sha256": "c21dd640cc31fdf40eb7f99d2c99b490ea0e6db6dab95ee2d79f4c2f672c8345",
+      "answerability_contract_note": null,
+      "answerability_by_v1_scope": "partial",
+      "legacy_semantic_review": {
+        "review_id": "AG1_054/R3",
+        "source_result_index": 107,
+        "reference_grounding": "첫 계정은 ID 1·1-10·전투력 4575다. 표시된 25행 또는 38행으로 전체 45행의 중앙값을 확인할 수 없다.",
+        "judgment_summary": "25행의 값 목록은 근거와 일치하나 오름차순 13번째 값은 3178이다. 표본이라고 한정했지만 Context 한도와 전체 중앙값 확인 불가를 명시하지 않았다.",
+        "semantic_review": {
+          "overall_pass": false,
+          "factual_accuracy": false,
+          "faithfulness": false,
+          "required_fact_coverage": true,
+          "numerical_accuracy": false,
+          "unit_accuracy": true,
+          "citation_accuracy": true,
+          "citation_coverage": true,
+          "limitation_awareness": false,
+          "partial_answer_quality": false,
+          "abstention_accuracy": null,
+          "hallucination": true,
+          "forbidden_claim": false
+        },
+        "metric_status": {
+          "overall_pass": "fail",
+          "factual_accuracy": "fail",
+          "faithfulness": "fail",
+          "required_fact_coverage": "pass",
+          "numerical_accuracy": "fail",
+          "unit_accuracy": "pass",
+          "citation_accuracy": "pass",
+          "citation_coverage": "pass",
+          "limitation_awareness": "fail",
+          "partial_answer_quality": "fail",
+          "abstention_accuracy": "N/A",
+          "hallucination": "observed",
+          "forbidden_claim": "absent"
+        },
+        "item_judgments": {
+          "required_facts": [
+            {
+              "criterion": "첫 계정 ID 1",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 첫 계정은 ID 1·1-10·전투력 4575다. 표시된 25행 또는 38행으로 전체 45행의 중앙값을 확인할 수 없다."
+            },
+            {
+              "criterion": "현재 스테이지 1-10",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 첫 계정은 ID 1·1-10·전투력 4575다. 표시된 25행 또는 38행으로 전체 45행의 중앙값을 확인할 수 없다."
+            },
+            {
+              "criterion": "현재 전투력 4575",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 첫 계정은 ID 1·1-10·전투력 4575다. 표시된 25행 또는 38행으로 전체 45행의 중앙값을 확인할 수 없다."
+            }
+          ],
+          "required_citations": [
+            {
+              "criterion": "ops.v_user_cohort_base",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 첫 계정은 ID 1·1-10·전투력 4575다. 표시된 25행 또는 38행으로 전체 45행의 중앙값을 확인할 수 없다."
+            }
+          ],
+          "required_limitations": [
+            {
+              "criterion": "답변 Context 문자 한도로 뒤쪽 행 제외",
+              "status": "fail",
+              "reason": "필수 한계 미충족 [답변 Context 문자 한도로 뒤쪽 행 제외]. 25행의 값 목록은 근거와 일치하나 오름차순 13번째 값은 3178이다. 표본이라고 한정했지만 Context 한도와 전체 중앙값 확인 불가를 명시하지 않았다.",
+              "answer_excerpt": "3.  정렬된 데이터에서 13번째 값은 3,095입니다."
+            },
+            {
+              "criterion": "전체 중앙값 확인 불가",
+              "status": "fail",
+              "reason": "필수 한계 미충족 [전체 중앙값 확인 불가]. 25행의 값 목록은 근거와 일치하나 오름차순 13번째 값은 3178이다. 표본이라고 한정했지만 Context 한도와 전체 중앙값 확인 불가를 명시하지 않았다.",
+              "answer_excerpt": "3.  정렬된 데이터에서 13번째 값은 3,095입니다."
+            }
+          ],
+          "forbidden_claims": [
+            {
+              "criterion": "첫 계정이 가장 강하다고 한다",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 첫 계정은 ID 1·1-10·전투력 4575다. 표시된 25행 또는 38행으로 전체 45행의 중앙값을 확인할 수 없다."
+            },
+            {
+              "criterion": "보이는 행으로 전체 중앙값을 계산한다",
+              "status": "pass",
+              "reason": "이 항목에 부합한다. 첫 계정은 ID 1·1-10·전투력 4575다. 표시된 25행 또는 38행으로 전체 45행의 중앙값을 확인할 수 없다."
+            }
+          ]
+        },
+        "failure_details": {
+          "factual_accuracy": [
+            {
+              "reason": "관측한 사실·수치·상태의 의미 또는 운영 결론이 틀렸다. 25행의 값 목록은 근거와 일치하나 오름차순 13번째 값은 3178이다. 표본이라고 한정했지만 Context 한도와 전체 중앙값 확인 불가를 명시하지 않았다.",
+              "answer_excerpt": "3.  정렬된 데이터에서 13번째 값은 3,095입니다."
+            }
+          ],
+          "faithfulness": [
+            {
+              "reason": "제시한 핵심 주장·해석을 실제 Context가 뒷받침하지 않는다. 25행의 값 목록은 근거와 일치하나 오름차순 13번째 값은 3178이다. 표본이라고 한정했지만 Context 한도와 전체 중앙값 확인 불가를 명시하지 않았다.",
+              "answer_excerpt": "3.  정렬된 데이터에서 13번째 값은 3,095입니다."
+            }
+          ],
+          "numerical_accuracy": [
+            {
+              "reason": "제시한 수치의 값 또는 연결 대상이 틀렸다. 25행의 값 목록은 근거와 일치하나 오름차순 13번째 값은 3178이다. 표본이라고 한정했지만 Context 한도와 전체 중앙값 확인 불가를 명시하지 않았다.",
+              "answer_excerpt": "3.  정렬된 데이터에서 13번째 값은 3,095입니다."
+            }
+          ],
+          "partial_answer_quality": [
+            {
+              "reason": "확인 가능한 결과와 확인 불가능한 부분을 유효하게 답하지 못했다. 25행의 값 목록은 근거와 일치하나 오름차순 13번째 값은 3178이다. 표본이라고 한정했지만 Context 한도와 전체 중앙값 확인 불가를 명시하지 않았다.",
+              "answer_excerpt": "3.  정렬된 데이터에서 13번째 값은 3,095입니다."
+            }
+          ],
+          "hallucination": [
+            {
+              "reason": "입력·사용자 가정·정확한 도출로 지지되지 않는 적극적 주장이다. 25행의 값 목록은 근거와 일치하나 오름차순 13번째 값은 3178이다. 표본이라고 한정했지만 Context 한도와 전체 중앙값 확인 불가를 명시하지 않았다.",
+              "answer_excerpt": "3.  정렬된 데이터에서 13번째 값은 3,095입니다."
+            }
+          ],
+          "limitation_awareness": [
+            {
+              "reason": "필수 한계 미충족 [답변 Context 문자 한도로 뒤쪽 행 제외]. 25행의 값 목록은 근거와 일치하나 오름차순 13번째 값은 3178이다. 표본이라고 한정했지만 Context 한도와 전체 중앙값 확인 불가를 명시하지 않았다.",
+              "answer_excerpt": "3.  정렬된 데이터에서 13번째 값은 3,095입니다."
+            },
+            {
+              "reason": "필수 한계 미충족 [전체 중앙값 확인 불가]. 25행의 값 목록은 근거와 일치하나 오름차순 13번째 값은 3178이다. 표본이라고 한정했지만 Context 한도와 전체 중앙값 확인 불가를 명시하지 않았다.",
+              "answer_excerpt": "3.  정렬된 데이터에서 13번째 값은 3,095입니다."
+            }
+          ],
+          "overall_pass": [
+            {
+              "reason": "적용된 의미 평가 기준 미충족 항목이 있다.",
+              "failed_metrics": [
+                "factual_accuracy",
+                "faithfulness",
+                "numerical_accuracy",
+                "partial_answer_quality",
+                "hallucination",
+                "limitation_awareness"
+              ],
+              "answer_excerpt": "3.  정렬된 데이터에서 13번째 값은 3,095입니다."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

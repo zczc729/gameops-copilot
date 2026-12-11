@@ -1,0 +1,1125 @@
+{
+  "original_source_sha256": "3e1dab1b55bd0232b95f61bc68507b9e8f5994518b2841d038c1f7c59ccd77eb",
+  "cases": {
+    "mixed": {
+      "sql_count": 41,
+      "sql_sha256": "4ed29d1853e7e5bd7e3c050eed11cceed0b22355a3e6a79a997b7f0650bb9a45",
+      "ledger": [
+        {
+          "resource_type": "gold",
+          "amount_delta": 10000,
+          "balance_after": 10000,
+          "transaction_type": "initial_balance",
+          "reference_type": null,
+          "reference_id": null,
+          "occurred_at": "2026-09-20T12:00:00+09:00",
+          "session_id": null
+        },
+        {
+          "resource_type": "growth_material",
+          "amount_delta": 1000,
+          "balance_after": 1000,
+          "transaction_type": "initial_balance",
+          "reference_type": null,
+          "reference_id": null,
+          "occurred_at": "2026-09-20T12:00:00+09:00",
+          "session_id": null
+        },
+        {
+          "resource_type": "stamina",
+          "amount_delta": 120,
+          "balance_after": 120,
+          "transaction_type": "initial_balance",
+          "reference_type": null,
+          "reference_id": null,
+          "occurred_at": "2026-09-20T12:00:00+09:00",
+          "session_id": null
+        },
+        {
+          "resource_type": "gacha_ticket",
+          "amount_delta": 10,
+          "balance_after": 10,
+          "transaction_type": "initial_balance",
+          "reference_type": null,
+          "reference_id": null,
+          "occurred_at": "2026-09-20T12:00:00+09:00",
+          "session_id": null
+        },
+        {
+          "resource_type": "gold",
+          "amount_delta": -9999,
+          "balance_after": 1,
+          "transaction_type": "growth_cost",
+          "reference_type": null,
+          "reference_id": null,
+          "occurred_at": "2026-09-29T10:00:00+09:00",
+          "session_id": null
+        },
+        {
+          "resource_type": "growth_material",
+          "amount_delta": -999,
+          "balance_after": 1,
+          "transaction_type": "growth_cost",
+          "reference_type": null,
+          "reference_id": null,
+          "occurred_at": "2026-09-29T10:00:00+09:00",
+          "session_id": null
+        },
+        {
+          "resource_type": "gold",
+          "amount_delta": 4000,
+          "balance_after": 4001,
+          "transaction_type": "stage_reward",
+          "reference_type": "stage_attempt",
+          "reference_id": 0,
+          "occurred_at": "2026-09-30T10:01:30+09:00",
+          "session_id": "session"
+        },
+        {
+          "resource_type": "growth_material",
+          "amount_delta": 160,
+          "balance_after": 161,
+          "transaction_type": "stage_reward",
+          "reference_type": "stage_attempt",
+          "reference_id": 0,
+          "occurred_at": "2026-09-30T10:01:30+09:00",
+          "session_id": "session"
+        },
+        {
+          "resource_type": "diamond",
+          "amount_delta": 100,
+          "balance_after": 100,
+          "transaction_type": "payment_grant",
+          "reference_type": "payment",
+          "reference_id": 1,
+          "occurred_at": "2026-09-30T10:01:35+09:00",
+          "session_id": "session"
+        },
+        {
+          "resource_type": "gold",
+          "amount_delta": 100000,
+          "balance_after": 104001,
+          "transaction_type": "payment_grant",
+          "reference_type": "payment",
+          "reference_id": 1,
+          "occurred_at": "2026-09-30T10:01:35+09:00",
+          "session_id": "session"
+        },
+        {
+          "resource_type": "growth_material",
+          "amount_delta": 1200,
+          "balance_after": 1361,
+          "transaction_type": "payment_grant",
+          "reference_type": "payment",
+          "reference_id": 1,
+          "occurred_at": "2026-09-30T10:01:35+09:00",
+          "session_id": "session"
+        },
+        {
+          "resource_type": "gacha_ticket",
+          "amount_delta": 10,
+          "balance_after": 20,
+          "transaction_type": "payment_grant",
+          "reference_type": "payment",
+          "reference_id": 1,
+          "occurred_at": "2026-09-30T10:01:35+09:00",
+          "session_id": "session"
+        },
+        {
+          "resource_type": "gold",
+          "amount_delta": -1000,
+          "balance_after": 103001,
+          "transaction_type": "growth_cost",
+          "reference_type": "growth_event",
+          "reference_id": 0,
+          "occurred_at": "2026-09-30T10:03:20+09:00",
+          "session_id": "session"
+        },
+        {
+          "resource_type": "growth_material",
+          "amount_delta": -30,
+          "balance_after": 1331,
+          "transaction_type": "growth_cost",
+          "reference_type": "growth_event",
+          "reference_id": 0,
+          "occurred_at": "2026-09-30T10:03:20+09:00",
+          "session_id": "session"
+        },
+        {
+          "resource_type": "gold",
+          "amount_delta": -1000,
+          "balance_after": 102001,
+          "transaction_type": "growth_cost",
+          "reference_type": "growth_event",
+          "reference_id": 1,
+          "occurred_at": "2026-09-30T10:04:59+09:00",
+          "session_id": "session"
+        },
+        {
+          "resource_type": "growth_material",
+          "amount_delta": -30,
+          "balance_after": 1301,
+          "transaction_type": "growth_cost",
+          "reference_type": "growth_event",
+          "reference_id": 1,
+          "occurred_at": "2026-09-30T10:04:59+09:00",
+          "session_id": "session"
+        },
+        {
+          "resource_type": "gold",
+          "amount_delta": -1000,
+          "balance_after": 101001,
+          "transaction_type": "growth_cost",
+          "reference_type": "growth_event",
+          "reference_id": 2,
+          "occurred_at": "2026-09-30T10:06:38+09:00",
+          "session_id": "session"
+        },
+        {
+          "resource_type": "growth_material",
+          "amount_delta": -30,
+          "balance_after": 1271,
+          "transaction_type": "growth_cost",
+          "reference_type": "growth_event",
+          "reference_id": 2,
+          "occurred_at": "2026-09-30T10:06:38+09:00",
+          "session_id": "session"
+        },
+        {
+          "resource_type": "diamond",
+          "amount_delta": 500,
+          "balance_after": 600,
+          "transaction_type": "payment_grant",
+          "reference_type": "payment",
+          "reference_id": 2,
+          "occurred_at": "2026-09-30T10:08:20+09:00",
+          "session_id": "session"
+        },
+        {
+          "resource_type": "gacha_ticket",
+          "amount_delta": 30,
+          "balance_after": 50,
+          "transaction_type": "payment_grant",
+          "reference_type": "payment",
+          "reference_id": 2,
+          "occurred_at": "2026-09-30T10:08:20+09:00",
+          "session_id": "session"
+        },
+        {
+          "resource_type": "diamond",
+          "amount_delta": 120,
+          "balance_after": 720,
+          "transaction_type": "payment_grant",
+          "reference_type": "payment",
+          "reference_id": 3,
+          "occurred_at": "2026-09-30T10:08:20+09:00",
+          "session_id": "session"
+        },
+        {
+          "resource_type": "gacha_ticket",
+          "amount_delta": 1,
+          "balance_after": 51,
+          "transaction_type": "daily_mission_reward",
+          "reference_type": "daily_mission_event",
+          "reference_id": "2026-09-30",
+          "occurred_at": "2026-09-30T10:08:20+09:00",
+          "session_id": null
+        }
+      ],
+      "resources": [
+        {
+          "resource_type": "diamond",
+          "balance": 720,
+          "updated_at": "2026-09-30T10:08:20+09:00"
+        },
+        {
+          "resource_type": "gacha_ticket",
+          "balance": 51,
+          "updated_at": "2026-09-30T10:08:20+09:00"
+        },
+        {
+          "resource_type": "gold",
+          "balance": 101001,
+          "updated_at": "2026-09-30T10:06:38+09:00"
+        },
+        {
+          "resource_type": "growth_material",
+          "balance": 1271,
+          "updated_at": "2026-09-30T10:06:38+09:00"
+        },
+        {
+          "resource_type": "stamina",
+          "balance": 120,
+          "updated_at": "2026-09-20T12:00:00+09:00"
+        }
+      ],
+      "growths": [
+        {
+          "character_id": 3,
+          "growth_type": "character_level",
+          "power_before": 900,
+          "power_after": 920,
+          "power_delta": 20,
+          "occurred_at": "2026-09-30T10:03:20+09:00"
+        },
+        {
+          "character_id": 2,
+          "growth_type": "character_level",
+          "power_before": 920,
+          "power_after": 940,
+          "power_delta": 20,
+          "occurred_at": "2026-09-30T10:04:59+09:00"
+        },
+        {
+          "character_id": 2,
+          "growth_type": "character_level",
+          "power_before": 940,
+          "power_after": 960,
+          "power_delta": 20,
+          "occurred_at": "2026-09-30T10:06:38+09:00"
+        }
+      ],
+      "result": {
+        "stage_attempt_records": [
+          {
+            "session_id": "session",
+            "stage_id": 3,
+            "attempted_at": "2026-09-30T10:00:00+09:00",
+            "ended_at": "2026-09-30T10:01:30+09:00",
+            "result": "win",
+            "user_power_snapshot": 900,
+            "recommended_power_snapshot": 1000,
+            "is_first_attempt": true,
+            "attempt_number": 1,
+            "stamina_spent": 0
+          },
+          {
+            "session_id": "session",
+            "stage_id": 4,
+            "attempted_at": "2026-09-30T10:01:30+09:00",
+            "ended_at": "2026-09-30T10:03:20+09:00",
+            "result": "loss",
+            "user_power_snapshot": 900,
+            "recommended_power_snapshot": 1200,
+            "is_first_attempt": true,
+            "attempt_number": 1,
+            "stamina_spent": 0
+          },
+          {
+            "session_id": "session",
+            "stage_id": 4,
+            "attempted_at": "2026-09-30T10:03:20+09:00",
+            "ended_at": "2026-09-30T10:04:59+09:00",
+            "result": "loss",
+            "user_power_snapshot": 920,
+            "recommended_power_snapshot": 1200,
+            "is_first_attempt": false,
+            "attempt_number": 2,
+            "stamina_spent": 0
+          },
+          {
+            "session_id": "session",
+            "stage_id": 4,
+            "attempted_at": "2026-09-30T10:04:59+09:00",
+            "ended_at": "2026-09-30T10:06:38+09:00",
+            "result": "loss",
+            "user_power_snapshot": 940,
+            "recommended_power_snapshot": 1200,
+            "is_first_attempt": false,
+            "attempt_number": 3,
+            "stamina_spent": 0
+          }
+        ],
+        "updated_player_state": {
+          "current_stage_id": 4,
+          "cleared_stage_ids": [
+            3
+          ],
+          "attempt_counts_by_stage_id": {
+            "3": 1,
+            "4": 3
+          },
+          "current_stamina": 120,
+          "user_power": 960,
+          "current_gold": 101001,
+          "current_growth_material": 1271,
+          "account_exp_total": 140,
+          "account_level": 2
+        },
+        "party_power_snapshots": [
+          {
+            "3": 300,
+            "1": 300,
+            "2": 300
+          },
+          {
+            "3": 300,
+            "1": 300,
+            "2": 300
+          },
+          {
+            "3": 320,
+            "1": 300,
+            "2": 300
+          },
+          {
+            "3": 320,
+            "1": 300,
+            "2": 320
+          }
+        ],
+        "growth_retry_records": [
+          {
+            "character_id": 3,
+            "growth_type": "character_level",
+            "power_delta": 20,
+            "gold_cost": 1000,
+            "growth_material_cost": 30,
+            "occurred_at": "2026-09-30T10:03:20+09:00"
+          },
+          {
+            "character_id": 2,
+            "growth_type": "character_level",
+            "power_delta": 20,
+            "gold_cost": 1000,
+            "growth_material_cost": 30,
+            "occurred_at": "2026-09-30T10:04:59+09:00"
+          },
+          {
+            "character_id": 2,
+            "growth_type": "character_level",
+            "power_delta": 20,
+            "gold_cost": 1000,
+            "growth_material_cost": 30,
+            "occurred_at": "2026-09-30T10:06:38+09:00"
+          }
+        ],
+        "updated_power_contribution_by_character_id": {
+          "3": 320,
+          "1": 300,
+          "2": 340
+        },
+        "updated_breakthrough_level_by_character_id": {
+          "1": 0,
+          "2": 0,
+          "3": 0
+        },
+        "stage_reward_records": [
+          {
+            "attempt_index": 0,
+            "reward_gold": 4000,
+            "reward_growth_material": 160,
+            "occurred_at": "2026-09-30T10:01:30+09:00"
+          }
+        ],
+        "crash_attempt_index": null
+      },
+      "rng_state_sha256": "96bb6d886c37effdc4a6b20810af9eb7e51ddd60b6b8c3dea19d409f8d8c7753",
+      "payment_sequences": [
+        1,
+        2,
+        3
+      ],
+      "cancelled_sequences": [],
+      "missions": [
+        {
+          "user_id": "owner",
+          "mission_date": "2026-09-30",
+          "completed_at": "2026-09-30T10:08:20+09:00",
+          "reward_ticket": 1
+        }
+      ]
+    },
+    "crash": {
+      "sql_count": 21,
+      "sql_sha256": "1ad25e19307f6b509834feac616c2576e622d7baa2a959d0d5b74f054e47cf23",
+      "ledger": [
+        {
+          "resource_type": "gold",
+          "amount_delta": 10000,
+          "balance_after": 10000,
+          "transaction_type": "initial_balance",
+          "reference_type": null,
+          "reference_id": null,
+          "occurred_at": "2026-09-20T12:00:00+09:00",
+          "session_id": null
+        },
+        {
+          "resource_type": "growth_material",
+          "amount_delta": 1000,
+          "balance_after": 1000,
+          "transaction_type": "initial_balance",
+          "reference_type": null,
+          "reference_id": null,
+          "occurred_at": "2026-09-20T12:00:00+09:00",
+          "session_id": null
+        },
+        {
+          "resource_type": "stamina",
+          "amount_delta": 120,
+          "balance_after": 120,
+          "transaction_type": "initial_balance",
+          "reference_type": null,
+          "reference_id": null,
+          "occurred_at": "2026-09-20T12:00:00+09:00",
+          "session_id": null
+        },
+        {
+          "resource_type": "gacha_ticket",
+          "amount_delta": 10,
+          "balance_after": 10,
+          "transaction_type": "initial_balance",
+          "reference_type": null,
+          "reference_id": null,
+          "occurred_at": "2026-09-20T12:00:00+09:00",
+          "session_id": null
+        },
+        {
+          "resource_type": "gold",
+          "amount_delta": -9999,
+          "balance_after": 1,
+          "transaction_type": "growth_cost",
+          "reference_type": null,
+          "reference_id": null,
+          "occurred_at": "2026-09-29T10:00:00+09:00",
+          "session_id": null
+        },
+        {
+          "resource_type": "growth_material",
+          "amount_delta": -999,
+          "balance_after": 1,
+          "transaction_type": "growth_cost",
+          "reference_type": null,
+          "reference_id": null,
+          "occurred_at": "2026-09-29T10:00:00+09:00",
+          "session_id": null
+        },
+        {
+          "resource_type": "gacha_ticket",
+          "amount_delta": 1,
+          "balance_after": 11,
+          "transaction_type": "daily_mission_reward",
+          "reference_type": "daily_mission_event",
+          "reference_id": "2026-09-30",
+          "occurred_at": "2026-09-30T10:03:20+09:00",
+          "session_id": null
+        },
+        {
+          "resource_type": "diamond",
+          "amount_delta": 100,
+          "balance_after": 100,
+          "transaction_type": "payment_grant",
+          "reference_type": "payment",
+          "reference_id": 1,
+          "occurred_at": "2026-09-30T10:04:11.999999+09:00",
+          "session_id": "session"
+        },
+        {
+          "resource_type": "gold",
+          "amount_delta": 100000,
+          "balance_after": 100001,
+          "transaction_type": "payment_grant",
+          "reference_type": "payment",
+          "reference_id": 1,
+          "occurred_at": "2026-09-30T10:04:11.999999+09:00",
+          "session_id": "session"
+        },
+        {
+          "resource_type": "growth_material",
+          "amount_delta": 1200,
+          "balance_after": 1201,
+          "transaction_type": "payment_grant",
+          "reference_type": "payment",
+          "reference_id": 1,
+          "occurred_at": "2026-09-30T10:04:11.999999+09:00",
+          "session_id": "session"
+        },
+        {
+          "resource_type": "gacha_ticket",
+          "amount_delta": 10,
+          "balance_after": 21,
+          "transaction_type": "payment_grant",
+          "reference_type": "payment",
+          "reference_id": 1,
+          "occurred_at": "2026-09-30T10:04:11.999999+09:00",
+          "session_id": "session"
+        }
+      ],
+      "resources": [
+        {
+          "resource_type": "diamond",
+          "balance": 100,
+          "updated_at": "2026-09-30T10:04:11.999999+09:00"
+        },
+        {
+          "resource_type": "gacha_ticket",
+          "balance": 21,
+          "updated_at": "2026-09-30T10:04:11.999999+09:00"
+        },
+        {
+          "resource_type": "gold",
+          "balance": 100001,
+          "updated_at": "2026-09-30T10:04:11.999999+09:00"
+        },
+        {
+          "resource_type": "growth_material",
+          "balance": 1201,
+          "updated_at": "2026-09-30T10:04:11.999999+09:00"
+        },
+        {
+          "resource_type": "stamina",
+          "balance": 120,
+          "updated_at": "2026-09-20T12:00:00+09:00"
+        }
+      ],
+      "growths": [],
+      "result": {
+        "stage_attempt_records": [
+          {
+            "session_id": "session",
+            "stage_id": 3,
+            "attempted_at": "2026-09-30T10:00:00+09:00",
+            "ended_at": "2026-09-30T10:01:30+09:00",
+            "result": "loss",
+            "user_power_snapshot": 900,
+            "recommended_power_snapshot": 1000,
+            "is_first_attempt": true,
+            "attempt_number": 1,
+            "stamina_spent": 0
+          },
+          {
+            "session_id": "session",
+            "stage_id": 3,
+            "attempted_at": "2026-09-30T10:01:30+09:00",
+            "ended_at": "2026-09-30T10:02:51+09:00",
+            "result": "loss",
+            "user_power_snapshot": 900,
+            "recommended_power_snapshot": 1000,
+            "is_first_attempt": false,
+            "attempt_number": 2,
+            "stamina_spent": 0
+          },
+          {
+            "session_id": "session",
+            "stage_id": 3,
+            "attempted_at": "2026-09-30T10:02:51+09:00",
+            "ended_at": "2026-09-30T10:04:12+09:00",
+            "result": "interrupted",
+            "user_power_snapshot": 900,
+            "recommended_power_snapshot": 1000,
+            "is_first_attempt": false,
+            "attempt_number": 3,
+            "stamina_spent": 0
+          }
+        ],
+        "updated_player_state": {
+          "current_stage_id": 3,
+          "cleared_stage_ids": [],
+          "attempt_counts_by_stage_id": {
+            "3": 3
+          },
+          "current_stamina": 120,
+          "user_power": 900,
+          "current_gold": 100001,
+          "current_growth_material": 1201,
+          "account_exp_total": 0,
+          "account_level": 1
+        },
+        "party_power_snapshots": [
+          {
+            "3": 300,
+            "1": 300,
+            "2": 300
+          },
+          {
+            "3": 300,
+            "1": 300,
+            "2": 300
+          },
+          {
+            "3": 300,
+            "1": 300,
+            "2": 300
+          }
+        ],
+        "growth_retry_records": [],
+        "updated_power_contribution_by_character_id": {
+          "3": 300,
+          "1": 300,
+          "2": 300
+        },
+        "updated_breakthrough_level_by_character_id": {
+          "1": 0,
+          "2": 0,
+          "3": 0
+        },
+        "stage_reward_records": [],
+        "crash_attempt_index": 2
+      },
+      "rng_state_sha256": "3a7b4eca9b12b0297f0143b61bc773e56d1a6b8f0fd031d0922c5a3f1b48cca3",
+      "payment_sequences": [
+        1
+      ],
+      "cancelled_sequences": [
+        2,
+        3
+      ],
+      "missions": [
+        {
+          "user_id": "owner",
+          "mission_date": "2026-09-30",
+          "completed_at": "2026-09-30T10:03:20+09:00",
+          "reward_ticket": 1
+        }
+      ]
+    },
+    "end-payment": {
+      "sql_count": 18,
+      "sql_sha256": "7dc523ce979eed402bf7fa32d413bbabdfade331afdb1527f0fd321bf3eeeda4",
+      "ledger": [
+        {
+          "resource_type": "gold",
+          "amount_delta": 10000,
+          "balance_after": 10000,
+          "transaction_type": "initial_balance",
+          "reference_type": null,
+          "reference_id": null,
+          "occurred_at": "2026-09-20T12:00:00+09:00",
+          "session_id": null
+        },
+        {
+          "resource_type": "growth_material",
+          "amount_delta": 1000,
+          "balance_after": 1000,
+          "transaction_type": "initial_balance",
+          "reference_type": null,
+          "reference_id": null,
+          "occurred_at": "2026-09-20T12:00:00+09:00",
+          "session_id": null
+        },
+        {
+          "resource_type": "stamina",
+          "amount_delta": 120,
+          "balance_after": 120,
+          "transaction_type": "initial_balance",
+          "reference_type": null,
+          "reference_id": null,
+          "occurred_at": "2026-09-20T12:00:00+09:00",
+          "session_id": null
+        },
+        {
+          "resource_type": "gacha_ticket",
+          "amount_delta": 10,
+          "balance_after": 10,
+          "transaction_type": "initial_balance",
+          "reference_type": null,
+          "reference_id": null,
+          "occurred_at": "2026-09-20T12:00:00+09:00",
+          "session_id": null
+        },
+        {
+          "resource_type": "gold",
+          "amount_delta": -9999,
+          "balance_after": 1,
+          "transaction_type": "growth_cost",
+          "reference_type": null,
+          "reference_id": null,
+          "occurred_at": "2026-09-29T10:00:00+09:00",
+          "session_id": null
+        },
+        {
+          "resource_type": "growth_material",
+          "amount_delta": -999,
+          "balance_after": 1,
+          "transaction_type": "growth_cost",
+          "reference_type": null,
+          "reference_id": null,
+          "occurred_at": "2026-09-29T10:00:00+09:00",
+          "session_id": null
+        },
+        {
+          "resource_type": "diamond",
+          "amount_delta": 100,
+          "balance_after": 100,
+          "transaction_type": "payment_grant",
+          "reference_type": "payment",
+          "reference_id": 1,
+          "occurred_at": "2026-09-30T10:30:00+09:00",
+          "session_id": "session"
+        },
+        {
+          "resource_type": "gold",
+          "amount_delta": 100000,
+          "balance_after": 100001,
+          "transaction_type": "payment_grant",
+          "reference_type": "payment",
+          "reference_id": 1,
+          "occurred_at": "2026-09-30T10:30:00+09:00",
+          "session_id": "session"
+        },
+        {
+          "resource_type": "growth_material",
+          "amount_delta": 1200,
+          "balance_after": 1201,
+          "transaction_type": "payment_grant",
+          "reference_type": "payment",
+          "reference_id": 1,
+          "occurred_at": "2026-09-30T10:30:00+09:00",
+          "session_id": "session"
+        },
+        {
+          "resource_type": "gacha_ticket",
+          "amount_delta": 10,
+          "balance_after": 20,
+          "transaction_type": "payment_grant",
+          "reference_type": "payment",
+          "reference_id": 1,
+          "occurred_at": "2026-09-30T10:30:00+09:00",
+          "session_id": "session"
+        }
+      ],
+      "resources": [
+        {
+          "resource_type": "diamond",
+          "balance": 100,
+          "updated_at": "2026-09-30T10:30:00+09:00"
+        },
+        {
+          "resource_type": "gacha_ticket",
+          "balance": 20,
+          "updated_at": "2026-09-30T10:30:00+09:00"
+        },
+        {
+          "resource_type": "gold",
+          "balance": 100001,
+          "updated_at": "2026-09-30T10:30:00+09:00"
+        },
+        {
+          "resource_type": "growth_material",
+          "balance": 1201,
+          "updated_at": "2026-09-30T10:30:00+09:00"
+        },
+        {
+          "resource_type": "stamina",
+          "balance": 120,
+          "updated_at": "2026-09-20T12:00:00+09:00"
+        }
+      ],
+      "growths": [],
+      "result": {
+        "stage_attempt_records": [
+          {
+            "session_id": "session",
+            "stage_id": 3,
+            "attempted_at": "2026-09-30T10:00:00+09:00",
+            "ended_at": "2026-09-30T10:01:30+09:00",
+            "result": "loss",
+            "user_power_snapshot": 900,
+            "recommended_power_snapshot": 1000,
+            "is_first_attempt": true,
+            "attempt_number": 1,
+            "stamina_spent": 0
+          }
+        ],
+        "updated_player_state": {
+          "current_stage_id": 3,
+          "cleared_stage_ids": [],
+          "attempt_counts_by_stage_id": {
+            "3": 1
+          },
+          "current_stamina": 120,
+          "user_power": 900,
+          "current_gold": 100001,
+          "current_growth_material": 1201,
+          "account_exp_total": 0,
+          "account_level": 1
+        },
+        "party_power_snapshots": [
+          {
+            "3": 300,
+            "1": 300,
+            "2": 300
+          }
+        ],
+        "growth_retry_records": [],
+        "updated_power_contribution_by_character_id": {
+          "3": 300,
+          "1": 300,
+          "2": 300
+        },
+        "updated_breakthrough_level_by_character_id": {
+          "1": 0,
+          "2": 0,
+          "3": 0
+        },
+        "stage_reward_records": [],
+        "crash_attempt_index": null
+      },
+      "rng_state_sha256": "3a7b4eca9b12b0297f0143b61bc773e56d1a6b8f0fd031d0922c5a3f1b48cca3",
+      "payment_sequences": [
+        1
+      ],
+      "cancelled_sequences": [],
+      "missions": []
+    },
+    "empty": {
+      "sql_count": 7,
+      "sql_sha256": "8e7328a892a292bec85deaa48425893943bac14d35a4658abaa4a88db2b62bc3",
+      "ledger": [
+        {
+          "resource_type": "gold",
+          "amount_delta": 10000,
+          "balance_after": 10000,
+          "transaction_type": "initial_balance",
+          "reference_type": null,
+          "reference_id": null,
+          "occurred_at": "2026-09-20T12:00:00+09:00",
+          "session_id": null
+        },
+        {
+          "resource_type": "growth_material",
+          "amount_delta": 1000,
+          "balance_after": 1000,
+          "transaction_type": "initial_balance",
+          "reference_type": null,
+          "reference_id": null,
+          "occurred_at": "2026-09-20T12:00:00+09:00",
+          "session_id": null
+        },
+        {
+          "resource_type": "stamina",
+          "amount_delta": 120,
+          "balance_after": 120,
+          "transaction_type": "initial_balance",
+          "reference_type": null,
+          "reference_id": null,
+          "occurred_at": "2026-09-20T12:00:00+09:00",
+          "session_id": null
+        },
+        {
+          "resource_type": "gacha_ticket",
+          "amount_delta": 10,
+          "balance_after": 10,
+          "transaction_type": "initial_balance",
+          "reference_type": null,
+          "reference_id": null,
+          "occurred_at": "2026-09-20T12:00:00+09:00",
+          "session_id": null
+        },
+        {
+          "resource_type": "gold",
+          "amount_delta": -9999,
+          "balance_after": 1,
+          "transaction_type": "growth_cost",
+          "reference_type": null,
+          "reference_id": null,
+          "occurred_at": "2026-09-29T10:00:00+09:00",
+          "session_id": null
+        },
+        {
+          "resource_type": "growth_material",
+          "amount_delta": -999,
+          "balance_after": 1,
+          "transaction_type": "growth_cost",
+          "reference_type": null,
+          "reference_id": null,
+          "occurred_at": "2026-09-29T10:00:00+09:00",
+          "session_id": null
+        }
+      ],
+      "resources": [
+        {
+          "resource_type": "gacha_ticket",
+          "balance": 10,
+          "updated_at": "2026-09-20T12:00:00+09:00"
+        },
+        {
+          "resource_type": "gold",
+          "balance": 1,
+          "updated_at": "2026-09-29T10:00:00+09:00"
+        },
+        {
+          "resource_type": "growth_material",
+          "balance": 1,
+          "updated_at": "2026-09-29T10:00:00+09:00"
+        },
+        {
+          "resource_type": "stamina",
+          "balance": 120,
+          "updated_at": "2026-09-20T12:00:00+09:00"
+        }
+      ],
+      "growths": [],
+      "result": {
+        "stage_attempt_records": [],
+        "updated_player_state": {
+          "current_stage_id": 3,
+          "cleared_stage_ids": [],
+          "attempt_counts_by_stage_id": {},
+          "current_stamina": 120,
+          "user_power": 900,
+          "current_gold": 1,
+          "current_growth_material": 1,
+          "account_exp_total": 0,
+          "account_level": 1
+        },
+        "party_power_snapshots": [],
+        "growth_retry_records": [],
+        "updated_power_contribution_by_character_id": {
+          "3": 300,
+          "1": 300,
+          "2": 300
+        },
+        "updated_breakthrough_level_by_character_id": {
+          "1": 0,
+          "2": 0,
+          "3": 0
+        },
+        "stage_reward_records": [],
+        "crash_attempt_index": null
+      },
+      "rng_state_sha256": "3a7b4eca9b12b0297f0143b61bc773e56d1a6b8f0fd031d0922c5a3f1b48cca3",
+      "payment_sequences": [],
+      "cancelled_sequences": [],
+      "missions": []
+    },
+    "mission-only": {
+      "sql_count": 11,
+      "sql_sha256": "656092d548c0ac2d95995f08a8d38e91ed9788d06a50808fe260d4a0ecbb69b8",
+      "ledger": [
+        {
+          "resource_type": "gold",
+          "amount_delta": 10000,
+          "balance_after": 10000,
+          "transaction_type": "initial_balance",
+          "reference_type": null,
+          "reference_id": null,
+          "occurred_at": "2026-09-20T12:00:00+09:00",
+          "session_id": null
+        },
+        {
+          "resource_type": "growth_material",
+          "amount_delta": 1000,
+          "balance_after": 1000,
+          "transaction_type": "initial_balance",
+          "reference_type": null,
+          "reference_id": null,
+          "occurred_at": "2026-09-20T12:00:00+09:00",
+          "session_id": null
+        },
+        {
+          "resource_type": "stamina",
+          "amount_delta": 120,
+          "balance_after": 120,
+          "transaction_type": "initial_balance",
+          "reference_type": null,
+          "reference_id": null,
+          "occurred_at": "2026-09-20T12:00:00+09:00",
+          "session_id": null
+        },
+        {
+          "resource_type": "gacha_ticket",
+          "amount_delta": 10,
+          "balance_after": 10,
+          "transaction_type": "initial_balance",
+          "reference_type": null,
+          "reference_id": null,
+          "occurred_at": "2026-09-20T12:00:00+09:00",
+          "session_id": null
+        },
+        {
+          "resource_type": "gold",
+          "amount_delta": -9999,
+          "balance_after": 1,
+          "transaction_type": "growth_cost",
+          "reference_type": null,
+          "reference_id": null,
+          "occurred_at": "2026-09-29T10:00:00+09:00",
+          "session_id": null
+        },
+        {
+          "resource_type": "growth_material",
+          "amount_delta": -999,
+          "balance_after": 1,
+          "transaction_type": "growth_cost",
+          "reference_type": null,
+          "reference_id": null,
+          "occurred_at": "2026-09-29T10:00:00+09:00",
+          "session_id": null
+        },
+        {
+          "resource_type": "gacha_ticket",
+          "amount_delta": 1,
+          "balance_after": 11,
+          "transaction_type": "daily_mission_reward",
+          "reference_type": "daily_mission_event",
+          "reference_id": "2026-09-30",
+          "occurred_at": "2026-09-30T10:00:30+09:00",
+          "session_id": null
+        }
+      ],
+      "resources": [
+        {
+          "resource_type": "gacha_ticket",
+          "balance": 11,
+          "updated_at": "2026-09-30T10:00:30+09:00"
+        },
+        {
+          "resource_type": "gold",
+          "balance": 1,
+          "updated_at": "2026-09-29T10:00:00+09:00"
+        },
+        {
+          "resource_type": "growth_material",
+          "balance": 1,
+          "updated_at": "2026-09-29T10:00:00+09:00"
+        },
+        {
+          "resource_type": "stamina",
+          "balance": 120,
+          "updated_at": "2026-09-20T12:00:00+09:00"
+        }
+      ],
+      "growths": [],
+      "result": {
+        "stage_attempt_records": [],
+        "updated_player_state": {
+          "current_stage_id": 3,
+          "cleared_stage_ids": [],
+          "attempt_counts_by_stage_id": {},
+          "current_stamina": 120,
+          "user_power": 900,
+          "current_gold": 1,
+          "current_growth_material": 1,
+          "account_exp_total": 0,
+          "account_level": 1
+        },
+        "party_power_snapshots": [],
+        "growth_retry_records": [],
+        "updated_power_contribution_by_character_id": {
+          "3": 300,
+          "1": 300,
+          "2": 300
+        },
+        "updated_breakthrough_level_by_character_id": {
+          "1": 0,
+          "2": 0,
+          "3": 0
+        },
+        "stage_reward_records": [],
+        "crash_attempt_index": null
+      },
+      "rng_state_sha256": "3a7b4eca9b12b0297f0143b61bc773e56d1a6b8f0fd031d0922c5a3f1b48cca3",
+      "payment_sequences": [],
+      "cancelled_sequences": [],
+      "missions": [
+        {
+          "user_id": "owner",
+          "mission_date": "2026-09-30",
+          "completed_at": "2026-09-30T10:00:30+09:00",
+          "reward_ticket": 1
+        }
+      ]
+    }
+  }
+}

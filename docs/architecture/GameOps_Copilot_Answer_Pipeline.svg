@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1500" viewBox="0 0 2400 1500" role="img" aria-labelledby="title description">
+  <title id="title">GameOps Copilot — Evidence &amp; Answer Pipeline</title>
+  <desc id="description">Answer Node, Local MVP. The node receives the original question, route, SQL result and statuses, and ranked RAG documents. It verifies the Ollama runtime and fits the system prompt, question and Legacy Context into the input budget using ordered SQL row and RAG document prefixes. Internal metadata and derived values are validated but omitted from the model input. If minimum evidence does not fit, the node returns a size-limit message without calling the generation model. Evidence validation checks the retained inputs, the serialized context and token count against the source state, then runtime verification runs again. Gemma 4 E4B and Answer Prompt V2 generate a free-form answer. The system adds allowlisted views from successful executed SQL and truncation notices when applicable. The graph returns the final answer and retained evidence. AgentService uses the retained SQL evidence for eligible charts. The API returns the answer string, optional visualization, route and request metadata.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #f1f5fc; }
+      .title { font-size: 76px; font-weight: 700; letter-spacing: -1.8px; }
+      .subtitle { font-size: 47px; font-weight: 700; fill: #a9ccff; }
+      .node { font-size: 47px; font-weight: 700; letter-spacing: -.4px; }
+      .body { font-size: 41px; fill: #d0dded; }
+      .note { font-size: 38px; fill: #d0dded; }
+      .sql-label { fill: #adceff; }
+      .rag-label { fill: #80e5d6; }
+      .model-label { fill: #d4c0ff; }
+      .status-label { fill: #ffc189; }
+      .panel { fill: #141f32; stroke: #526f99; stroke-width: 3; }
+      .card { fill: #1b2a41; stroke: #4b6487; stroke-width: 2.5; }
+      .sql-card { fill: #1a2c47; stroke: #749dd5; stroke-width: 3; }
+      .rag-card { fill: #172e39; stroke: #5babaa; stroke-width: 3; }
+      .model-card { fill: #282440; stroke: #927fc2; stroke-width: 3; }
+      .status-card { fill: #302633; stroke: #a97860; stroke-width: 2.5; }
+      .flow { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+      .normal { stroke: #8cbaff; marker-end: url(#normal-arrow); }
+      .rag { stroke: #64d7c7; marker-end: url(#rag-arrow); }
+      .status { stroke: #ffad69; stroke-dasharray: 13 11; marker-end: url(#status-arrow); }
+    </style>
+    <marker id="normal-arrow" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="20" refX="19" refY="10" orient="auto">
+      <path d="M0 0 L19 10 L0 20 Z" fill="#8cbaff"/>
+    </marker>
+    <marker id="rag-arrow" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="20" refX="19" refY="10" orient="auto">
+      <path d="M0 0 L19 10 L0 20 Z" fill="#64d7c7"/>
+    </marker>
+    <marker id="status-arrow" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="20" refX="19" refY="10" orient="auto">
+      <path d="M0 0 L19 10 L0 20 Z" fill="#ffad69"/>
+    </marker>
+  </defs>
+
+  <rect width="2400" height="1500" fill="#111827"/>
+  <text x="72" y="113" class="title">GameOps Copilot — Evidence &amp; Answer Pipeline</text>
+  <text x="76" y="178" class="subtitle">Answer Node · Local MVP</text>
+  <rect x="1510" y="144" width="30" height="30" rx="6" class="card"/>
+  <text x="1557" y="174" class="note">Deterministic</text>
+  <rect x="1950" y="144" width="30" height="30" rx="6" class="model-card"/>
+  <text x="1997" y="174" class="note">LLM inference</text>
+
+  <g aria-label="Inputs from graph state">
+    <rect x="108" y="222" width="688" height="143" rx="16" class="sql-card"/>
+    <text x="140" y="280" class="node sql-label">SQL Result &amp; Status</text>
+    <text x="140" y="331" class="note">Executed SQL, rows, truncation</text>
+    <rect x="856" y="222" width="688" height="143" rx="16" class="card"/>
+    <text x="888" y="280" class="node">Request State</text>
+    <text x="888" y="331" class="note">Original question and route</text>
+    <rect x="1604" y="222" width="688" height="143" rx="16" class="rag-card"/>
+    <text x="1636" y="280" class="node rag-label">RAG Documents</text>
+    <text x="1636" y="331" class="note">Ranked titles, keys and text</text>
+  </g>
+
+  <rect x="72" y="405" width="2256" height="823" rx="24" class="panel"/>
+  <g aria-label="Flow through the Answer Node">
+    <path class="flow normal" d="M452 366 V459"/>
+    <path class="flow normal" d="M1200 366 V459"/>
+    <path class="flow rag" d="M1948 366 V459"/>
+    <path class="flow normal" d="M650 631 V685"/>
+    <path class="flow status" d="M1920 631 V685"/>
+    <path class="flow normal" d="M650 836 V892"/>
+    <path class="flow normal" d="M1175 963 H1254"/>
+    <path class="flow normal" d="M1200 836 V862 H1774 V892"/>
+    <path class="flow normal" d="M1774 1038 V1091"/>
+  </g>
+  <g aria-label="Evidence preparation, token budget and context">
+    <rect x="108" y="460" width="2184" height="170" rx="16" class="card"/>
+    <text x="140" y="517" class="node">Evidence Processing &amp; Token Budget</text>
+    <text x="140" y="565" class="body">Verify Ollama runtime · Keep ordered row and document prefixes within 6,080 input tokens</text>
+    <text x="140" y="610" class="note">Legacy Context · SQL status and JSON result + ranked RAG text</text>
+  </g>
+  <g aria-label="Validation and budget fallback">
+    <rect x="108" y="686" width="1296" height="150" rx="16" class="card"/>
+    <text x="140" y="741" class="node">Evidence Validation</text>
+    <text x="140" y="791" class="note">Check source, context and tokens · Recheck runtime</text>
+    <rect x="1504" y="686" width="788" height="150" rx="16" class="status-card"/>
+    <text x="1536" y="741" class="node status-label">Minimum exceeds budget</text>
+    <text x="1536" y="791" class="note">Return limit notice · skip generation</text>
+  </g>
+  <g aria-label="Generation and final answer rendering">
+    <rect x="108" y="893" width="1066" height="145" rx="16" class="model-card"/>
+    <text x="140" y="946" class="node model-label">Answer Generation</text>
+    <text x="140" y="995" class="note">Gemma 4 E4B · V2 · free-form answer</text>
+    <rect x="1255" y="893" width="1037" height="145" rx="16" class="card"/>
+    <text x="1287" y="946" class="node">Answer Provenance</text>
+    <text x="1287" y="995" class="note">Append SQL views and truncation notices</text>
+    <rect x="108" y="1092" width="2184" height="98" rx="16" class="card"/>
+    <text x="140" y="1155" class="node">Graph output</text>
+    <text x="498" y="1155" class="body">Final answer + retained answer evidence</text>
+  </g>
+
+  <path class="flow normal" d="M1200 1191 V1299"/>
+  <g aria-label="Service and API result">
+    <rect x="108" y="1300" width="2184" height="128" rx="16" class="panel"/>
+    <text x="140" y="1354" class="node">AgentService → API Response</text>
+    <text x="140" y="1400" class="note">Answer string · optional SQL visualization · route and request metadata</text>
+  </g>
+</svg>

@@ -1,0 +1,62 @@
+[
+    {
+    "question_id": "H01",
+    "question": "iOS 1.1.1 긴급 패치에서는 어떤 문제가 수정됐어?",
+    "expected_route": "rag"
+    },
+    {
+    "question_id": "H02",
+    "question": "결제 환불 요청은 어떤 정책에 따라 처리돼?",
+    "expected_route": "rag"
+    },
+    {
+    "question_id": "H03",
+    "question": "아데나 캐릭터 출시와 관련된 운영 공지 내용을 알려줘.",
+    "expected_route": "rag"
+    },
+    {
+    "question_id": "H04",
+    "question": "스테이지 난이도 조정 패치의 변경 사항을 설명해 줘.",
+    "expected_route": "rag"
+    },
+    {
+    "question_id": "H05",
+    "question": "최근 7일 동안 날짜별 총 결제 금액을 비교해 줘.",
+    "expected_route": "sql"
+    },
+    {
+    "question_id": "H06",
+    "question": "플랫폼별 평균 세션 시간을 계산해 줘.",
+    "expected_route": "sql"
+    },
+    {
+    "question_id": "H07",
+    "question": "스테이지 1-3에서 패배한 사용자 수를 알려줘.",
+    "expected_route": "sql"
+    },
+    {
+    "question_id": "H08",
+    "question": "가장 많은 매출을 기록한 상품은 무엇이야?",
+    "expected_route": "sql"
+    },
+    {
+    "question_id": "H09",
+    "question": "iOS 긴급 패치 전후의 세션 수 변화를 비교하고 패치 내용을 설명해 줘.",
+    "expected_route": "both"
+    },
+    {
+    "question_id": "H10",
+    "question": "스테이지 난이도 조정 전후 패배율을 비교하고 관련 패치 노트를 찾아줘.",
+    "expected_route": "both"
+    },
+    {
+    "question_id": "H11",
+    "question": "신규 캐릭터 출시 전후 결제 금액 변화를 분석하고 출시 공지를 함께 알려줘.",
+    "expected_route": "both"
+    },
+    {
+    "question_id": "H12",
+    "question": "환불 발생 건수를 집계하고 운영 정책의 환불 기준과 비교해 줘.",
+    "expected_route": "both"
+    }
+]

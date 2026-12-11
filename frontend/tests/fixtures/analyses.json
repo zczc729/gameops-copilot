@@ -1,0 +1,213 @@
+{
+  "kpi": {
+    "questionId": "E2E1_003",
+    "question": "Android 1.1.0으로 2026년 9월 29일 10시부터 10월 1일 0시 직전까지(KST) 메인 1-1에 도전한 건수와 소비 스태미나 합계를 알려줘. 스테이지 전체 묶음은 필요 없어.",
+    "response": {
+      "request_id": "7e18c9d4-fb1e-471b-8ac6-65e9b7997770",
+      "status": "completed",
+      "route": "sql",
+      "answer": "요청하신 기간 동안 Android 1.1.0 버전에서 메인 1-1 스테이지에 도전한 건수와 소비된 스태미나 합계는 다음과 같습니다.\n\n*   **도전 건수:** 11건\n*   **소비 스태미나 합계:** 220\n\n**근거:**\n*   **SQL:** `ops.v_stage_attempt_details` (platform='android', game_version_id=5, stage_code='1-1', 기간: 2026-09-29 10:00:00 ~ 2026-10-01 00:00:00)\n\n## 시스템 확인 정보\n\n**SQL 조회 출처**\n\n- `ops.v_stage_attempt_details`",
+      "elapsed_ms": 45037,
+      "visualization": {
+        "title": "주요 집계",
+        "source_views": [
+          "ops.v_stage_attempt_details"
+        ],
+        "scope": {
+          "row_count": 1,
+          "has_filters": true,
+          "sql_limit": null
+        },
+        "type": "kpi",
+        "data": [
+          {
+            "metric": {
+              "label": "도전 수",
+              "source_column": null,
+              "aggregation": "count",
+              "distinct": false,
+              "unit": "count"
+            },
+            "value": 11
+          },
+          {
+            "metric": {
+              "label": "소비 스태미나 합계",
+              "source_column": "stamina_spent",
+              "aggregation": "sum",
+              "distinct": false,
+              "unit": "stamina"
+            },
+            "value": 220
+          }
+        ]
+      }
+    }
+  },
+  "bar": {
+    "questionId": "E2E1_023",
+    "question": "아데나 출시 안내에서 배너 외에 새로 판매한다고 한 상품은 뭐야? 2026년 9월 26일 10시부터 9월 29일 0시 직전까지(KST) 성공 결제액이 가장 큰 상품 2개도 금액과 함께 보여줘. 동률이면 상품 코드순으로 정렬해 줘.",
+    "response": {
+      "request_id": "4c6b748d-7d23-419e-8ee8-d7c68342509f",
+      "status": "completed",
+      "route": "both",
+      "answer": "요청하신 정보에 대해 답변드립니다.\n\n### 1. 아데나 출시 안내에서 배너 외 새로 판매한다고 언급된 상품\n\n제공된 운영 문서([근거 1])에 따르면, 신규 캐릭터 아데나 출시와 관련하여 **'아데나 픽업 소환 패키지'**가 배너 외에 판매 시작된 것으로 확인됩니다.\n\n### 2. 성공 결제액이 가장 큰 상품 2개 (2026년 9월 26일 10시 ~ 9월 29일 0시 KST)\n\n해당 기간 동안 성공 결제액이 가장 큰 상위 2개 상품은 다음과 같습니다.\n\n| 순위 | 상품 코드 | 총 결제액 (KRW) |\n| :--- | :--- | :--- |\n| 1 | ADENA\\_GACHA\\_PACK | 66,000 |\n| 2 | DIAMOND\\_MEDIUM | 23,800 |\n\n**참고:**\n*   결제액은 SQL 조회 결과에 근거하며, 동률인 경우는 상품 코드 순으로 정렬되었습니다.\n*   조회된 상품 코드 중 'ADENA\\_GACHA\\_PACK'은 아데나 관련 상품일 가능성이 높으나, 운영 문서에서 해당 상품의 정확한 상품명은 확인되지 않았습니다.\n\n**출처:**\n*   SQL: ops.v_commerce_events\n*   RAG: patch-note-2026-09-26-adena-release\n\n## 시스템 확인 정보\n\n**SQL 조회 출처**\n\n- `ops.v_commerce_events`",
+      "elapsed_ms": 50745,
+      "visualization": {
+        "title": "상품별 성공 결제 금액 합계",
+        "source_views": [
+          "ops.v_commerce_events"
+        ],
+        "scope": {
+          "row_count": 2,
+          "has_filters": true,
+          "sql_limit": 2
+        },
+        "type": "bar",
+        "dimension": {
+          "type": "category",
+          "label": "상품",
+          "source_column": "product_code"
+        },
+        "metric": {
+          "label": "성공 결제 금액 합계",
+          "source_column": "amount_krw",
+          "aggregation": "sum",
+          "distinct": false,
+          "unit": "KRW"
+        },
+        "data": [
+          {
+            "category": "ADENA_GACHA_PACK",
+            "value": 66000
+          },
+          {
+            "category": "DIAMOND_MEDIUM",
+            "value": 23800
+          }
+        ]
+      }
+    }
+  },
+  "table": {
+    "questionId": "E2E1_005",
+    "question": "월말 인수인계용으로 2026년 9월 30일 오후 6시부터 10월 1일 오후 6시 직전까지(KST) 시작한 세션만 골라, 시작일별 세션 수와 평균 지속 시간을 초 단위로 보여줘.",
+    "response": {
+      "request_id": "5f704a3a-fc1d-424a-a0bf-5e07ef378712",
+      "status": "completed",
+      "route": "sql",
+      "answer": "요청하신 기간(2026년 9월 30일 18:00 KST부터 2026년 10월 1일 18:00 KST 직전까지)에 시작된 세션의 시작일별 세션 수와 평균 지속 시간(초)은 다음과 같습니다.\n\n| 시작일 (KST) | 세션 수 | 평균 지속 시간 (초) |\n| :--- | :--- | :--- |\n| 2026-09-30 | 60 | 1892.8833333333333333 |\n| 2026-10-01 | 56 | 2221.3392857142857143 |\n\n**근거:**\n*   **SQL:** `ops.v_session_details`\n*   **조건:** `started_at`이 '2026-09-30 18:00:00+09:00' 이상이고 '2026-10-01 18:00:00+09:00' 미만인 세션에 대해 집계되었습니다.\n\n## 시스템 확인 정보\n\n**SQL 조회 출처**\n\n- `ops.v_session_details`",
+      "elapsed_ms": 20007,
+      "visualization": {
+        "title": "세션 시작일별 집계",
+        "source_views": [
+          "ops.v_session_details"
+        ],
+        "scope": {
+          "row_count": 2,
+          "has_filters": true,
+          "sql_limit": null
+        },
+        "type": "table",
+        "dimension": {
+          "type": "day",
+          "label": "세션 시작일",
+          "source_column": "started_day_kst",
+          "timezone": "Asia/Seoul"
+        },
+        "metrics": [
+          {
+            "label": "세션 수",
+            "source_column": null,
+            "aggregation": "count",
+            "distinct": false,
+            "unit": "count"
+          },
+          {
+            "label": "종료된 세션의 지속 시간 평균",
+            "source_column": "duration_seconds",
+            "aggregation": "avg",
+            "distinct": false,
+            "unit": "seconds"
+          }
+        ],
+        "data": [
+          {
+            "key": "2026-09-30",
+            "values": [
+              60,
+              "1892.8833333333333333"
+            ]
+          },
+          {
+            "key": "2026-10-01",
+            "values": [
+              56,
+              "2221.3392857142857143"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rag": {
+    "questionId": "E2E1_016",
+    "question": "9월 27일 패치의 자동 전투 화면 개선과 9월 28일 iOS 긴급 수정의 전투 연출 변경을 한 줄로 묶으려는데, 두 공지의 변경 대상이 같은 기능인지 확인해 줘.",
+    "response": {
+      "request_id": "7fd3b360-f156-4c7b-8d11-81c666989cef",
+      "status": "completed",
+      "route": "rag",
+      "answer": "두 공지에서 언급된 변경 대상은 **같은 기능이라고 단정하기 어렵습니다.**\n\n*   **9월 27일 패치 (근거 2)**는 '자동 전투 중 전투 상황 표시 개선'을 통해 **전투 경험을 정비**하는 내용으로, 주로 **전투력 표시, 적 패턴, 보상 안내 문구** 등을 조정하는 내용입니다.\n*   **9월 28일 iOS 긴급 수정 (근거 1)**은 '스테이지 1-3 전투 연출 리소스 처리 순서 수정'을 통해 **앱이 종료되는 현상(크래시)**을 수정한 내용으로, **리소스 처리 안정성**에 초점을 맞추고 있습니다.\n\n요약하자면, 9월 27일 공지는 '전투 경험/표시' 개선에 가깝고, 9월 28일 공지는 '특정 전투 구간에서의 앱 안정성(크래시)' 문제 해결에 가깝습니다.\n\n**참고:**\n*   9월 28일 긴급 수정(근거 1)은 9월 26일 발생했던 iOS 1.1.0 버전의 메인 스테이지 1-3 전투 앱 종료 현상(근거 3)을 수정한 내용입니다.\n*   9월 27일 패치(근거 2)는 메인 스테이지 1-4의 전투 경험을 조정한 내용입니다.",
+      "elapsed_ms": 47853,
+      "visualization": null
+    }
+  },
+  "line": {
+    "questionId": null,
+    "question": "서울 기준 세션 시작일별 세션 수를 보여줘.",
+    "response": {
+      "request_id": "660fb647-927d-4096-8e7f-35997fcf5e04",
+      "status": "completed",
+      "route": "sql",
+      "answer": "조회에 반환된 세션 시작일별 건수입니다.",
+      "elapsed_ms": 0,
+      "visualization": {
+        "title": "세션 시작일별 세션 수",
+        "source_views": [
+          "ops.v_session_details"
+        ],
+        "scope": {
+          "row_count": 2,
+          "has_filters": false,
+          "sql_limit": null
+        },
+        "type": "line",
+        "dimension": {
+          "type": "day",
+          "label": "세션 시작일",
+          "source_column": "started_day_kst",
+          "timezone": "Asia/Seoul"
+        },
+        "metric": {
+          "label": "세션 수",
+          "source_column": null,
+          "aggregation": "count",
+          "distinct": false,
+          "unit": "count"
+        },
+        "data": [
+          {
+            "day": "2026-09-30",
+            "value": 60,
+            "segment_start": true
+          },
+          {
+            "day": "2026-10-02",
+            "value": 12,
+            "segment_start": true
+          }
+        ]
+      }
+    }
+  }
+}

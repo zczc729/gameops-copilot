@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1500" viewBox="0 0 2400 1500" role="img" aria-labelledby="title description">
+  <title id="title">GameOps Copilot — Agent Execution Flow</title>
+  <desc id="description">LangGraph Conditional Routing. START leads to router. The rag route goes directly to rag, and the sql and both routes go to sql_generation. Generation success goes to sql. Generation rejection or handled failure skips SQL execution and goes to answer for sql or to rag for both. The sql node returns sql_execution_status. It sets sql_result to None on validation_failed or execution_failed. After any returned SQL execution status, the sql route goes to answer and the both route goes to rag. The both route attempts SQL before retrieving documents. The rag node goes to answer. When answer returns normally, the graph reaches END. Invalid Router output raises RouterResponseError, invalid branch state raises ValueError, and unhandled exceptions propagate to the caller.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #f1f5fc; }
+      .title { font-size: 76px; font-weight: 700; letter-spacing: -1.8px; }
+      .subtitle { font-size: 47px; font-weight: 700; fill: #a9ccff; }
+      .section { font-size: 44px; font-weight: 700; }
+      .function { font-family: "Courier New", monospace; fill: #d0dded; }
+      .node { font-size: 47px; font-weight: 700; letter-spacing: -.5px; }
+      .terminal { font-size: 42px; font-weight: 700; letter-spacing: 1px; }
+      .body { font-size: 40px; fill: #d0dded; }
+      .label { font-size: 44px; font-weight: 700; }
+      .label-sql { fill: #adceff; }
+      .label-rag { fill: #80e5d6; }
+      .label-failure { fill: #ffc189; }
+      .panel { fill: #152033; stroke: #3a4c67; stroke-width: 2.5; }
+      .graph-panel { fill: #141f32; stroke: #526f99; stroke-width: 3; }
+      .card { fill: #1b2a41; stroke: #4b6487; stroke-width: 2.5; }
+      .sql-card { fill: #1a2c47; stroke: #749dd5; stroke-width: 3; }
+      .rag-card { fill: #172e39; stroke: #5babaa; stroke-width: 3; }
+      .flow { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+      .flow-neutral { stroke: #b9c9df; marker-end: url(#arrow-neutral); }
+      .flow-sql { stroke: #8cbaff; marker-end: url(#arrow-sql); }
+      .flow-rag { stroke: #64d7c7; marker-end: url(#arrow-rag); }
+      .flow-failure { stroke: #ffad69; stroke-dasharray: 13 11; marker-end: url(#arrow-failure); }
+    </style>
+    <marker id="arrow-neutral" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="20" refX="19" refY="10" orient="auto">
+      <path d="M0 0 L19 10 L0 20 Z" fill="#b9c9df"/>
+    </marker>
+    <marker id="arrow-sql" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="20" refX="19" refY="10" orient="auto">
+      <path d="M0 0 L19 10 L0 20 Z" fill="#8cbaff"/>
+    </marker>
+    <marker id="arrow-rag" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="20" refX="19" refY="10" orient="auto">
+      <path d="M0 0 L19 10 L0 20 Z" fill="#64d7c7"/>
+    </marker>
+    <marker id="arrow-failure" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="20" refX="19" refY="10" orient="auto">
+      <path d="M0 0 L19 10 L0 20 Z" fill="#ffad69"/>
+    </marker>
+  </defs>
+
+  <rect width="2400" height="1500" fill="#111827"/>
+  <text x="72" y="113" class="title">GameOps Copilot — Agent Execution Flow</text>
+  <text x="76" y="178" class="subtitle">LangGraph Conditional Routing</text>
+
+  <g aria-label="create_agent_graph execution flow">
+    <rect x="72" y="214" width="2256" height="856" rx="24" class="graph-panel"/>
+    <text x="108" y="286" class="section function">create_agent_graph()</text>
+
+    <g aria-label="Graph edges">
+      <g data-from="START" data-to="router">
+        <path class="flow flow-neutral" d="M281 546 H330"/>
+      </g>
+      <g data-from="router" data-to="sql_generation" data-route="sql both">
+        <path class="flow flow-sql" d="M626 546 H861"/>
+        <text x="747" y="519" class="label label-sql" text-anchor="middle">sql / both</text>
+      </g>
+      <g data-from="router" data-to="rag" data-route="rag">
+        <path class="flow flow-rag" d="M481 622 V905 Q481 923 499 923 H958"/>
+        <text x="723" y="896" class="label label-rag" text-anchor="middle">rag</text>
+      </g>
+      <g data-from="sql_generation" data-to="sql" data-sql-generation-status="success">
+        <path class="flow flow-sql" d="M1237 546 H1447"/>
+        <text x="1345" y="519" class="label label-sql" text-anchor="middle">success</text>
+      </g>
+      <g data-from="sql_generation" data-to="answer" data-route="sql" data-sql-generation-status="rejected failed">
+        <path class="flow flow-failure" d="M1052 470 V401 Q1052 383 1070 383 H2107 Q2125 383 2125 401 V464"/>
+        <text x="1588" y="354" class="label label-failure" text-anchor="middle">rejected / failed + sql</text>
+      </g>
+      <g data-from="sql_generation" data-to="rag" data-route="both" data-sql-generation-status="rejected failed">
+        <path class="flow flow-failure" d="M1076 622 V841"/>
+        <text x="1049" y="726" class="label label-failure" text-anchor="end">rejected / failed</text>
+        <text x="1049" y="777" class="label label-failure" text-anchor="end">+ both</text>
+      </g>
+      <g data-from="sql" data-to="answer" data-route="sql">
+        <path class="flow flow-sql" d="M1763 546 H1955"/>
+        <text x="1862" y="519" class="label label-sql" text-anchor="middle">sql</text>
+      </g>
+      <g data-from="sql" data-to="rag" data-route="both">
+        <path class="flow flow-rag" d="M1608 622 V748 Q1608 766 1590 766 H1309 Q1291 766 1291 784 V841"/>
+        <text x="1450" y="739" class="label label-rag" text-anchor="middle">both</text>
+      </g>
+      <g data-from="rag" data-to="answer">
+        <path class="flow flow-rag" d="M1391 923 H2001 Q2019 923 2019 905 V628"/>
+      </g>
+      <g data-from="answer" data-to="END">
+        <path class="flow flow-neutral" d="M2193 622 V875"/>
+      </g>
+    </g>
+
+    <g data-node="START">
+      <rect x="112" y="504" width="169" height="84" rx="42" class="card"/>
+      <text x="196.5" y="561" class="terminal" text-anchor="middle">START</text>
+    </g>
+    <g data-node="router">
+      <rect x="336" y="470" width="290" height="152" rx="16" class="card"/>
+      <text x="481" y="535" class="node" text-anchor="middle">router</text>
+      <text x="481" y="583" class="body" text-anchor="middle">Classify &amp; split</text>
+    </g>
+    <g data-node="sql_generation">
+      <rect x="867" y="470" width="370" height="152" rx="16" class="sql-card"/>
+      <text x="1052" y="535" class="node" text-anchor="middle">sql_generation</text>
+      <text x="1052" y="583" class="body" text-anchor="middle">Generate query</text>
+    </g>
+    <g data-node="sql">
+      <rect x="1453" y="470" width="310" height="152" rx="16" class="sql-card"/>
+      <text x="1608" y="535" class="node" text-anchor="middle">sql</text>
+      <text x="1608" y="583" class="body" text-anchor="middle">Validate &amp; run</text>
+    </g>
+    <g data-node="rag">
+      <rect x="964" y="847" width="427" height="152" rx="16" class="rag-card"/>
+      <text x="1177.5" y="912" class="node" text-anchor="middle">rag</text>
+      <text x="1177.5" y="960" class="body" text-anchor="middle">Retrieve documents</text>
+    </g>
+    <g data-node="answer">
+      <rect x="1961" y="470" width="327" height="152" rx="16" class="card"/>
+      <text x="2124.5" y="535" class="node" text-anchor="middle">answer</text>
+      <text x="2124.5" y="583" class="body" text-anchor="middle">Build response</text>
+    </g>
+    <g data-node="END">
+      <rect x="2110" y="881" width="166" height="84" rx="42" class="card"/>
+      <text x="2193" y="938" class="terminal" text-anchor="middle">END</text>
+    </g>
+  </g>
+
+  <g aria-label="SQL execution outcomes returned in state">
+    <rect x="72" y="1114" width="1106" height="314" rx="24" class="panel"/>
+    <text x="108" y="1181" class="section">SQL outcomes returned in state</text>
+    <text x="108" y="1246" class="body function">sql_execution_status</text>
+    <text x="108" y="1304" class="body">success · validation_failed · execution_failed</text>
+    <text x="108" y="1362" class="body">On failure, sql_result = None. Follow the same route.</text>
+  </g>
+
+  <g aria-label="Exceptions propagated to the caller">
+    <rect x="1222" y="1114" width="1106" height="314" rx="24" class="panel"/>
+    <text x="1258" y="1181" class="section">Exceptions propagate to the caller</text>
+    <text x="1258" y="1246" class="body">Invalid Router output raises RouterResponseError.</text>
+    <text x="1258" y="1304" class="body">Invalid branch state raises ValueError.</text>
+    <text x="1258" y="1362" class="body">Unexpected errors from any node stop the invocation.</text>
+  </g>
+</svg>

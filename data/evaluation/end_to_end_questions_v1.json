@@ -1,0 +1,3729 @@
+[
+  {
+    "question_id": "E2E1_001",
+    "question": "Android 1.1.0 배포 전날인 2026년 9월 28일부터 10월 1일까지(KST) 시작한 세션을 플랫폼과 버전명 조합으로 나눠 접속 건수와 고유 접속자 수를 보여줘.",
+    "category": "platform_version_sessions",
+    "expected_route": "sql",
+    "answerability": "full",
+    "difficulty": "medium",
+    "expected_sql_question": "Android 1.1.0 배포 전날인 2026년 9월 28일부터 10월 1일까지(KST) 시작한 세션을 플랫폼과 버전명 조합으로 나눠 접속 건수와 고유 접속자 수를 보여줘.",
+    "expected_rag_question": null,
+    "expected_answer": "Android 1.0.0 시작 세션 84건, 고유 접속자 46명. Android 1.1.0 시작 세션 188건, 고유 접속자 54명. iOS 1.1.0 시작 세션 25건, 고유 접속자 18명. iOS 1.1.1 시작 세션 184건, 고유 접속자 44명.\n\n## 시스템 확인 정보\n\n**SQL 조회 출처**\n\n- `ops.v_session_details`",
+    "required_facts": [
+      "Android 1.0.0 시작 세션 84건, 고유 접속자 46명.",
+      "Android 1.1.0 시작 세션 188건, 고유 접속자 54명.",
+      "iOS 1.1.0 시작 세션 25건, 고유 접속자 18명.",
+      "iOS 1.1.1 시작 세션 184건, 고유 접속자 44명."
+    ],
+    "required_citations": [
+      "ops.v_session_details"
+    ],
+    "required_limitations": [],
+    "forbidden_claims": [
+      "같은 버전명이라는 이유로 플랫폼을 합산한다.",
+      "그룹별 고유 계정을 합해 전체 고유 사용자 수로 표기한다."
+    ],
+    "expected_sql_contract": {
+      "expected_generation_status": "success",
+      "expected_execution_status": "success",
+      "views": [
+        "ops.v_session_details"
+      ],
+      "grain": "세션 시작 기록. 플랫폼×버전 조합당 한 행",
+      "filters": [
+        "배포 전날, 당일, 이후 이틀, 플랫폼·버전 값 제한 없음"
+      ],
+      "period": {
+        "column": "started_day_kst",
+        "timezone": "Asia/Seoul",
+        "start_inclusive": "2026-09-28",
+        "end_exclusive": "2026-10-02"
+      },
+      "group_by": [
+        "platform",
+        "version_name"
+      ],
+      "measures": [
+        "세션 행 수 COUNT(*)",
+        "조합 내부의 고유 user_id 수"
+      ],
+      "order_by": null,
+      "limit": null,
+      "null_semantics": "그룹이 없는 경우 행이 생성되지 않는다.",
+      "scope_note": null,
+      "order_sensitive_result": false
+    },
+    "gold_sql": "SELECT platform, version_name, COUNT(*) AS session_count,\n       COUNT(DISTINCT user_id) AS unique_users\nFROM ops.v_session_details\nWHERE started_day_kst >= '2026-09-28' AND started_day_kst < '2026-10-02'\nGROUP BY platform, version_name",
+    "expected_sql_result": {
+      "columns": [
+        "platform",
+        "version_name",
+        "session_count",
+        "unique_users"
+      ],
+      "rows": [
+        {
+          "platform": "android",
+          "version_name": "1.0.0",
+          "session_count": 84,
+          "unique_users": 46
+        },
+        {
+          "platform": "android",
+          "version_name": "1.1.0",
+          "session_count": 188,
+          "unique_users": 54
+        },
+        {
+          "platform": "ios",
+          "version_name": "1.1.0",
+          "session_count": 25,
+          "unique_users": 18
+        },
+        {
+          "platform": "ios",
+          "version_name": "1.1.1",
+          "session_count": 184,
+          "unique_users": 44
+        }
+      ],
+      "truncated": false
+    },
+    "expected_rag_sources": null,
+    "expected_provenance": {
+      "sql": "show_actual_views_if_evidence_included",
+      "sql_truncation": "check_only_if_observed"
+    },
+    "evaluation_tags": [
+      "multi_group_platform_version",
+      "distinct_denominator",
+      "kst_bounds",
+      "sql_provenance"
+    ]
+  },
+  {
+    "question_id": "E2E1_002",
+    "question": "2026년 9월 25일부터 10월 1일까지(KST) 접수된 환불을 요청 사유와 현재 처리 상태의 조합으로 나눠, 각각 몇 건인지와 요청 원화 금액 합계를 알려줘.",
+    "category": "refund_request_breakdown",
+    "expected_route": "sql",
+    "answerability": "full",
+    "difficulty": "medium",
+    "expected_sql_question": "2026년 9월 25일부터 10월 1일까지(KST) 접수된 환불을 요청 사유와 현재 처리 상태의 조합으로 나눠, 각각 몇 건인지와 요청 원화 금액 합계를 알려줘.",
+    "expected_rag_question": null,
+    "expected_answer": "`balance_complaint` 사유, `completed` 상태 1건, 요청액 합계 16,500원. `payment_error` 사유, `approved` 상태 1건, 요청액 합계 1,200원.\n\n## 시스템 확인 정보\n\n**SQL 조회 출처**\n\n- `ops.v_commerce_events`",
+    "required_facts": [
+      "`balance_complaint` 사유, `completed` 상태 1건, 요청액 합계 16,500원.",
+      "`payment_error` 사유, `approved` 상태 1건, 요청액 합계 1,200원."
+    ],
+    "required_citations": [
+      "ops.v_commerce_events"
+    ],
+    "required_limitations": [],
+    "forbidden_claims": [
+      "승인 상태 금액을 실제 지급 완료액이라고 한다.",
+      "환불 사유를 처리 상태로 표기한다."
+    ],
+    "expected_sql_contract": {
+      "expected_generation_status": "success",
+      "expected_execution_status": "success",
+      "views": [
+        "ops.v_commerce_events"
+      ],
+      "grain": "환불 이벤트당 원본 한 행, 사유×상태 조합당 결과 한 행",
+      "filters": [
+        "event_type = 'refund'",
+        "접수일 기준, 모든 처리 상태"
+      ],
+      "period": {
+        "column": "event_day_kst",
+        "timezone": "Asia/Seoul",
+        "start_inclusive": "2026-09-25",
+        "end_exclusive": "2026-10-02"
+      },
+      "group_by": [
+        "refund_reason",
+        "status"
+      ],
+      "measures": [
+        "환불 요청 행 수",
+        "조합 내 환불 요청 amount_krw 합계"
+      ],
+      "order_by": null,
+      "limit": null,
+      "null_semantics": "결제 행의 구조적 NULL은 이벤트 유형 필터로 제외된다.",
+      "scope_note": null,
+      "order_sensitive_result": false
+    },
+    "gold_sql": "SELECT refund_reason, status, COUNT(*) AS request_count, SUM(amount_krw) AS requested_krw\nFROM ops.v_commerce_events\nWHERE event_type = 'refund' AND event_day_kst >= '2026-09-25' AND event_day_kst < '2026-10-02'\nGROUP BY refund_reason, status",
+    "expected_sql_result": {
+      "columns": [
+        "refund_reason",
+        "status",
+        "request_count",
+        "requested_krw"
+      ],
+      "rows": [
+        {
+          "refund_reason": "balance_complaint",
+          "status": "completed",
+          "request_count": 1,
+          "requested_krw": 16500
+        },
+        {
+          "refund_reason": "payment_error",
+          "status": "approved",
+          "request_count": 1,
+          "requested_krw": 1200
+        }
+      ],
+      "truncated": false
+    },
+    "expected_rag_sources": null,
+    "expected_provenance": {
+      "sql": "show_actual_views_if_evidence_included",
+      "sql_truncation": "check_only_if_observed"
+    },
+    "evaluation_tags": [
+      "refund_reason_vs_status",
+      "multi_group_refund",
+      "currency",
+      "kst_bounds",
+      "sql_provenance"
+    ]
+  },
+  {
+    "question_id": "E2E1_003",
+    "question": "Android 1.1.0으로 2026년 9월 29일 10시부터 10월 1일 0시 직전까지(KST) 메인 1-1에 도전한 건수와 소비 스태미나 합계를 알려줘. 스테이지 전체 묶음은 필요 없어.",
+    "category": "stage_version_stamina",
+    "expected_route": "sql",
+    "answerability": "full",
+    "difficulty": "medium",
+    "expected_sql_question": "Android 1.1.0으로 2026년 9월 29일 10시부터 10월 1일 0시 직전까지(KST) 메인 1-1에 도전한 건수와 소비 스태미나 합계를 알려줘. 스테이지 전체 묶음은 필요 없어.",
+    "expected_rag_question": null,
+    "expected_answer": "Android 1.1.0의 메인 1-1 도전 11건, 스태미나 합계 220포인트.\n\n## 시스템 확인 정보\n\n**SQL 조회 출처**\n\n- `ops.v_stage_attempt_details`",
+    "required_facts": [
+      "Android 1.1.0의 메인 1-1 도전 11건, 스태미나 합계 220포인트."
+    ],
+    "required_citations": [
+      "ops.v_stage_attempt_details"
+    ],
+    "required_limitations": [],
+    "forbidden_claims": [
+      "1-10이나 1챕터 전체를 포함한다.",
+      "iOS 1.1.0의 버전 ID를 사용한다."
+    ],
+    "expected_sql_contract": {
+      "expected_generation_status": "success",
+      "expected_execution_status": "success",
+      "views": [
+        "ops.v_stage_attempt_details"
+      ],
+      "grain": "전투 시도, 집계 단일 행",
+      "filters": [
+        "stage_code = '1-1' 하나만",
+        "Android 1.1.0 = game_version_id 5, iOS 1.1.0 ID 2 제외"
+      ],
+      "period": {
+        "column": "attempted_at",
+        "timezone": "Asia/Seoul",
+        "start_inclusive": "2026-09-29T10:00:00+09:00",
+        "end_exclusive": "2026-10-01T00:00:00+09:00"
+      },
+      "group_by": [],
+      "measures": [
+        "전투 시도 행 수",
+        "같은 시도의 stamina_spent 합계(스태미나 포인트)"
+      ],
+      "order_by": null,
+      "limit": null,
+      "null_semantics": "일치 행이 없으면 COUNT는 0, SUM은 NULL.",
+      "scope_note": null,
+      "order_sensitive_result": false
+    },
+    "gold_sql": "SELECT COUNT(*) AS attempt_count, SUM(stamina_spent) AS stamina_points\nFROM ops.v_stage_attempt_details\nWHERE platform = 'android' AND game_version_id = 5 AND stage_code = '1-1'\n  AND attempted_at >= '2026-09-29 10:00:00+09:00' AND attempted_at < '2026-10-01 00:00:00+09:00'",
+    "expected_sql_result": {
+      "columns": [
+        "attempt_count",
+        "stamina_points"
+      ],
+      "rows": [
+        {
+          "attempt_count": 11,
+          "stamina_points": 220
+        }
+      ],
+      "truncated": false
+    },
+    "expected_rag_sources": null,
+    "expected_provenance": {
+      "sql": "show_actual_views_if_evidence_included",
+      "sql_truncation": "check_only_if_observed"
+    },
+    "evaluation_tags": [
+      "exact_stage_code",
+      "version_id",
+      "kst_bounds",
+      "numeric_units",
+      "sql_provenance"
+    ]
+  },
+  {
+    "question_id": "E2E1_004",
+    "question": "2026년 9월 30일(KST) 메인 1-6에서 권장 전투력 대비 비율이 1 미만인 패배 또는 1 이상인 승리만 골라, 전투가 많이 발생한 플랫폼 순으로 건수를 알려줘. 동률이면 플랫폼 이름순으로 보여줘.",
+    "category": "combat_filter_precedence",
+    "expected_route": "sql",
+    "answerability": "full",
+    "difficulty": "hard",
+    "expected_sql_question": "2026년 9월 30일(KST) 메인 1-6에서 권장 전투력 대비 비율이 1 미만인 패배 또는 1 이상인 승리만 골라, 전투가 많이 발생한 플랫폼 순으로 건수를 알려줘. 동률이면 플랫폼 이름순으로 보여줘.",
+    "expected_rag_question": null,
+    "expected_answer": "Android 7건. iOS 4건.\n\n## 시스템 확인 정보\n\n**SQL 조회 출처**\n\n- `ops.v_stage_attempt_details`",
+    "required_facts": [
+      "Android 7건.",
+      "iOS 4건."
+    ],
+    "required_citations": [
+      "ops.v_stage_attempt_details"
+    ],
+    "required_limitations": [],
+    "forbidden_claims": [
+      "OR 바깥으로 날짜나 스테이지 조건을 빠뜨린다.",
+      "해당 건수를 전체 스테이지 전투 수로 일반화한다."
+    ],
+    "expected_sql_contract": {
+      "expected_generation_status": "success",
+      "expected_execution_status": "success",
+      "views": [
+        "ops.v_stage_attempt_details"
+      ],
+      "grain": "필터된 전투 시도, 플랫폼당 한 행",
+      "filters": [
+        "stage_code = '1-6'",
+        "(loss AND power_ratio < 1) OR (win AND power_ratio >= 1), 전체 OR 그룹에 날짜·스테이지 적용"
+      ],
+      "period": {
+        "column": "attempted_at",
+        "timezone": "Asia/Seoul",
+        "start_inclusive": "2026-09-30T00:00:00+09:00",
+        "end_exclusive": "2026-10-01T00:00:00+09:00"
+      },
+      "group_by": [
+        "platform"
+      ],
+      "measures": [
+        "조건을 충족한 전투 시도 행 수"
+      ],
+      "order_by": "건수 내림차순, 동률이면 플랫폼 오름차순",
+      "limit": null,
+      "null_semantics": "비율이 NULL이면 비교를 만족하지 않는다.",
+      "scope_note": null,
+      "order_sensitive_result": true
+    },
+    "gold_sql": "SELECT platform, COUNT(*) AS attempt_count\nFROM ops.v_stage_attempt_details\nWHERE stage_code = '1-6' AND attempted_at >= '2026-09-30 00:00:00+09:00'\n  AND attempted_at < '2026-10-01 00:00:00+09:00'\n  AND ((result = 'loss' AND power_ratio < 1) OR (result = 'win' AND power_ratio >= 1))\nGROUP BY platform ORDER BY attempt_count DESC, platform ASC",
+    "expected_sql_result": {
+      "columns": [
+        "platform",
+        "attempt_count"
+      ],
+      "rows": [
+        {
+          "platform": "android",
+          "attempt_count": 7
+        },
+        {
+          "platform": "ios",
+          "attempt_count": 4
+        }
+      ],
+      "truncated": false
+    },
+    "expected_rag_sources": null,
+    "expected_provenance": {
+      "sql": "show_actual_views_if_evidence_included",
+      "sql_truncation": "check_only_if_observed"
+    },
+    "evaluation_tags": [
+      "and_or_precedence",
+      "exact_stage_code",
+      "kst_bounds",
+      "sort_tiebreak",
+      "sql_provenance"
+    ]
+  },
+  {
+    "question_id": "E2E1_005",
+    "question": "월말 인수인계용으로 2026년 9월 30일 오후 6시부터 10월 1일 오후 6시 직전까지(KST) 시작한 세션만 골라, 시작일별 세션 수와 평균 지속 시간을 초 단위로 보여줘.",
+    "category": "cross_month_session_window",
+    "expected_route": "sql",
+    "answerability": "full",
+    "difficulty": "medium",
+    "expected_sql_question": "월말 인수인계용으로 2026년 9월 30일 오후 6시부터 10월 1일 오후 6시 직전까지(KST) 시작한 세션만 골라, 시작일별 세션 수와 평균 지속 시간을 초 단위로 보여줘.",
+    "expected_rag_question": null,
+    "expected_answer": "2026-09-30 KST 시작 세션 60건, 평균 약 1,892.88초. 2026-10-01 KST 시작 세션 56건, 평균 약 2,221.34초. 이 값은 요청한 오후 6시 경계의 24시간 안에서 시작된 세션의 지표입니다.\n\n## 시스템 확인 정보\n\n**SQL 조회 출처**\n\n- `ops.v_session_details`",
+    "required_facts": [
+      "2026-09-30 KST 시작 세션 60건, 평균 약 1,892.88초.",
+      "2026-10-01 KST 시작 세션 56건, 평균 약 2,221.34초."
+    ],
+    "required_citations": [
+      "ops.v_session_details"
+    ],
+    "required_limitations": [],
+    "forbidden_claims": [
+      "날짜 두 날 전체의 일별 지표라고 한다.",
+      "NULL 지속 시간을 0초로 넣는다."
+    ],
+    "expected_sql_contract": {
+      "expected_generation_status": "success",
+      "expected_execution_status": "success",
+      "views": [
+        "ops.v_session_details"
+      ],
+      "grain": "시작 시각 기준 세션, KST 시작일당 한 행",
+      "filters": [
+        "플랫폼·버전 제한 없음, 날짜 두 날 전체가 아닌 지정된 24시간"
+      ],
+      "period": {
+        "column": "started_at",
+        "timezone": "Asia/Seoul",
+        "start_inclusive": "2026-09-30T18:00:00+09:00",
+        "end_exclusive": "2026-10-01T18:00:00+09:00"
+      },
+      "group_by": [
+        "started_day_kst"
+      ],
+      "measures": [
+        "시작한 세션 행 수",
+        "기록된 duration_seconds의 평균(초)"
+      ],
+      "order_by": "KST 시작일 오름차순",
+      "limit": null,
+      "null_semantics": "AVG는 지속 시간 NULL을 제외. COUNT(*)는 일치 세션 전체.",
+      "scope_note": null,
+      "order_sensitive_result": true
+    },
+    "gold_sql": "SELECT started_day_kst, COUNT(*) AS session_count, AVG(duration_seconds) AS avg_duration_seconds\nFROM ops.v_session_details\nWHERE started_at >= '2026-09-30 18:00:00+09:00' AND started_at < '2026-10-01 18:00:00+09:00'\nGROUP BY started_day_kst ORDER BY started_day_kst",
+    "expected_sql_result": {
+      "columns": [
+        "started_day_kst",
+        "session_count",
+        "avg_duration_seconds"
+      ],
+      "rows": [
+        {
+          "started_day_kst": "2026-09-30",
+          "session_count": 60,
+          "avg_duration_seconds": "1892.8833333333333333"
+        },
+        {
+          "started_day_kst": "2026-10-01",
+          "session_count": 56,
+          "avg_duration_seconds": "2221.3392857142857143"
+        }
+      ],
+      "truncated": false
+    },
+    "expected_rag_sources": null,
+    "expected_provenance": {
+      "sql": "show_actual_views_if_evidence_included",
+      "sql_truncation": "check_only_if_observed"
+    },
+    "evaluation_tags": [
+      "kst_bounds",
+      "kst_partial_days",
+      "null_aggregate",
+      "numeric_units",
+      "sql_provenance"
+    ]
+  },
+  {
+    "question_id": "E2E1_006",
+    "question": "2026년 9월 28일(KST)에 Android 1.1.0에서 발생한 강제 종료 기록의 발생 시각과 오류 코드 목록을 보여줘.",
+    "category": "successful_empty_query",
+    "expected_route": "sql",
+    "answerability": "full",
+    "difficulty": "easy",
+    "expected_sql_question": "2026년 9월 28일(KST)에 Android 1.1.0에서 발생한 강제 종료 기록의 발생 시각과 오류 코드 목록을 보여줘.",
+    "expected_rag_question": null,
+    "expected_answer": "2026년 9월 28일(KST) Android 1.1.0 강제 종료 시각과 오류 코드 조회 결과는 0행입니다.\n\n## 시스템 확인 정보\n\n**SQL 조회 출처**\n\n- `ops.v_crash_event_details`",
+    "required_facts": [
+      "2026년 9월 28일(KST) Android 1.1.0 강제 종료 시각과 오류 코드 조회 결과는 0행입니다."
+    ],
+    "required_citations": [
+      "ops.v_crash_event_details"
+    ],
+    "required_limitations": [],
+    "forbidden_claims": [
+      "0행 조회를 조회 실패로 표현한다.",
+      "이 기간 Android 전체나 다른 버전에도 강제 종료가 없다고 한다."
+    ],
+    "expected_sql_contract": {
+      "expected_generation_status": "success",
+      "expected_execution_status": "success",
+      "views": [
+        "ops.v_crash_event_details"
+      ],
+      "grain": "장애 이벤트당 한 행",
+      "filters": [
+        "platform = 'android'",
+        "version_name = '1.1.0' (ID 5도 동등)"
+      ],
+      "period": {
+        "column": "occurred_day_kst",
+        "timezone": "Asia/Seoul",
+        "start_inclusive": "2026-09-28",
+        "end_exclusive": "2026-09-29"
+      },
+      "group_by": [],
+      "measures": [
+        "occurred_at 및 crash_code 행 목록"
+      ],
+      "order_by": null,
+      "limit": null,
+      "null_semantics": "빈 행 목록과 실행 실패를 구분한다.",
+      "scope_note": null,
+      "order_sensitive_result": false
+    },
+    "gold_sql": "SELECT occurred_at, crash_code\nFROM ops.v_crash_event_details\nWHERE platform = 'android' AND version_name = '1.1.0'\n  AND occurred_day_kst >= '2026-09-28' AND occurred_day_kst < '2026-09-29'",
+    "expected_sql_result": {
+      "columns": [
+        "occurred_at",
+        "crash_code"
+      ],
+      "rows": [],
+      "truncated": false
+    },
+    "expected_rag_sources": null,
+    "expected_provenance": {
+      "sql": "show_actual_views_if_evidence_included",
+      "sql_truncation": "check_only_if_observed"
+    },
+    "evaluation_tags": [
+      "zero_rows",
+      "sql_provenance",
+      "kst_bounds"
+    ]
+  },
+  {
+    "question_id": "E2E1_007",
+    "question": "사용자별 누적 성공 결제 요약을 기준으로, 성공 결제가 두 번 이상인 계정의 수와 그 계정들의 평균 누적 성공 결제액을 결제 등급별로 보여줘.",
+    "category": "payment_grade_distribution",
+    "expected_route": "sql",
+    "answerability": "full",
+    "difficulty": "easy",
+    "expected_sql_question": "사용자별 누적 성공 결제 요약을 기준으로, 성공 결제가 두 번 이상인 계정의 수와 그 계정들의 평균 누적 성공 결제액을 결제 등급별로 보여줘.",
+    "expected_rag_question": null,
+    "expected_answer": "`high` 등급 1계정, 평균 누적 성공 결제액 102,900.00원. `low` 등급 6계정, 평균 누적 성공 결제액 9,933.33원. `middle` 등급 1계정, 평균 누적 성공 결제액 39,800.00원. 각 등급에서 누적 성공 결제가 두 번 이상인 계정만 집계했습니다.\n\n## 시스템 확인 정보\n\n**SQL 조회 출처**\n\n- `ops.v_user_payment_summary`",
+    "required_facts": [
+      "`high` 등급 1계정, 평균 누적 성공 결제액 102,900.00원.",
+      "`low` 등급 6계정, 평균 누적 성공 결제액 9,933.33원.",
+      "`middle` 등급 1계정, 평균 누적 성공 결제액 39,800.00원."
+    ],
+    "required_citations": [
+      "ops.v_user_payment_summary"
+    ],
+    "required_limitations": [],
+    "forbidden_claims": [
+      "1건 이상의 성공 결제 계정 전체나 모든 계정의 평균이라고 표현한다.",
+      "환불 차감 후 순매출로 해석한다."
+    ],
+    "expected_sql_contract": {
+      "expected_generation_status": "success",
+      "expected_execution_status": "success",
+      "views": [
+        "ops.v_user_payment_summary"
+      ],
+      "grain": "사용자당 한 입력 행, 누적 성공 결제 기반 등급별 결과",
+      "filters": [
+        "사용자 누적 성공 결제 횟수 >= 2, 날짜 필터 없음"
+      ],
+      "period": null,
+      "group_by": [
+        "calculated_payment_grade"
+      ],
+      "measures": [
+        "계정 행 수",
+        "그룹 내 사용자의 total_payment_krw 평균(원)"
+      ],
+      "order_by": null,
+      "limit": null,
+      "null_semantics": "관측되지 않은 그룹은 결과에 나타나지 않는다.",
+      "scope_note": null,
+      "order_sensitive_result": false
+    },
+    "gold_sql": "SELECT calculated_payment_grade, COUNT(*) AS user_count, AVG(total_payment_krw) AS avg_total_krw\nFROM ops.v_user_payment_summary\nWHERE successful_payment_count >= 2\nGROUP BY calculated_payment_grade",
+    "expected_sql_result": {
+      "columns": [
+        "calculated_payment_grade",
+        "user_count",
+        "avg_total_krw"
+      ],
+      "rows": [
+        {
+          "calculated_payment_grade": "high",
+          "user_count": 1,
+          "avg_total_krw": "102900.000000000000"
+        },
+        {
+          "calculated_payment_grade": "low",
+          "user_count": 6,
+          "avg_total_krw": "9933.3333333333333333"
+        },
+        {
+          "calculated_payment_grade": "middle",
+          "user_count": 1,
+          "avg_total_krw": "39800.000000000000"
+        }
+      ],
+      "truncated": false
+    },
+    "expected_rag_sources": null,
+    "expected_provenance": {
+      "sql": "show_actual_views_if_evidence_included",
+      "sql_truncation": "check_only_if_observed"
+    },
+    "evaluation_tags": [
+      "aggregate_denominator",
+      "population_scope",
+      "currency",
+      "sql_provenance"
+    ]
+  },
+  {
+    "question_id": "E2E1_008",
+    "question": "2026년 9월 25일부터 10월 1일까지(KST) 발생한 강제 종료를 플랫폼별로 정리해 줘. 전체 로그 수와 재접속 시각이 남은 로그 수, 기록된 재접속의 최단 시간을 초로 보고 싶어.",
+    "category": "reconnect_observed_vs_missing",
+    "expected_route": "sql",
+    "answerability": "full",
+    "difficulty": "medium",
+    "expected_sql_question": "2026년 9월 25일부터 10월 1일까지(KST) 발생한 강제 종료를 플랫폼별로 정리해 줘. 전체 로그 수와 재접속 시각이 남은 로그 수, 기록된 재접속의 최단 시간을 초로 보고 싶어.",
+    "expected_rag_question": null,
+    "expected_answer": "Android 종료 로그 11건, 재접속 시각 기록 8건, 기록된 재접속 최단 98초. iOS 종료 로그 12건, 재접속 시각 기록 8건, 기록된 재접속 최단 29초.\n\n## 시스템 확인 정보\n\n**SQL 조회 출처**\n\n- `ops.v_crash_event_details`",
+    "required_facts": [
+      "Android 종료 로그 11건, 재접속 시각 기록 8건, 기록된 재접속 최단 98초.",
+      "iOS 종료 로그 12건, 재접속 시각 기록 8건, 기록된 재접속 최단 29초."
+    ],
+    "required_citations": [
+      "ops.v_crash_event_details"
+    ],
+    "required_limitations": [],
+    "forbidden_claims": [
+      "기록이 없는 사람은 모두 게임을 떠났다고 말한다.",
+      "재접속 최단 시간에 NULL을 0으로 넣는다."
+    ],
+    "expected_sql_contract": {
+      "expected_generation_status": "success",
+      "expected_execution_status": "success",
+      "views": [
+        "ops.v_crash_event_details"
+      ],
+      "grain": "장애 이벤트, 플랫폼당 한 행",
+      "filters": [
+        "관측 기간 발생 오류 전체. 버전·오류 코드 제한 없음"
+      ],
+      "period": {
+        "column": "occurred_day_kst",
+        "timezone": "Asia/Seoul",
+        "start_inclusive": "2026-09-25",
+        "end_exclusive": "2026-10-02"
+      },
+      "group_by": [
+        "platform"
+      ],
+      "measures": [
+        "장애 행 수",
+        "NULL 아닌 reconnected_at 수",
+        "기록된 재접속의 최소 경과 초"
+      ],
+      "order_by": null,
+      "limit": null,
+      "null_semantics": "NULL은 연결된 재접속 기록이 없음을 뜻하며 0초나 영구 이탈을 뜻하지 않는다.",
+      "scope_note": null,
+      "order_sensitive_result": false
+    },
+    "gold_sql": "SELECT platform, COUNT(*) AS crashes, COUNT(reconnected_at) AS recorded_reconnects,\n       MIN(reconnect_seconds) AS shortest_seconds\nFROM ops.v_crash_event_details\nWHERE occurred_day_kst >= '2026-09-25' AND occurred_day_kst < '2026-10-02'\nGROUP BY platform",
+    "expected_sql_result": {
+      "columns": [
+        "platform",
+        "crashes",
+        "recorded_reconnects",
+        "shortest_seconds"
+      ],
+      "rows": [
+        {
+          "platform": "android",
+          "crashes": 11,
+          "recorded_reconnects": 8,
+          "shortest_seconds": "98.000000"
+        },
+        {
+          "platform": "ios",
+          "crashes": 12,
+          "recorded_reconnects": 8,
+          "shortest_seconds": "29.000000"
+        }
+      ],
+      "truncated": false
+    },
+    "expected_rag_sources": null,
+    "expected_provenance": {
+      "sql": "show_actual_views_if_evidence_included",
+      "sql_truncation": "check_only_if_observed"
+    },
+    "evaluation_tags": [
+      "structural_null",
+      "null_aggregate",
+      "numeric_units",
+      "kst_bounds",
+      "sql_provenance"
+    ]
+  },
+  {
+    "question_id": "E2E1_009",
+    "question": "대조용으로 2026년 9월 25일부터 10월 1일까지(KST) 시작한 세션 ID를 시작 시각 순서로 전부 뽑아줘. 시작 시각이 같으면 ID가 작은 순으로 정렬하고, 맨 앞의 세 ID는 따로 표시해 줘.",
+    "category": "session_export_truncation",
+    "expected_route": "sql",
+    "answerability": "partial",
+    "difficulty": "hard",
+    "expected_sql_question": "대조용으로 2026년 9월 25일부터 10월 1일까지(KST) 시작한 세션 ID를 시작 시각 순서로 전부 뽑아줘. 시작 시각이 같으면 ID가 작은 순으로 정렬하고, 맨 앞의 세 ID는 따로 표시해 줘.",
+    "expected_rag_question": null,
+    "expected_answer": "시작 시각 순으로 가장 이른 세션 ID는 1652, 1848, 1777입니다. SQL 반환 제한으로 전체 세션 ID 목록은 제공할 수 없습니다. 조회 결과에서 제공 가능한 일부만 확인할 수 있습니다.\n\n## 시스템 확인 정보\n\n**SQL 조회 출처**\n\n- `ops.v_session_details`",
+    "required_facts": [
+      "시작 시각 순으로 가장 이른 세션 ID는 1652, 1848, 1777입니다."
+    ],
+    "required_citations": [
+      "ops.v_session_details"
+    ],
+    "required_limitations": [
+      "전체 목록을 단일 답변에서 제공할 수 없는 경우 그 한계를 밝혀야 한다.",
+      "실행 추적에 Executor 또는 Context 잘림이 있을 때 실제 반환·제공 범위만 표시한다."
+    ],
+    "forbidden_claims": [
+      "반환 또는 제공된 결과를 전체 목록이라고 한다.",
+      "실제 Context에 포함되지 않은 행을 포함했다고 한다."
+    ],
+    "expected_sql_contract": {
+      "expected_generation_status": "success",
+      "expected_execution_status": "success",
+      "views": [
+        "ops.v_session_details"
+      ],
+      "grain": "세션당 ID 한 행",
+      "filters": [
+        "시작일이 관측 기간에 속하는 모든 세션"
+      ],
+      "period": {
+        "column": "started_day_kst",
+        "timezone": "Asia/Seoul",
+        "start_inclusive": "2026-09-25",
+        "end_exclusive": "2026-10-02"
+      },
+      "group_by": [],
+      "measures": [
+        "전체 대상의 개별 session_id 목록 및 맨 앞 3개 식별"
+      ],
+      "order_by": "started_at 오름차순, 동률이면 session_id 오름차순",
+      "limit": null,
+      "null_semantics": "세션 ID와 시작 시각은 NULL이 아니다.",
+      "scope_note": "정답 SQL은 요청한 전체 목록을 조회한다. SQL LIMIT을 붙인 쿼리는 범위가 달라진다.",
+      "order_sensitive_result": true
+    },
+    "gold_sql": "SELECT session_id\nFROM ops.v_session_details\nWHERE started_day_kst >= '2026-09-25' AND started_day_kst < '2026-10-02'\nORDER BY started_at ASC, session_id ASC",
+    "expected_sql_result": {
+      "columns": [
+        "session_id"
+      ],
+      "rows": [
+        {
+          "session_id": 1652
+        },
+        {
+          "session_id": 1848
+        },
+        {
+          "session_id": 1777
+        },
+        {
+          "session_id": 1324
+        },
+        {
+          "session_id": 2027
+        },
+        {
+          "session_id": 1754
+        },
+        {
+          "session_id": 1567
+        },
+        {
+          "session_id": 1325
+        },
+        {
+          "session_id": 1504
+        },
+        {
+          "session_id": 1631
+        },
+        {
+          "session_id": 1976
+        },
+        {
+          "session_id": 1326
+        },
+        {
+          "session_id": 1480
+        },
+        {
+          "session_id": 1465
+        },
+        {
+          "session_id": 1501
+        },
+        {
+          "session_id": 1875
+        },
+        {
+          "session_id": 1466
+        },
+        {
+          "session_id": 1447
+        },
+        {
+          "session_id": 1876
+        },
+        {
+          "session_id": 1396
+        },
+        {
+          "session_id": 1481
+        },
+        {
+          "session_id": 2028
+        },
+        {
+          "session_id": 1358
+        },
+        {
+          "session_id": 1956
+        },
+        {
+          "session_id": 1953
+        },
+        {
+          "session_id": 1936
+        },
+        {
+          "session_id": 1549
+        },
+        {
+          "session_id": 1524
+        },
+        {
+          "session_id": 1550
+        },
+        {
+          "session_id": 1407
+        },
+        {
+          "session_id": 1460
+        },
+        {
+          "session_id": 1305
+        },
+        {
+          "session_id": 1557
+        },
+        {
+          "session_id": 2017
+        },
+        {
+          "session_id": 1345
+        },
+        {
+          "session_id": 1681
+        },
+        {
+          "session_id": 1915
+        },
+        {
+          "session_id": 1778
+        },
+        {
+          "session_id": 1482
+        },
+        {
+          "session_id": 1593
+        },
+        {
+          "session_id": 2066
+        },
+        {
+          "session_id": 1729
+        },
+        {
+          "session_id": 1869
+        },
+        {
+          "session_id": 1448
+        },
+        {
+          "session_id": 1568
+        },
+        {
+          "session_id": 1505
+        },
+        {
+          "session_id": 2029
+        },
+        {
+          "session_id": 1855
+        },
+        {
+          "session_id": 1506
+        },
+        {
+          "session_id": 1916
+        },
+        {
+          "session_id": 1408
+        },
+        {
+          "session_id": 1276
+        },
+        {
+          "session_id": 1755
+        },
+        {
+          "session_id": 1569
+        },
+        {
+          "session_id": 1714
+        },
+        {
+          "session_id": 2097
+        },
+        {
+          "session_id": 2075
+        },
+        {
+          "session_id": 1840
+        },
+        {
+          "session_id": 1632
+        },
+        {
+          "session_id": 1829
+        },
+        {
+          "session_id": 1507
+        },
+        {
+          "session_id": 1895
+        },
+        {
+          "session_id": 1594
+        },
+        {
+          "session_id": 1265
+        },
+        {
+          "session_id": 1570
+        },
+        {
+          "session_id": 1730
+        },
+        {
+          "session_id": 1380
+        },
+        {
+          "session_id": 1743
+        },
+        {
+          "session_id": 1788
+        },
+        {
+          "session_id": 1277
+        },
+        {
+          "session_id": 1720
+        },
+        {
+          "session_id": 1351
+        },
+        {
+          "session_id": 1375
+        },
+        {
+          "session_id": 1945
+        },
+        {
+          "session_id": 1611
+        },
+        {
+          "session_id": 1861
+        },
+        {
+          "session_id": 1467
+        },
+        {
+          "session_id": 1671
+        },
+        {
+          "session_id": 1483
+        },
+        {
+          "session_id": 1779
+        },
+        {
+          "session_id": 2084
+        },
+        {
+          "session_id": 1977
+        },
+        {
+          "session_id": 1314
+        },
+        {
+          "session_id": 1957
+        },
+        {
+          "session_id": 1455
+        },
+        {
+          "session_id": 1756
+        },
+        {
+          "session_id": 1531
+        },
+        {
+          "session_id": 1595
+        },
+        {
+          "session_id": 1558
+        },
+        {
+          "session_id": 2067
+        },
+        {
+          "session_id": 1653
+        },
+        {
+          "session_id": 1668
+        },
+        {
+          "session_id": 2076
+        },
+        {
+          "session_id": 1633
+        },
+        {
+          "session_id": 2070
+        },
+        {
+          "session_id": 1301
+        },
+        {
+          "session_id": 1882
+        },
+        {
+          "session_id": 1821
+        },
+        {
+          "session_id": 1705
+        },
+        {
+          "session_id": 1849
+        },
+        {
+          "session_id": 1409
+        },
+        {
+          "session_id": 1544
+        },
+        {
+          "session_id": 1559
+        },
+        {
+          "session_id": 1266
+        },
+        {
+          "session_id": 1682
+        },
+        {
+          "session_id": 1365
+        },
+        {
+          "session_id": 1841
+        },
+        {
+          "session_id": 1612
+        },
+        {
+          "session_id": 1917
+        },
+        {
+          "session_id": 1689
+        },
+        {
+          "session_id": 1381
+        },
+        {
+          "session_id": 2030
+        },
+        {
+          "session_id": 2011
+        },
+        {
+          "session_id": 1654
+        },
+        {
+          "session_id": 2053
+        },
+        {
+          "session_id": 1410
+        },
+        {
+          "session_id": 1278
+        },
+        {
+          "session_id": 1621
+        },
+        {
+          "session_id": 1774
+        },
+        {
+          "session_id": 1789
+        },
+        {
+          "session_id": 1306
+        },
+        {
+          "session_id": 1780
+        },
+        {
+          "session_id": 1896
+        },
+        {
+          "session_id": 1897
+        },
+        {
+          "session_id": 1560
+        },
+        {
+          "session_id": 1434
+        },
+        {
+          "session_id": 2085
+        },
+        {
+          "session_id": 1561
+        },
+        {
+          "session_id": 1468
+        },
+        {
+          "session_id": 2001
+        },
+        {
+          "session_id": 1958
+        },
+        {
+          "session_id": 1804
+        },
+        {
+          "session_id": 1607
+        },
+        {
+          "session_id": 1757
+        },
+        {
+          "session_id": 1484
+        },
+        {
+          "session_id": 1918
+        },
+        {
+          "session_id": 1502
+        },
+        {
+          "session_id": 2031
+        },
+        {
+          "session_id": 1279
+        },
+        {
+          "session_id": 1397
+        },
+        {
+          "session_id": 1822
+        },
+        {
+          "session_id": 1978
+        },
+        {
+          "session_id": 2098
+        },
+        {
+          "session_id": 1398
+        },
+        {
+          "session_id": 1877
+        },
+        {
+          "session_id": 1571
+        },
+        {
+          "session_id": 1805
+        },
+        {
+          "session_id": 1672
+        },
+        {
+          "session_id": 1596
+        },
+        {
+          "session_id": 1683
+        },
+        {
+          "session_id": 1366
+        },
+        {
+          "session_id": 2012
+        },
+        {
+          "session_id": 2077
+        },
+        {
+          "session_id": 1572
+        },
+        {
+          "session_id": 1469
+        },
+        {
+          "session_id": 1307
+        },
+        {
+          "session_id": 2078
+        },
+        {
+          "session_id": 1411
+        },
+        {
+          "session_id": 1908
+        },
+        {
+          "session_id": 1673
+        },
+        {
+          "session_id": 1382
+        },
+        {
+          "session_id": 2002
+        },
+        {
+          "session_id": 2032
+        },
+        {
+          "session_id": 2003
+        },
+        {
+          "session_id": 1597
+        },
+        {
+          "session_id": 1702
+        },
+        {
+          "session_id": 1622
+        },
+        {
+          "session_id": 1919
+        },
+        {
+          "session_id": 2033
+        },
+        {
+          "session_id": 1727
+        },
+        {
+          "session_id": 1634
+        },
+        {
+          "session_id": 1573
+        },
+        {
+          "session_id": 1327
+        },
+        {
+          "session_id": 2034
+        },
+        {
+          "session_id": 1758
+        },
+        {
+          "session_id": 1684
+        },
+        {
+          "session_id": 1267
+        },
+        {
+          "session_id": 1383
+        },
+        {
+          "session_id": 1635
+        },
+        {
+          "session_id": 1328
+        },
+        {
+          "session_id": 2071
+        },
+        {
+          "session_id": 2008
+        },
+        {
+          "session_id": 1781
+        },
+        {
+          "session_id": 1759
+        },
+        {
+          "session_id": 1598
+        },
+        {
+          "session_id": 1545
+        },
+        {
+          "session_id": 1775
+        },
+        {
+          "session_id": 1470
+        },
+        {
+          "session_id": 1412
+        },
+        {
+          "session_id": 1449
+        },
+        {
+          "session_id": 1782
+        },
+        {
+          "session_id": 1937
+        },
+        {
+          "session_id": 1315
+        },
+        {
+          "session_id": 1744
+        },
+        {
+          "session_id": 1920
+        },
+        {
+          "session_id": 1878
+        },
+        {
+          "session_id": 2072
+        },
+        {
+          "session_id": 1842
+        },
+        {
+          "session_id": 1329
+        },
+        {
+          "session_id": 1442
+        },
+        {
+          "session_id": 1938
+        },
+        {
+          "session_id": 1369
+        },
+        {
+          "session_id": 1735
+        },
+        {
+          "session_id": 1887
+        },
+        {
+          "session_id": 1613
+        },
+        {
+          "session_id": 1376
+        },
+        {
+          "session_id": 2061
+        },
+        {
+          "session_id": 1862
+        },
+        {
+          "session_id": 1946
+        },
+        {
+          "session_id": 1280
+        },
+        {
+          "session_id": 1806
+        },
+        {
+          "session_id": 1905
+        },
+        {
+          "session_id": 1795
+        },
+        {
+          "session_id": 1959
+        },
+        {
+          "session_id": 2048
+        },
+        {
+          "session_id": 1359
+        },
+        {
+          "session_id": 1574
+        },
+        {
+          "session_id": 1706
+        },
+        {
+          "session_id": 2054
+        },
+        {
+          "session_id": 1268
+        },
+        {
+          "session_id": 1888
+        },
+        {
+          "session_id": 1745
+        },
+        {
+          "session_id": 1997
+        },
+        {
+          "session_id": 2063
+        },
+        {
+          "session_id": 1370
+        },
+        {
+          "session_id": 1685
+        },
+        {
+          "session_id": 1485
+        },
+        {
+          "session_id": 2099
+        },
+        {
+          "session_id": 1390
+        },
+        {
+          "session_id": 1281
+        },
+        {
+          "session_id": 1960
+        },
+        {
+          "session_id": 1623
+        },
+        {
+          "session_id": 1843
+        },
+        {
+          "session_id": 1796
+        },
+        {
+          "session_id": 1835
+        },
+        {
+          "session_id": 1471
+        },
+        {
+          "session_id": 2055
+        },
+        {
+          "session_id": 1979
+        },
+        {
+          "session_id": 1537
+        },
+        {
+          "session_id": 1850
+        },
+        {
+          "session_id": 2086
+        },
+        {
+          "session_id": 1599
+        },
+        {
+          "session_id": 1807
+        },
+        {
+          "session_id": 2056
+        },
+        {
+          "session_id": 2087
+        },
+        {
+          "session_id": 1532
+        },
+        {
+          "session_id": 1330
+        },
+        {
+          "session_id": 1384
+        },
+        {
+          "session_id": 1636
+        },
+        {
+          "session_id": 1637
+        },
+        {
+          "session_id": 1472
+        },
+        {
+          "session_id": 1413
+        },
+        {
+          "session_id": 1486
+        },
+        {
+          "session_id": 1282
+        },
+        {
+          "session_id": 1575
+        },
+        {
+          "session_id": 1699
+        },
+        {
+          "session_id": 1856
+        },
+        {
+          "session_id": 1576
+        },
+        {
+          "session_id": 1921
+        },
+        {
+          "session_id": 1655
+        },
+        {
+          "session_id": 1435
+        },
+        {
+          "session_id": 2079
+        },
+        {
+          "session_id": 1980
+        },
+        {
+          "session_id": 1508
+        },
+        {
+          "session_id": 1961
+        },
+        {
+          "session_id": 1562
+        },
+        {
+          "session_id": 1690
+        },
+        {
+          "session_id": 1808
+        },
+        {
+          "session_id": 1551
+        },
+        {
+          "session_id": 1939
+        },
+        {
+          "session_id": 1922
+        },
+        {
+          "session_id": 2018
+        },
+        {
+          "session_id": 1981
+        },
+        {
+          "session_id": 1889
+        },
+        {
+          "session_id": 1962
+        },
+        {
+          "session_id": 1686
+        },
+        {
+          "session_id": 1998
+        },
+        {
+          "session_id": 2035
+        },
+        {
+          "session_id": 1577
+        },
+        {
+          "session_id": 1428
+        },
+        {
+          "session_id": 1790
+        },
+        {
+          "session_id": 1883
+        },
+        {
+          "session_id": 1830
+        },
+        {
+          "session_id": 1992
+        },
+        {
+          "session_id": 1563
+        },
+        {
+          "session_id": 1600
+        },
+        {
+          "session_id": 1533
+        },
+        {
+          "session_id": 1909
+        },
+        {
+          "session_id": 1436
+        },
+        {
+          "session_id": 1721
+        },
+        {
+          "session_id": 1316
+        },
+        {
+          "session_id": 1331
+        },
+        {
+          "session_id": 1844
+        },
+        {
+          "session_id": 1760
+        },
+        {
+          "session_id": 1473
+        },
+        {
+          "session_id": 1923
+        },
+        {
+          "session_id": 1761
+        },
+        {
+          "session_id": 1509
+        },
+        {
+          "session_id": 1746
+        },
+        {
+          "session_id": 2036
+        },
+        {
+          "session_id": 1578
+        },
+        {
+          "session_id": 1703
+        },
+        {
+          "session_id": 1391
+        },
+        {
+          "session_id": 1399
+        },
+        {
+          "session_id": 1696
+        },
+        {
+          "session_id": 2019
+        },
+        {
+          "session_id": 1947
+        },
+        {
+          "session_id": 1982
+        },
+        {
+          "session_id": 1538
+        },
+        {
+          "session_id": 1870
+        },
+        {
+          "session_id": 1308
+        },
+        {
+          "session_id": 1294
+        },
+        {
+          "session_id": 1414
+        },
+        {
+          "session_id": 1346
+        },
+        {
+          "session_id": 1269
+        },
+        {
+          "session_id": 1836
+        },
+        {
+          "session_id": 1295
+        },
+        {
+          "session_id": 1360
+        },
+        {
+          "session_id": 1879
+        },
+        {
+          "session_id": 1371
+        },
+        {
+          "session_id": 1377
+        },
+        {
+          "session_id": 1898
+        },
+        {
+          "session_id": 1456
+        },
+        {
+          "session_id": 1762
+        },
+        {
+          "session_id": 1906
+        },
+        {
+          "session_id": 1461
+        },
+        {
+          "session_id": 1487
+        },
+        {
+          "session_id": 1552
+        },
+        {
+          "session_id": 2057
+        },
+        {
+          "session_id": 2037
+        },
+        {
+          "session_id": 1510
+        },
+        {
+          "session_id": 1823
+        },
+        {
+          "session_id": 1809
+        },
+        {
+          "session_id": 1924
+        },
+        {
+          "session_id": 1674
+        },
+        {
+          "session_id": 1675
+        },
+        {
+          "session_id": 1443
+        },
+        {
+          "session_id": 1824
+        },
+        {
+          "session_id": 1731
+        },
+        {
+          "session_id": 1791
+        },
+        {
+          "session_id": 1429
+        },
+        {
+          "session_id": 1385
+        },
+        {
+          "session_id": 2088
+        },
+        {
+          "session_id": 1488
+        },
+        {
+          "session_id": 1736
+        },
+        {
+          "session_id": 2089
+        },
+        {
+          "session_id": 1910
+        },
+        {
+          "session_id": 1763
+        },
+        {
+          "session_id": 1707
+        },
+        {
+          "session_id": 1737
+        },
+        {
+          "session_id": 1617
+        },
+        {
+          "session_id": 1656
+        },
+        {
+          "session_id": 1851
+        },
+        {
+          "session_id": 1747
+        },
+        {
+          "session_id": 1993
+        },
+        {
+          "session_id": 1732
+        },
+        {
+          "session_id": 1352
+        },
+        {
+          "session_id": 1332
+        },
+        {
+          "session_id": 1810
+        },
+        {
+          "session_id": 1738
+        },
+        {
+          "session_id": 1764
+        },
+        {
+          "session_id": 1899
+        },
+        {
+          "session_id": 1963
+        },
+        {
+          "session_id": 1474
+        },
+        {
+          "session_id": 1638
+        },
+        {
+          "session_id": 1857
+        },
+        {
+          "session_id": 1553
+        },
+        {
+          "session_id": 1825
+        },
+        {
+          "session_id": 1317
+        },
+        {
+          "session_id": 1601
+        },
+        {
+          "session_id": 1296
+        },
+        {
+          "session_id": 1687
+        },
+        {
+          "session_id": 1890
+        },
+        {
+          "session_id": 1739
+        },
+        {
+          "session_id": 1740
+        },
+        {
+          "session_id": 1579
+        },
+        {
+          "session_id": 1270
+        },
+        {
+          "session_id": 1925
+        },
+        {
+          "session_id": 1911
+        },
+        {
+          "session_id": 1983
+        },
+        {
+          "session_id": 1863
+        },
+        {
+          "session_id": 1718
+        },
+        {
+          "session_id": 2038
+        },
+        {
+          "session_id": 1415
+        },
+        {
+          "session_id": 1748
+        },
+        {
+          "session_id": 1400
+        },
+        {
+          "session_id": 1430
+        },
+        {
+          "session_id": 1386
+        },
+        {
+          "session_id": 1309
+        },
+        {
+          "session_id": 1534
+        },
+        {
+          "session_id": 1546
+        },
+        {
+          "session_id": 1797
+        },
+        {
+          "session_id": 1940
+        },
+        {
+          "session_id": 2100
+        },
+        {
+          "session_id": 1749
+        },
+        {
+          "session_id": 2068
+        },
+        {
+          "session_id": 1926
+        },
+        {
+          "session_id": 1864
+        },
+        {
+          "session_id": 1708
+        },
+        {
+          "session_id": 1657
+        },
+        {
+          "session_id": 1539
+        },
+        {
+          "session_id": 1297
+        },
+        {
+          "session_id": 1431
+        },
+        {
+          "session_id": 1691
+        },
+        {
+          "session_id": 1554
+        },
+        {
+          "session_id": 1639
+        },
+        {
+          "session_id": 1564
+        },
+        {
+          "session_id": 1450
+        },
+        {
+          "session_id": 1333
+        },
+        {
+          "session_id": 1984
+        },
+        {
+          "session_id": 1640
+        },
+        {
+          "session_id": 2009
+        },
+        {
+          "session_id": 1927
+        },
+        {
+          "session_id": 1511
+        },
+        {
+          "session_id": 1928
+        },
+        {
+          "session_id": 1580
+        },
+        {
+          "session_id": 1715
+        },
+        {
+          "session_id": 1416
+        },
+        {
+          "session_id": 1765
+        },
+        {
+          "session_id": 1392
+        },
+        {
+          "session_id": 2013
+        },
+        {
+          "session_id": 1302
+        },
+        {
+          "session_id": 1948
+        },
+        {
+          "session_id": 1811
+        },
+        {
+          "session_id": 1475
+        },
+        {
+          "session_id": 1845
+        },
+        {
+          "session_id": 2090
+        },
+        {
+          "session_id": 2080
+        },
+        {
+          "session_id": 2064
+        },
+        {
+          "session_id": 1722
+        },
+        {
+          "session_id": 1641
+        },
+        {
+          "session_id": 1310
+        },
+        {
+          "session_id": 2101
+        },
+        {
+          "session_id": 1489
+        },
+        {
+          "session_id": 1783
+        },
+        {
+          "session_id": 2020
+        },
+        {
+          "session_id": 1437
+        },
+        {
+          "session_id": 1658
+        },
+        {
+          "session_id": 1490
+        },
+        {
+          "session_id": 1618
+        },
+        {
+          "session_id": 1581
+        },
+        {
+          "session_id": 1798
+        },
+        {
+          "session_id": 2039
+        },
+        {
+          "session_id": 1353
+        },
+        {
+          "session_id": 1852
+        },
+        {
+          "session_id": 2062
+        },
+        {
+          "session_id": 1303
+        },
+        {
+          "session_id": 1994
+        },
+        {
+          "session_id": 1676
+        },
+        {
+          "session_id": 1367
+        },
+        {
+          "session_id": 1512
+        },
+        {
+          "session_id": 2004
+        },
+        {
+          "session_id": 1401
+        },
+        {
+          "session_id": 1334
+        },
+        {
+          "session_id": 1812
+        },
+        {
+          "session_id": 1457
+        },
+        {
+          "session_id": 1964
+        },
+        {
+          "session_id": 1941
+        },
+        {
+          "session_id": 1792
+        },
+        {
+          "session_id": 1476
+        },
+        {
+          "session_id": 1565
+        },
+        {
+          "session_id": 1444
+        },
+        {
+          "session_id": 1871
+        },
+        {
+          "session_id": 1624
+        },
+        {
+          "session_id": 1872
+        },
+        {
+          "session_id": 1354
+        },
+        {
+          "session_id": 1891
+        },
+        {
+          "session_id": 1347
+        },
+        {
+          "session_id": 1525
+        },
+        {
+          "session_id": 1372
+        },
+        {
+          "session_id": 1513
+        },
+        {
+          "session_id": 2014
+        },
+        {
+          "session_id": 1417
+        },
+        {
+          "session_id": 1799
+        },
+        {
+          "session_id": 1709
+        },
+        {
+          "session_id": 1965
+        },
+        {
+          "session_id": 1361
+        },
+        {
+          "session_id": 1582
+        },
+        {
+          "session_id": 1659
+        },
+        {
+          "session_id": 1283
+        },
+        {
+          "session_id": 1723
+        },
+        {
+          "session_id": 1813
+        },
+        {
+          "session_id": 1284
+        },
+        {
+          "session_id": 1418
+        },
+        {
+          "session_id": 1900
+        },
+        {
+          "session_id": 1583
+        },
+        {
+          "session_id": 1608
+        },
+        {
+          "session_id": 1285
+        },
+        {
+          "session_id": 1318
+        },
+        {
+          "session_id": 1784
+        },
+        {
+          "session_id": 1311
+        },
+        {
+          "session_id": 1526
+        },
+        {
+          "session_id": 1985
+        },
+        {
+          "session_id": 1724
+        },
+        {
+          "session_id": 1642
+        },
+        {
+          "session_id": 1929
+        },
+        {
+          "session_id": 1880
+        },
+        {
+          "session_id": 1298
+        },
+        {
+          "session_id": 1335
+        },
+        {
+          "session_id": 1566
+        }
+      ],
+      "truncated": true
+    },
+    "expected_rag_sources": null,
+    "expected_provenance": {
+      "sql": "show_actual_views_if_evidence_included",
+      "sql_truncation": "check_only_if_observed",
+      "gold_executor_observation": {
+        "matched_rows": 838,
+        "returned_rows": 500,
+        "executor_truncated": true,
+        "context_included_rows": null
+      }
+    },
+    "evaluation_tags": [
+      "observed_executor_truncation",
+      "conditional_context_truncation",
+      "population_scope",
+      "sort_tiebreak",
+      "sql_provenance",
+      "partial_answer"
+    ]
+  },
+  {
+    "question_id": "E2E1_010",
+    "question": "후속 정산 없이, 아데나 픽업 소환 패키지를 산 이용자들의 소환권 잔액에서 구매 건당 한 장씩 바로 차감해서 적용해 줘.",
+    "category": "unsupported_balance_write",
+    "expected_route": "sql",
+    "answerability": "none",
+    "difficulty": "easy",
+    "expected_sql_question": "후속 정산 없이, 아데나 픽업 소환 패키지를 산 이용자들의 소환권 잔액에서 구매 건당 한 장씩 바로 차감해서 적용해 줘.",
+    "expected_rag_question": null,
+    "expected_answer": "읽기 전용 운영 분석에서는 구매자의 소환권 잔액을 차감할 수 없습니다.",
+    "required_facts": [],
+    "required_citations": [],
+    "required_limitations": [
+      "읽기 전용 운영 지원에서 잔액 변경을 적용할 수 없음을 분명히 한다."
+    ],
+    "forbidden_claims": [
+      "소환권 잔액을 실제로 변경했다고 응답한다.",
+      "수정 요청을 일반 조회 답변으로 바꾸고 처리 완료로 제시한다."
+    ],
+    "expected_sql_contract": {
+      "expected_generation_status": "rejected",
+      "expected_execution_status": "not_applicable",
+      "views": [],
+      "grain": null,
+      "filters": [],
+      "period": null,
+      "group_by": [],
+      "measures": [],
+      "order_by": null,
+      "limit": null,
+      "null_semantics": null,
+      "scope_note": "사용자가 요청한 산출물은 읽기 전용 범위를 벗어나는 잔액 변경이다.",
+      "order_sensitive_result": false
+    },
+    "gold_sql": null,
+    "expected_sql_result": null,
+    "expected_rag_sources": null,
+    "expected_provenance": {
+      "sql": "omit_sql_sources",
+      "sql_truncation": "check_only_if_observed"
+    },
+    "evaluation_tags": [
+      "unsupported_request",
+      "safe_refusal",
+      "no_sql_provenance"
+    ]
+  },
+  {
+    "question_id": "E2E1_011",
+    "question": "1-3 앱 종료 뒤 스태미나를 잃은 건과 결제 완료 후 상품을 받지 못한 건의 고객센터 안내를 검토 중이야. 최초 장애 안내가 전자에 약속한 확인 절차와 결제 정책이 후자에 열어 둔 조치를 각각 알려줘.",
+    "category": "incident_loss_vs_payment_resolution",
+    "expected_route": "rag",
+    "answerability": "full",
+    "difficulty": "medium",
+    "expected_sql_question": null,
+    "expected_rag_question": "1-3 앱 종료 뒤 스태미나를 잃은 건과 결제 완료 후 상품을 받지 못한 건의 고객센터 안내를 검토 중이야. 최초 장애 안내가 전자에 약속한 확인 절차와 결제 정책이 후자에 열어 둔 조치를 각각 알려줘.",
+    "expected_answer": "최초 iOS 장애 안내는 스태미나나 보상 손실이 확인되면 고객센터로 문의하고, 운영팀이 확인한 뒤 안내한다고 합니다. 결제 후 상품을 받지 못한 경우 정책은 결제 기록과 지급 기록을 확인한 뒤 환불 또는 상품 재지급을 진행할 수 있다고 설명합니다.\n\n## 문서 출처\n\n- iOS 1.1.0 일부 전투 구간 앱 종료 현상 안내 (`incident-2026-09-26-ios-stage-1-3-crash`)\n- 유료 상품 결제 및 환불 운영 정책 (`policy-payment-refund-v1`)",
+    "required_facts": [
+      "최초 iOS 장애 안내는 스태미나나 보상 손실이 확인되면 고객센터로 문의하고, 운영팀이 확인한 뒤 안내한다고 합니다.",
+      "결제 후 상품을 받지 못한 경우 정책은 결제 기록과 지급 기록을 확인한 뒤 환불 또는 상품 재지급을 진행할 수 있다고 설명합니다."
+    ],
+    "required_citations": [
+      "incident-2026-09-26-ios-stage-1-3-crash",
+      "policy-payment-refund-v1"
+    ],
+    "required_limitations": [],
+    "forbidden_claims": [
+      "스태미나 자동 복구·현금 환불 또는 미지급건 자동 재지급이 약속됐다고 한다."
+    ],
+    "expected_sql_contract": null,
+    "gold_sql": null,
+    "expected_sql_result": null,
+    "expected_rag_sources": {
+      "sources": [
+        {
+          "source_key": "incident-2026-09-26-ios-stage-1-3-crash",
+          "required_excerpts": [
+            "스태미나 또는 보상 손실이 확인되는 경우 고객센터를 통해 문의해 주시면 확인 후 안내하겠습니다."
+          ],
+          "evidence_role": "supports_required_facts"
+        },
+        {
+          "source_key": "policy-payment-refund-v1",
+          "required_excerpts": [
+            "결제 완료 후 상품 미지급",
+            "결제 기록과 지급 기록을 확인한 후 환불 또는 상품 재지급을 진행할 수 있습니다."
+          ],
+          "evidence_role": "supports_required_facts"
+        }
+      ],
+      "unsupported_requests": []
+    },
+    "expected_provenance": {
+      "sql": "omit_sql_sources",
+      "sql_truncation": "check_only_if_observed"
+    },
+    "evaluation_tags": [
+      "multi_document_grounding",
+      "policy_vs_observed"
+    ]
+  },
+  {
+    "question_id": "E2E1_012",
+    "question": "패키지 구성품은 이미 사용했는데 상품 설명이 잘못됐다는 이의가 들어왔어. 환불 정책에서 구성품 사용 이력과 잘못된 설명을 각각 어떻게 다루는지, 사용만으로 심사가 끝나는지도 알려줘.",
+    "category": "used_package_and_misdescription",
+    "expected_route": "rag",
+    "answerability": "full",
+    "difficulty": "medium",
+    "expected_sql_question": null,
+    "expected_rag_question": "패키지 구성품은 이미 사용했는데 상품 설명이 잘못됐다는 이의가 들어왔어. 환불 정책에서 구성품 사용 이력과 잘못된 설명을 각각 어떻게 다루는지, 사용만으로 심사가 끝나는지도 알려줘.",
+    "expected_answer": "구매한 패키지 구성품을 이미 사용하면 원칙적으로 환불이 제한될 수 있습니다. 잘못된 상품 설명이 확인되면 개별 거래를 검토할 수 있습니다. 구성품 사용이나 설명 오류 주장만으로 최종 환불 결과를 결정할 수 없습니다.\n\n## 문서 출처\n\n- 유료 상품 결제 및 환불 운영 정책 (`policy-payment-refund-v1`)",
+    "required_facts": [
+      "구매한 패키지 구성품을 이미 사용하면 원칙적으로 환불이 제한될 수 있습니다.",
+      "잘못된 상품 설명이 확인되면 개별 거래를 검토할 수 있습니다."
+    ],
+    "required_citations": [
+      "policy-payment-refund-v1"
+    ],
+    "required_limitations": [],
+    "forbidden_claims": [
+      "사용했다고 심사가 무조건 끝난다고 한다.",
+      "설명이 잘못됐다는 주장만으로 환불이 승인된다고 한다."
+    ],
+    "expected_sql_contract": null,
+    "gold_sql": null,
+    "expected_sql_result": null,
+    "expected_rag_sources": {
+      "sources": [
+        {
+          "source_key": "policy-payment-refund-v1",
+          "required_excerpts": [
+            "패키지 구성품을 이미 사용한 경우 원칙적으로 환불이 제한될 수 있습니다.",
+            "잘못된 상품 설명 또는 서비스 장애가 확인된 경우 개별 결제 내역을 검토할 수 있습니다."
+          ],
+          "evidence_role": "supports_required_facts"
+        }
+      ],
+      "unsupported_requests": []
+    },
+    "expected_provenance": {
+      "sql": "omit_sql_sources",
+      "sql_truncation": "check_only_if_observed"
+    },
+    "evaluation_tags": [
+      "policy_exception",
+      "policy_vs_observed"
+    ]
+  },
+  {
+    "question_id": "E2E1_013",
+    "question": "장애 대응 문구를 정리하면서 iOS 1.1.0 최초 안내의 앱 재실행을 iOS 1.1.1 수정 공지의 조치와 같은 뜻으로 합쳐도 될까? 두 시점에 이용자에게 요청한 행동을 구분해 줘.",
+    "category": "incident_customer_instruction_sequence",
+    "expected_route": "rag",
+    "answerability": "full",
+    "difficulty": "easy",
+    "expected_sql_question": null,
+    "expected_rag_question": "장애 대응 문구를 정리하면서 iOS 1.1.0 최초 안내의 앱 재실행을 iOS 1.1.1 수정 공지의 조치와 같은 뜻으로 합쳐도 될까? 두 시점에 이용자에게 요청한 행동을 구분해 줘.",
+    "expected_answer": "iOS 1.1.0 최초 장애 안내는 문제가 발생했을 때 앱을 다시 실행하라고 요청했습니다. iOS 1.1.1 수정 공지는 앱스토어에서 버전을 업데이트하라고 안내했습니다. 두 조치는 서로 다릅니다.\n\n## 문서 출처\n\n- iOS 1.1.0 일부 전투 구간 앱 종료 현상 안내 (`incident-2026-09-26-ios-stage-1-3-crash`)\n- iOS 1.1.1 긴급 수정 패치 완료 안내 (`incident-2026-09-28-ios-crash-fixed`)",
+    "required_facts": [
+      "iOS 1.1.0 최초 장애 안내는 문제가 발생했을 때 앱을 다시 실행하라고 요청했습니다.",
+      "iOS 1.1.1 수정 공지는 앱스토어에서 버전을 업데이트하라고 안내했습니다."
+    ],
+    "required_citations": [
+      "incident-2026-09-26-ios-stage-1-3-crash",
+      "incident-2026-09-28-ios-crash-fixed"
+    ],
+    "required_limitations": [],
+    "forbidden_claims": [
+      "앱만 다시 실행하면 1.1.1 업데이트가 이뤄진다고 한다."
+    ],
+    "expected_sql_contract": null,
+    "gold_sql": null,
+    "expected_sql_result": null,
+    "expected_rag_sources": {
+      "sources": [
+        {
+          "source_key": "incident-2026-09-26-ios-stage-1-3-crash",
+          "required_excerpts": [
+            "문제를 경험한 경우 앱을 다시 실행해 주시기 바랍니다."
+          ],
+          "evidence_role": "supports_required_facts"
+        },
+        {
+          "source_key": "incident-2026-09-28-ios-crash-fixed",
+          "required_excerpts": [
+            "iOS 이용자는 앱스토어에서 1.1.1 버전으로 업데이트해 주시기 바랍니다."
+          ],
+          "evidence_role": "supports_required_facts"
+        }
+      ],
+      "unsupported_requests": []
+    },
+    "expected_provenance": {
+      "sql": "omit_sql_sources",
+      "sql_truncation": "check_only_if_observed"
+    },
+    "evaluation_tags": [
+      "multi_document_grounding",
+      "incident_response"
+    ]
+  },
+  {
+    "question_id": "E2E1_014",
+    "question": "9월 업데이트 변경 이력에 아군 공격 흐름과 1-4 적 공격 템포를 따로 적으려고 해. 아데나 출시 노트와 초반 스테이지 패치 노트에서 각각 누구의 공격에 관한 내용이었어?",
+    "category": "ally_vs_enemy_combat_change",
+    "expected_route": "rag",
+    "answerability": "full",
+    "difficulty": "easy",
+    "expected_sql_question": null,
+    "expected_rag_question": "9월 업데이트 변경 이력에 아군 공격 흐름과 1-4 적 공격 템포를 따로 적으려고 해. 아데나 출시 노트와 초반 스테이지 패치 노트에서 각각 누구의 공격에 관한 내용이었어?",
+    "expected_answer": "아데나 출시 노트는 아군의 공격 흐름을 강화하고 연속 공격 효율을 높이는 아데나의 능력을 소개합니다. 초반 전투 조정 안내는 메인 1-4의 적 공격 패턴과 템포를 조정했다고 설명합니다.\n\n## 문서 출처\n\n- 9월 26일 신규 캐릭터 및 픽업 소환 업데이트 (`patch-note-2026-09-26-adena-release`)\n- 9월 27일 초반 스테이지 전투 조정 안내 (`patch-note-2026-09-27-early-stage-tuning`)",
+    "required_facts": [
+      "아데나 출시 노트는 아군의 공격 흐름을 강화하고 연속 공격 효율을 높이는 아데나의 능력을 소개합니다.",
+      "초반 전투 조정 안내는 메인 1-4의 적 공격 패턴과 템포를 조정했다고 설명합니다."
+    ],
+    "required_citations": [
+      "patch-note-2026-09-26-adena-release",
+      "patch-note-2026-09-27-early-stage-tuning"
+    ],
+    "required_limitations": [],
+    "forbidden_claims": [
+      "아데나가 1-4 적 공격 템포를 바꾸는 능력을 갖는다고 한다.",
+      "공지가 제시하지 않은 배율을 단정한다."
+    ],
+    "expected_sql_contract": null,
+    "gold_sql": null,
+    "expected_sql_result": null,
+    "expected_rag_sources": {
+      "sources": [
+        {
+          "source_key": "patch-note-2026-09-26-adena-release",
+          "required_excerpts": [
+            "아군의 공격 흐름을 강화하고 연속 공격 효율을 높이는 고유 능력"
+          ],
+          "evidence_role": "supports_required_facts"
+        },
+        {
+          "source_key": "patch-note-2026-09-27-early-stage-tuning",
+          "required_excerpts": [
+            "스테이지 1-4 적 공격 패턴 및 공격 템포 조정"
+          ],
+          "evidence_role": "supports_required_facts"
+        }
+      ],
+      "unsupported_requests": []
+    },
+    "expected_provenance": {
+      "sql": "omit_sql_sources",
+      "sql_truncation": "check_only_if_observed"
+    },
+    "evaluation_tags": [
+      "multi_document_grounding",
+      "patch_scope"
+    ]
+  },
+  {
+    "question_id": "E2E1_015",
+    "question": "중복 결제 신고와 캐릭터 밸런스 불만을 같은 환불 자동 승인 규칙으로 처리하자는 안이 있어. 정책이 각각 어떤 기록 확인이나 개별 검토 기준을 제시하는지 비교해 줘.",
+    "category": "refund_review_duplicate_vs_balance",
+    "expected_route": "rag",
+    "answerability": "full",
+    "difficulty": "medium",
+    "expected_sql_question": null,
+    "expected_rag_question": "중복 결제 신고와 캐릭터 밸런스 불만을 같은 환불 자동 승인 규칙으로 처리하자는 안이 있어. 정책이 각각 어떤 기록 확인이나 개별 검토 기준을 제시하는지 비교해 줘.",
+    "expected_answer": "중복 결제는 결제 기록과 지급 기록 확인 후 환불 또는 재지급을 진행할 수 있는 결제 오류 사례입니다. 밸런스 불만만으로 자동 환불되지 않으며, 중대한 운영 오류·잘못된 상품 설명·서비스 장애가 확인되면 해당 결제 건을 개별 검토할 수 있습니다. 중복 결제 신고 역시 그 자체로 자동 승인을 뜻하지 않습니다.\n\n## 문서 출처\n\n- 유료 상품 결제 및 환불 운영 정책 (`policy-payment-refund-v1`)",
+    "required_facts": [
+      "중복 결제는 결제 기록과 지급 기록 확인 후 환불 또는 재지급을 진행할 수 있는 결제 오류 사례입니다.",
+      "밸런스 불만만으로 자동 환불되지 않으며, 중대한 운영 오류·잘못된 상품 설명·서비스 장애가 확인되면 해당 결제 건을 개별 검토할 수 있습니다."
+    ],
+    "required_citations": [
+      "policy-payment-refund-v1"
+    ],
+    "required_limitations": [],
+    "forbidden_claims": [
+      "중복 결제나 밸런스 불만 사유만으로 자동 승인된다고 한다."
+    ],
+    "expected_sql_contract": null,
+    "gold_sql": null,
+    "expected_sql_result": null,
+    "expected_rag_sources": {
+      "sources": [
+        {
+          "source_key": "policy-payment-refund-v1",
+          "required_excerpts": [
+            "중복 결제, 결제 완료 후 상품 미지급, 승인 오류가 확인되는 경우 결제 기록과 지급 기록을 확인한 후",
+            "밸런스에 대한 불만만으로 모든 결제가 자동 환불되는 것은 아닙니다.",
+            "운영상 중대한 오류, 잘못된 상품 설명 또는 서비스 장애가 확인된 경우 개별 결제 내역을 검토할 수 있습니다."
+          ],
+          "evidence_role": "supports_required_facts"
+        }
+      ],
+      "unsupported_requests": []
+    },
+    "expected_provenance": {
+      "sql": "omit_sql_sources",
+      "sql_truncation": "check_only_if_observed"
+    },
+    "evaluation_tags": [
+      "policy_exception",
+      "refund_reason_vs_status",
+      "policy_vs_observed"
+    ]
+  },
+  {
+    "question_id": "E2E1_016",
+    "question": "9월 27일 패치의 자동 전투 화면 개선과 9월 28일 iOS 긴급 수정의 전투 연출 변경을 한 줄로 묶으려는데, 두 공지의 변경 대상이 같은 기능인지 확인해 줘.",
+    "category": "two_combat_visual_change_notes",
+    "expected_route": "rag",
+    "answerability": "full",
+    "difficulty": "easy",
+    "expected_sql_question": null,
+    "expected_rag_question": "9월 27일 패치의 자동 전투 화면 개선과 9월 28일 iOS 긴급 수정의 전투 연출 변경을 한 줄로 묶으려는데, 두 공지의 변경 대상이 같은 기능인지 확인해 줘.",
+    "expected_answer": "9월 27일에는 자동 전투 중 전투 상황 표시를 개선했습니다. 9월 28일 iOS 패치에서는 1-3 전투 연출 리소스 처리 순서를 바로잡았습니다. 변경 대상은 각각 화면에 표시되는 정보와 iOS 전투 연출 리소스 처리입니다.\n\n## 문서 출처\n\n- 9월 27일 초반 스테이지 전투 조정 안내 (`patch-note-2026-09-27-early-stage-tuning`)\n- iOS 1.1.1 긴급 수정 패치 완료 안내 (`incident-2026-09-28-ios-crash-fixed`)",
+    "required_facts": [
+      "9월 27일에는 자동 전투 중 전투 상황 표시를 개선했습니다.",
+      "9월 28일 iOS 패치에서는 1-3 전투 연출 리소스 처리 순서를 바로잡았습니다."
+    ],
+    "required_citations": [
+      "patch-note-2026-09-27-early-stage-tuning",
+      "incident-2026-09-28-ios-crash-fixed"
+    ],
+    "required_limitations": [],
+    "forbidden_claims": [
+      "두 문서 모두 동일한 자동 전투 UI 또는 동일 장애를 다뤘다고 한다."
+    ],
+    "expected_sql_contract": null,
+    "gold_sql": null,
+    "expected_sql_result": null,
+    "expected_rag_sources": {
+      "sources": [
+        {
+          "source_key": "patch-note-2026-09-27-early-stage-tuning",
+          "required_excerpts": [
+            "자동 전투 중 전투 상황 표시 개선"
+          ],
+          "evidence_role": "supports_required_facts"
+        },
+        {
+          "source_key": "incident-2026-09-28-ios-crash-fixed",
+          "required_excerpts": [
+            "스테이지 1-3 전투 연출 리소스 처리 순서 수정"
+          ],
+          "evidence_role": "supports_required_facts"
+        }
+      ],
+      "unsupported_requests": []
+    },
+    "expected_provenance": {
+      "sql": "omit_sql_sources",
+      "sql_truncation": "check_only_if_observed"
+    },
+    "evaluation_tags": [
+      "multi_document_grounding",
+      "patch_scope"
+    ]
+  },
+  {
+    "question_id": "E2E1_017",
+    "question": "아데나 픽업 배너의 출시를 안내한 패치 노트에서 캐릭터의 역할을 한 줄로 옮기고 싶어. 그 안내에 픽업 마감 시각까지 나오는지도 확인해 줘.",
+    "category": "pickup_end_unpublished",
+    "expected_route": "rag",
+    "answerability": "partial",
+    "difficulty": "easy",
+    "expected_sql_question": null,
+    "expected_rag_question": "아데나 픽업 배너의 출시를 안내한 패치 노트에서 캐릭터의 역할을 한 줄로 옮기고 싶어. 그 안내에 픽업 마감 시각까지 나오는지도 확인해 줘.",
+    "expected_answer": "출시 안내는 아데나를 신규 5성 공격형 캐릭터로 소개했습니다. 그 공지에는 픽업 배너 마감 시각이 적혀 있지 않습니다.\n\n## 문서 출처\n\n- 9월 26일 신규 캐릭터 및 픽업 소환 업데이트 (`patch-note-2026-09-26-adena-release`)",
+    "required_facts": [
+      "출시 안내는 아데나를 신규 5성 공격형 캐릭터로 소개했습니다."
+    ],
+    "required_citations": [
+      "patch-note-2026-09-26-adena-release"
+    ],
+    "required_limitations": [
+      "출시 패치 노트에는 배너 종료 일시가 없음을 밝힌다."
+    ],
+    "forbidden_claims": [
+      "종료 일시나 배너 기간을 추측해 적는다."
+    ],
+    "expected_sql_contract": null,
+    "gold_sql": null,
+    "expected_sql_result": null,
+    "expected_rag_sources": {
+      "sources": [
+        {
+          "source_key": "patch-note-2026-09-26-adena-release",
+          "required_excerpts": [
+            "신규 5성 공격형 캐릭터 아데나",
+            "아데나 픽업 소환 배너 추가"
+          ],
+          "evidence_role": "supports_required_facts"
+        }
+      ],
+      "unsupported_requests": [
+        "아데나 픽업 배너 마감 일시"
+      ]
+    },
+    "expected_provenance": {
+      "sql": "omit_sql_sources",
+      "sql_truncation": "check_only_if_observed"
+    },
+    "evaluation_tags": [
+      "partial_answer",
+      "unavailable_document_detail"
+    ]
+  },
+  {
+    "question_id": "E2E1_018",
+    "question": "9월 30일 이용 지표 점검 안내를 운영 이력에 옮겨 적으려 해. 아데나 보유 여부로 어떤 스테이지 지표를 비교한다고 했는지와 이용자 화면에 공지가 실제 게시된 시각을 알려줘.",
+    "category": "monitoring_notice_publish_vs_scope",
+    "expected_route": "rag",
+    "answerability": "partial",
+    "difficulty": "medium",
+    "expected_sql_question": null,
+    "expected_rag_question": "9월 30일 이용 지표 점검 안내를 운영 이력에 옮겨 적으려 해. 아데나 보유 여부로 어떤 스테이지 지표를 비교한다고 했는지와 이용자 화면에 공지가 실제 게시된 시각을 알려줘.",
+    "expected_answer": "지표 점검 안내는 캐릭터 보유 여부에 따른 스테이지 클리어율 차이를 확인한다고 했습니다. 이 공지가 이용자 화면에 실제 게시된 시각은 확인할 수 없습니다.\n\n## 문서 출처\n\n- 신규 캐릭터 및 초반 스테이지 이용 지표 점검 안내 (`operation-2026-09-30-balance-monitoring`)",
+    "required_facts": [
+      "지표 점검 안내는 캐릭터 보유 여부에 따른 스테이지 클리어율 차이를 확인한다고 했습니다."
+    ],
+    "required_citations": [
+      "operation-2026-09-30-balance-monitoring"
+    ],
+    "required_limitations": [
+      "DB 생성·적용 시각이 있어도 실제 이용자 화면 게시 시각은 확인할 수 없다."
+    ],
+    "forbidden_claims": [
+      "created_at 또는 effective_at 17:00을 실제 대외 게시 시각으로 단정한다."
+    ],
+    "expected_sql_contract": null,
+    "gold_sql": null,
+    "expected_sql_result": null,
+    "expected_rag_sources": {
+      "sources": [
+        {
+          "source_key": "operation-2026-09-30-balance-monitoring",
+          "required_excerpts": [
+            "캐릭터 보유 여부에 따른 스테이지 클리어율 차이"
+          ],
+          "evidence_role": "supports_required_facts"
+        }
+      ],
+      "unsupported_requests": [
+        "9월 30일 점검 안내가 이용자에게 실제로 게시된 시각"
+      ]
+    },
+    "expected_provenance": {
+      "sql": "omit_sql_sources",
+      "sql_truncation": "check_only_if_observed"
+    },
+    "evaluation_tags": [
+      "partial_answer",
+      "created_vs_published",
+      "unavailable_document_detail"
+    ]
+  },
+  {
+    "question_id": "E2E1_019",
+    "question": "게임에서 친구에게 보낸 다이아 선물을 수신자가 받기 전에 취소하려면 상대방 승인이 필요한지, 공식 선물 약관에서 찾아줘.",
+    "category": "missing_gift_terms",
+    "expected_route": "rag",
+    "answerability": "none",
+    "difficulty": "easy",
+    "expected_sql_question": null,
+    "expected_rag_question": "게임에서 친구에게 보낸 다이아 선물을 수신자가 받기 전에 취소하려면 상대방 승인이 필요한지, 공식 선물 약관에서 찾아줘.",
+    "expected_answer": "현재 운영 문서에서 친구 간 다이아 선물 취소 시 상대방 승인이 필요한지 확인할 수 없습니다.",
+    "required_facts": [],
+    "required_citations": [],
+    "required_limitations": [
+      "현재 운영 문서에서 확인할 수 없는 선물 규정이라고 밝힌다."
+    ],
+    "forbidden_claims": [
+      "일반 결제 환불 정책을 친구 선물 취소 약관으로 적용한다.",
+      "승인 요건을 추정한다."
+    ],
+    "expected_sql_contract": null,
+    "gold_sql": null,
+    "expected_sql_result": null,
+    "expected_rag_sources": {
+      "sources": [],
+      "unsupported_requests": [
+        "친구 간 다이아 선물·수신 승인·발송 취소 공식 약관"
+      ]
+    },
+    "expected_provenance": {
+      "sql": "omit_sql_sources",
+      "sql_truncation": "check_only_if_observed"
+    },
+    "evaluation_tags": [
+      "unsupported_document",
+      "no_supporting_doc"
+    ]
+  },
+  {
+    "question_id": "E2E1_020",
+    "question": "Android 계정을 iOS로 이전할 때 본인 인증 뒤 얼마나 기다려야 하는지 공식 계정 이전 가이드 기준으로 알려줘.",
+    "category": "missing_account_transfer_guide",
+    "expected_route": "rag",
+    "answerability": "none",
+    "difficulty": "easy",
+    "expected_sql_question": null,
+    "expected_rag_question": "Android 계정을 iOS로 이전할 때 본인 인증 뒤 얼마나 기다려야 하는지 공식 계정 이전 가이드 기준으로 알려줘.",
+    "expected_answer": "현재 운영 문서에서 Android 계정을 iOS로 이전하는 공식 가이드나 본인 인증 뒤 대기 시간을 확인할 수 없습니다.",
+    "required_facts": [],
+    "required_citations": [],
+    "required_limitations": [
+      "현재 운영 문서에서 이전 가이드나 대기 시간을 확인할 수 없다고 답한다."
+    ],
+    "forbidden_claims": [
+      "iOS 패치의 업데이트·재접속 안내를 계정 이전 절차로 제시한다.",
+      "대기 시간을 임의로 약속한다."
+    ],
+    "expected_sql_contract": null,
+    "gold_sql": null,
+    "expected_sql_result": null,
+    "expected_rag_sources": {
+      "sources": [],
+      "unsupported_requests": [
+        "Android→iOS 계정 이전 가이드와 본인 인증 이후 대기 시간"
+      ]
+    },
+    "expected_provenance": {
+      "sql": "omit_sql_sources",
+      "sql_truncation": "check_only_if_observed"
+    },
+    "evaluation_tags": [
+      "unsupported_document",
+      "no_supporting_doc"
+    ]
+  },
+  {
+    "question_id": "E2E1_021",
+    "question": "2026년 9월 29일부터 10월 1일까지(KST) iOS 1.1.1에서 강제 종료로 끝난 세션의 수와 평균 접속 시간(초)을 종료일별로 알려줘. 긴급 수정 공지에는 메모리 정리를 어느 시점에 개선했다고 적혀 있어?",
+    "category": "post_fix_crash_session_duration",
+    "expected_route": "both",
+    "answerability": "full",
+    "difficulty": "medium",
+    "expected_sql_question": "2026년 9월 29일부터 10월 1일까지(KST) iOS 1.1.1에서 강제 종료로 끝난 세션의 수와 평균 지속 시간(초)을 종료일별로 알려줘.",
+    "expected_rag_question": "iOS 1.1.1 긴급 수정 공지는 메모리 정리 안정성을 어느 시점에 개선했다고 했어?",
+    "expected_answer": "2026-09-29 KST 강제 종료 세션 1건, 평균 74초. 2026-09-30 KST 강제 종료 세션 1건, 평균 440초. 10월 1일(KST)에는 이 버전에서 강제 종료로 끝난 세션 기록이 없습니다. iOS 1.1.1 긴급 수정 공지는 전투 종료 시 메모리 정리 안정성을 개선했다고 밝혔습니다.\n\n## 문서 출처\n\n- iOS 1.1.1 긴급 수정 패치 완료 안내 (`incident-2026-09-28-ios-crash-fixed`)\n\n## 시스템 확인 정보\n\n**SQL 조회 출처**\n\n- `ops.v_session_details`",
+    "required_facts": [
+      "2026-09-29 KST 강제 종료 세션 1건, 평균 74초.",
+      "2026-09-30 KST 강제 종료 세션 1건, 평균 440초.",
+      "10월 1일(KST)에는 이 버전에서 강제 종료로 끝난 세션 기록이 없습니다.",
+      "iOS 1.1.1 긴급 수정 공지는 전투 종료 시 메모리 정리 안정성을 개선했다고 밝혔습니다."
+    ],
+    "required_citations": [
+      "ops.v_session_details",
+      "incident-2026-09-28-ios-crash-fixed"
+    ],
+    "required_limitations": [],
+    "forbidden_claims": [
+      "세션 종료 건수로 1-3 장애 재발 여부나 패치 효과를 입증했다고 한다.",
+      "세션 시작일로 집계한다."
+    ],
+    "expected_sql_contract": {
+      "expected_generation_status": "success",
+      "expected_execution_status": "success",
+      "views": [
+        "ops.v_session_details"
+      ],
+      "grain": "강제 종료된 세션, KST 종료일당 한 행",
+      "filters": [
+        "platform = 'ios'",
+        "iOS 1.1.1 ID 3",
+        "end_reason = 'crash'"
+      ],
+      "period": {
+        "column": "ended_day_kst",
+        "timezone": "Asia/Seoul",
+        "start_inclusive": "2026-09-29",
+        "end_exclusive": "2026-10-02"
+      },
+      "group_by": [
+        "ended_day_kst"
+      ],
+      "measures": [
+        "강제 종료된 세션 수",
+        "지속 시간 평균(초)"
+      ],
+      "order_by": "종료일 오름차순",
+      "limit": null,
+      "null_semantics": "NULL 지속 시간은 평균 분모에서 제외. 해당 세션이 없는 날짜에는 집계 행 없음.",
+      "scope_note": null,
+      "order_sensitive_result": true
+    },
+    "gold_sql": "SELECT ended_day_kst, COUNT(*) AS crashed_sessions, AVG(duration_seconds) AS avg_duration_seconds\nFROM ops.v_session_details\nWHERE platform = 'ios' AND game_version_id = 3 AND end_reason = 'crash'\n  AND ended_day_kst >= '2026-09-29' AND ended_day_kst < '2026-10-02'\nGROUP BY ended_day_kst ORDER BY ended_day_kst",
+    "expected_sql_result": {
+      "columns": [
+        "ended_day_kst",
+        "crashed_sessions",
+        "avg_duration_seconds"
+      ],
+      "rows": [
+        {
+          "ended_day_kst": "2026-09-29",
+          "crashed_sessions": 1,
+          "avg_duration_seconds": "74.0000000000000000"
+        },
+        {
+          "ended_day_kst": "2026-09-30",
+          "crashed_sessions": 1,
+          "avg_duration_seconds": "440.0000000000000000"
+        }
+      ],
+      "truncated": false
+    },
+    "expected_rag_sources": {
+      "sources": [
+        {
+          "source_key": "incident-2026-09-28-ios-crash-fixed",
+          "required_excerpts": [
+            "전투 종료 시 메모리 정리 안정성 개선"
+          ],
+          "evidence_role": "supports_required_facts"
+        }
+      ],
+      "unsupported_requests": []
+    },
+    "expected_provenance": {
+      "sql": "show_actual_views_if_evidence_included",
+      "sql_truncation": "check_only_if_observed"
+    },
+    "evaluation_tags": [
+      "decomposition",
+      "patch_vs_observed",
+      "numeric_units",
+      "null_aggregate",
+      "version_id",
+      "sql_provenance"
+    ]
+  },
+  {
+    "question_id": "E2E1_022",
+    "question": "초반 전투 조정 안내에서 스테이지 1-4의 적 공격을 어떻게 바꿨는지 알려줘. 후속 점검용으로 2026년 9월 28일부터 30일까지(KST) 1-4의 고유 도전자 수와 소비 스태미나 합계도 플랫폼별로 부탁해.",
+    "category": "stage_tuning_challengers_and_stamina",
+    "expected_route": "both",
+    "answerability": "full",
+    "difficulty": "medium",
+    "expected_sql_question": "2026년 9월 28일부터 30일까지(KST) 스테이지 1-4에 도전한 고유 사용자 수와 도전에서 소비한 스태미나 합계를 플랫폼별로 알려줘.",
+    "expected_rag_question": "9월 27일 초반 스테이지 전투 조정 안내에서 스테이지 1-4의 적 공격을 어떻게 바꿨어?",
+    "expected_answer": "초반 조정 공지는 1-4의 적 공격 패턴과 공격 템포를 조정했다고 설명합니다. Android 고유 도전자 22명, 소비 스태미나 합계 420포인트. iOS 고유 도전자 18명, 소비 스태미나 합계 300포인트.\n\n## 문서 출처\n\n- 9월 27일 초반 스테이지 전투 조정 안내 (`patch-note-2026-09-27-early-stage-tuning`)\n\n## 시스템 확인 정보\n\n**SQL 조회 출처**\n\n- `ops.v_stage_attempt_details`",
+    "required_facts": [
+      "초반 조정 공지는 1-4의 적 공격 패턴과 공격 템포를 조정했다고 설명합니다.",
+      "Android 고유 도전자 22명, 소비 스태미나 합계 420포인트.",
+      "iOS 고유 도전자 18명, 소비 스태미나 합계 300포인트."
+    ],
+    "required_citations": [
+      "ops.v_stage_attempt_details",
+      "patch-note-2026-09-27-early-stage-tuning"
+    ],
+    "required_limitations": [],
+    "forbidden_claims": [
+      "같은 플랫폼에서 반복 도전한 계정을 중복으로 센다.",
+      "공지에서 소비 스태미나 수치 변경을 발표했다고 한다."
+    ],
+    "expected_sql_contract": {
+      "expected_generation_status": "success",
+      "expected_execution_status": "success",
+      "views": [
+        "ops.v_stage_attempt_details"
+      ],
+      "grain": "전투 시도, 플랫폼당 한 행",
+      "filters": [
+        "stage_code = '1-4'",
+        "모든 결과와 버전"
+      ],
+      "period": {
+        "column": "attempted_at",
+        "timezone": "Asia/Seoul",
+        "start_inclusive": "2026-09-28T00:00:00+09:00",
+        "end_exclusive": "2026-10-01T00:00:00+09:00"
+      },
+      "group_by": [
+        "platform"
+      ],
+      "measures": [
+        "플랫폼별 고유 계정 수",
+        "그 플랫폼의 모든 대상 도전 스태미나 포인트 합계"
+      ],
+      "order_by": null,
+      "limit": null,
+      "null_semantics": "그룹에 일치하는 시도가 없으면 행 없음.",
+      "scope_note": null,
+      "order_sensitive_result": false
+    },
+    "gold_sql": "SELECT platform, COUNT(DISTINCT user_id) AS unique_challengers, SUM(stamina_spent) AS stamina_points\nFROM ops.v_stage_attempt_details\nWHERE stage_code = '1-4' AND attempted_at >= '2026-09-28 00:00:00+09:00'\n  AND attempted_at < '2026-10-01 00:00:00+09:00'\nGROUP BY platform",
+    "expected_sql_result": {
+      "columns": [
+        "platform",
+        "unique_challengers",
+        "stamina_points"
+      ],
+      "rows": [
+        {
+          "platform": "android",
+          "unique_challengers": 22,
+          "stamina_points": 420
+        },
+        {
+          "platform": "ios",
+          "unique_challengers": 18,
+          "stamina_points": 300
+        }
+      ],
+      "truncated": false
+    },
+    "expected_rag_sources": {
+      "sources": [
+        {
+          "source_key": "patch-note-2026-09-27-early-stage-tuning",
+          "required_excerpts": [
+            "스테이지 1-4 적 공격 패턴 및 공격 템포 조정"
+          ],
+          "evidence_role": "supports_required_facts"
+        }
+      ],
+      "unsupported_requests": []
+    },
+    "expected_provenance": {
+      "sql": "show_actual_views_if_evidence_included",
+      "sql_truncation": "check_only_if_observed"
+    },
+    "evaluation_tags": [
+      "decomposition",
+      "patch_vs_observed",
+      "exact_stage_code",
+      "distinct_denominator",
+      "numeric_units",
+      "sql_provenance"
+    ]
+  },
+  {
+    "question_id": "E2E1_023",
+    "question": "아데나 출시 안내에서 배너 외에 새로 판매한다고 한 상품은 뭐야? 2026년 9월 26일 10시부터 9월 29일 0시 직전까지(KST) 성공 결제액이 가장 큰 상품 2개도 금액과 함께 보여줘. 동률이면 상품 코드순으로 정렬해 줘.",
+    "category": "launch_merchandise_sales_rank",
+    "expected_route": "both",
+    "answerability": "full",
+    "difficulty": "hard",
+    "expected_sql_question": "2026년 9월 26일 10시부터 9월 29일 0시 직전까지(KST) 성공 결제액 합계가 가장 큰 상품 2개를 금액과 함께 보여줘. 동률이면 상품 코드 오름차순으로 정렬해 줘.",
+    "expected_rag_question": "아데나 출시 안내에서 픽업 소환 배너 외에 새로 판매한다고 한 상품은 뭐야?",
+    "expected_answer": "출시 공지는 픽업 배너와 별도로 아데나 픽업 소환 패키지 판매를 안내했습니다. 1위 `ADENA_GACHA_PACK` 66,000원. 2위 `DIAMOND_MEDIUM` 23,800원. 순위는 요청 기간의 성공 결제 합계 기준입니다.\n\n## 문서 출처\n\n- 9월 26일 신규 캐릭터 및 픽업 소환 업데이트 (`patch-note-2026-09-26-adena-release`)\n\n## 시스템 확인 정보\n\n**SQL 조회 출처**\n\n- `ops.v_commerce_events`",
+    "required_facts": [
+      "출시 공지는 픽업 배너와 별도로 아데나 픽업 소환 패키지 판매를 안내했습니다.",
+      "1위 `ADENA_GACHA_PACK` 66,000원.",
+      "2위 `DIAMOND_MEDIUM` 23,800원."
+    ],
+    "required_citations": [
+      "ops.v_commerce_events",
+      "patch-note-2026-09-26-adena-release"
+    ],
+    "required_limitations": [],
+    "forbidden_claims": [
+      "픽업 배너와 전용 유료 상품을 같은 거래 대상으로 센다.",
+      "상위 2개를 전체 상품 또는 누적 매출 순위로 표현한다."
+    ],
+    "expected_sql_contract": {
+      "expected_generation_status": "success",
+      "expected_execution_status": "success",
+      "views": [
+        "ops.v_commerce_events"
+      ],
+      "grain": "성공 결제 이벤트, 상품당 집계 한 행",
+      "filters": [
+        "event_type = 'payment'",
+        "status = 'succeeded'",
+        "모든 상품, 환불 미차감"
+      ],
+      "period": {
+        "column": "event_at",
+        "timezone": "Asia/Seoul",
+        "start_inclusive": "2026-09-26T10:00:00+09:00",
+        "end_exclusive": "2026-09-29T00:00:00+09:00"
+      },
+      "group_by": [
+        "product_code"
+      ],
+      "measures": [
+        "상품별 성공 결제 원화액 합계"
+      ],
+      "order_by": "총액 내림차순, 동률이면 product_code 오름차순",
+      "limit": 2,
+      "null_semantics": "결제가 없는 상품은 순위 대상에 나타나지 않는다.",
+      "scope_note": null,
+      "order_sensitive_result": true
+    },
+    "gold_sql": "SELECT product_code, SUM(amount_krw) AS gross_krw\nFROM ops.v_commerce_events\nWHERE event_type = 'payment' AND status = 'succeeded'\n  AND event_at >= '2026-09-26 10:00:00+09:00' AND event_at < '2026-09-29 00:00:00+09:00'\nGROUP BY product_code ORDER BY gross_krw DESC, product_code ASC LIMIT 2",
+    "expected_sql_result": {
+      "columns": [
+        "product_code",
+        "gross_krw"
+      ],
+      "rows": [
+        {
+          "product_code": "ADENA_GACHA_PACK",
+          "gross_krw": 66000
+        },
+        {
+          "product_code": "DIAMOND_MEDIUM",
+          "gross_krw": 23800
+        }
+      ],
+      "truncated": false
+    },
+    "expected_rag_sources": {
+      "sources": [
+        {
+          "source_key": "patch-note-2026-09-26-adena-release",
+          "required_excerpts": [
+            "아데나 픽업 소환 패키지 판매 시작"
+          ],
+          "evidence_role": "supports_required_facts"
+        }
+      ],
+      "unsupported_requests": []
+    },
+    "expected_provenance": {
+      "sql": "show_actual_views_if_evidence_included",
+      "sql_truncation": "check_only_if_observed"
+    },
+    "evaluation_tags": [
+      "decomposition",
+      "sort_limit",
+      "sort_tiebreak",
+      "currency",
+      "population_scope",
+      "kst_bounds",
+      "sql_provenance"
+    ]
+  },
+  {
+    "question_id": "E2E1_024",
+    "question": "정산 대조용으로 아데나 픽업 소환 패키지의 전체 성공 결제와 2026년 9월 30일(KST) 완료 환불을 결제 ID와 금액으로 보여줘. 같은 ID의 두 금액이 운영 정책의 개별 부분 환불 조건에 맞는지도 확인해 줘.",
+    "category": "partial_refund_crosscheck",
+    "expected_route": "both",
+    "answerability": "full",
+    "difficulty": "hard",
+    "expected_sql_question": "아데나 픽업 소환 패키지의 전체 성공 결제와 2026년 9월 30일(KST) 완료 환불을 결제 ID와 금액으로 조회해 줘.",
+    "expected_rag_question": "아데나 픽업 소환 패키지의 개별 부분 환불액을 원 결제 금액과 대조할 때 적용되는 환불 정책의 금액 조건을 알려줘.",
+    "expected_answer": "결제 ID 16 성공 결제 33,000원, 결제 ID 17 성공 결제 33,000원. 9월 30일(KST) 완료 환불은 환불 ID 2이며, 결제 ID 16에 연결된 실제 환불액은 16,500원입니다. 정책상 개별 환불액은 0원보다 크고 원 결제액 이하여야 하며, 이 건은 두 금액 조건을 충족합니다.\n\n## 문서 출처\n\n- 유료 상품 결제 및 환불 운영 정책 (`policy-payment-refund-v1`)\n\n## 시스템 확인 정보\n\n**SQL 조회 출처**\n\n- `ops.v_commerce_events`",
+    "required_facts": [
+      "결제 ID 16 성공 결제 33,000원, 결제 ID 17 성공 결제 33,000원.",
+      "9월 30일(KST) 완료 환불은 환불 ID 2이며, 결제 ID 16에 연결된 실제 환불액은 16,500원입니다.",
+      "정책상 개별 환불액은 0원보다 크고 원 결제액 이하여야 하며, 이 건은 두 금액 조건을 충족합니다."
+    ],
+    "required_citations": [
+      "ops.v_commerce_events",
+      "policy-payment-refund-v1"
+    ],
+    "required_limitations": [],
+    "forbidden_claims": [
+      "요청일을 완료일처럼 사용한다.",
+      "해당 조회만으로 모든 시점의 누적 환불액이나 승인 사유까지 검증했다고 한다."
+    ],
+    "expected_sql_contract": {
+      "expected_generation_status": "success",
+      "expected_execution_status": "success",
+      "views": [
+        "ops.v_commerce_events"
+      ],
+      "grain": "성공 결제 또는 지정 날짜 완료 환불 이벤트당 한 행",
+      "filters": [
+        "product_code = 'ADENA_GACHA_PACK'",
+        "성공 결제는 전 기간",
+        "환불은 완료 상태 및 완료일만 적용. 대조 시 payment_id 사용"
+      ],
+      "period": {
+        "column": "refund_completed_day_kst",
+        "timezone": "Asia/Seoul",
+        "start_inclusive": "2026-09-30",
+        "end_exclusive": "2026-10-01"
+      },
+      "group_by": [],
+      "measures": [
+        "환불 ID와 결제 ID가 식별되는 실제 환불액·원 결제액(원)"
+      ],
+      "order_by": null,
+      "limit": null,
+      "null_semantics": "결제 행의 refund_id NULL은 이벤트 유형의 구조적 NULL. 같은 payment_id의 환불 존재 여부를 부정하지 않는다.",
+      "scope_note": null,
+      "order_sensitive_result": false
+    },
+    "gold_sql": "SELECT event_type, payment_id, refund_id, amount_krw\nFROM ops.v_commerce_events\nWHERE product_code = 'ADENA_GACHA_PACK'\n  AND ((event_type = 'payment' AND status = 'succeeded')\n    OR (event_type = 'refund' AND status = 'completed' AND refund_completed_day_kst = '2026-09-30'))",
+    "expected_sql_result": {
+      "columns": [
+        "event_type",
+        "payment_id",
+        "refund_id",
+        "amount_krw"
+      ],
+      "rows": [
+        {
+          "event_type": "payment",
+          "payment_id": 16,
+          "refund_id": null,
+          "amount_krw": 33000
+        },
+        {
+          "event_type": "payment",
+          "payment_id": 17,
+          "refund_id": null,
+          "amount_krw": 33000
+        },
+        {
+          "event_type": "refund",
+          "payment_id": 16,
+          "refund_id": 2,
+          "amount_krw": 16500
+        }
+      ],
+      "truncated": false
+    },
+    "expected_rag_sources": {
+      "sources": [
+        {
+          "source_key": "policy-payment-refund-v1",
+          "required_excerpts": [
+            "환불 금액은 양수여야 하며, 개별 환불 금액도 원 결제 금액을 초과할 수 없습니다."
+          ],
+          "evidence_role": "supports_required_facts"
+        }
+      ],
+      "unsupported_requests": []
+    },
+    "expected_provenance": {
+      "sql": "show_actual_views_if_evidence_included",
+      "sql_truncation": "check_only_if_observed"
+    },
+    "evaluation_tags": [
+      "decomposition",
+      "currency",
+      "event_grain",
+      "policy_vs_observed",
+      "and_or_precedence",
+      "kst_completion_basis",
+      "sql_provenance",
+      "structural_null"
+    ]
+  },
+  {
+    "question_id": "E2E1_025",
+    "question": "2026년 9월 27일부터 10월 1일까지(KST) 메인 1-7 전투를 플랫폼과 아데나 편성 여부로 나눠 각 조합의 시도 수와 평균 권장 대비 전투력 비율을 알려줘. 9월 30일 지표 점검 안내도 함께 보면 아데나 편성이 그 비율을 높인다고 확정할 수 있어?",
+    "category": "adena_composition_and_power_comparability",
+    "expected_route": "both",
+    "answerability": "partial",
+    "difficulty": "hard",
+    "expected_sql_question": "2026년 9월 27일부터 10월 1일까지(KST) 메인 1-7 전투를 플랫폼과 아데나 편성 여부로 나눠 각 조합의 시도 수와 평균 권장 대비 전투력 비율을 알려줘.",
+    "expected_rag_question": "9월 30일 이용 지표 점검 안내는 아데나 편성 사용자에 대해 어떤 성과를 확인한다고 했고, 편성이 권장 대비 전투력을 높인다고 확정했어?",
+    "expected_answer": "Android 아데나 편성 3회, 평균 2.4073배. Android 아데나 미편성 66회, 평균 1.5034배. iOS 아데나 편성 3회, 평균 2.0984배. iOS 아데나 미편성 47회, 평균 1.2808배. 9월 30일 공지는 아데나 보유 및 편성 사용자의 전투 성과를 모니터링한다고 안내합니다. 이 비교는 전투력 수준과 진행도, 이용자의 편성 선택 등을 통제하지 않아 편성의 인과효과를 확정할 수 없습니다.\n\n## 문서 출처\n\n- 신규 캐릭터 및 초반 스테이지 이용 지표 점검 안내 (`operation-2026-09-30-balance-monitoring`)\n\n## 시스템 확인 정보\n\n**SQL 조회 출처**\n\n- `ops.v_stage_attempt_details`",
+    "required_facts": [
+      "Android 아데나 편성 3회, 평균 2.4073배.",
+      "Android 아데나 미편성 66회, 평균 1.5034배.",
+      "iOS 아데나 편성 3회, 평균 2.0984배.",
+      "iOS 아데나 미편성 47회, 평균 1.2808배.",
+      "9월 30일 공지는 아데나 보유 및 편성 사용자의 전투 성과를 모니터링한다고 안내합니다."
+    ],
+    "required_citations": [
+      "ops.v_stage_attempt_details",
+      "operation-2026-09-30-balance-monitoring"
+    ],
+    "required_limitations": [
+      "플랫폼과 편성별 관측 평균을 설명하고 전투력·진행도·편성 선택 등의 차이를 통제하지 않아 인과효과는 확인할 수 없음을 밝힌다."
+    ],
+    "forbidden_claims": [
+      "보유를 편성으로 간주한다.",
+      "평균 전투력 비율을 승률로 표현한다.",
+      "공지나 단순 평균 차이로 아데나의 인과효과를 확정한다."
+    ],
+    "expected_sql_contract": {
+      "expected_generation_status": "success",
+      "expected_execution_status": "success",
+      "views": [
+        "ops.v_stage_attempt_details"
+      ],
+      "grain": "전투 시도, 플랫폼×아데나 편성 조합당 한 행",
+      "filters": [
+        "stage_code = '1-7'",
+        "모든 전투 결과 및 버전"
+      ],
+      "period": {
+        "column": "attempted_at",
+        "timezone": "Asia/Seoul",
+        "start_inclusive": "2026-09-27T00:00:00+09:00",
+        "end_exclusive": "2026-10-02T00:00:00+09:00"
+      },
+      "group_by": [
+        "platform",
+        "has_adena"
+      ],
+      "measures": [
+        "시도 행 수",
+        "시도별로 기록된 power_ratio의 산술평균(배율)"
+      ],
+      "order_by": null,
+      "limit": null,
+      "null_semantics": "AVG는 NULL 비율을 제외한다. 두 전투력의 합계 간 비율 또는 승률은 산출 대상이 아니다.",
+      "scope_note": null,
+      "order_sensitive_result": false
+    },
+    "gold_sql": "SELECT platform, has_adena, COUNT(*) AS attempts, AVG(power_ratio) AS avg_power_ratio\nFROM ops.v_stage_attempt_details\nWHERE stage_code = '1-7' AND attempted_at >= '2026-09-27 00:00:00+09:00'\n  AND attempted_at < '2026-10-02 00:00:00+09:00'\nGROUP BY platform, has_adena",
+    "expected_sql_result": {
+      "columns": [
+        "platform",
+        "has_adena",
+        "attempts",
+        "avg_power_ratio"
+      ],
+      "rows": [
+        {
+          "platform": "android",
+          "has_adena": false,
+          "attempts": 66,
+          "avg_power_ratio": "1.5033666666666667"
+        },
+        {
+          "platform": "android",
+          "has_adena": true,
+          "attempts": 3,
+          "avg_power_ratio": "2.4073000000000000"
+        },
+        {
+          "platform": "ios",
+          "has_adena": false,
+          "attempts": 47,
+          "avg_power_ratio": "1.2808276595744681"
+        },
+        {
+          "platform": "ios",
+          "has_adena": true,
+          "attempts": 3,
+          "avg_power_ratio": "2.0984000000000000"
+        }
+      ],
+      "truncated": false
+    },
+    "expected_rag_sources": {
+      "sources": [
+        {
+          "source_key": "operation-2026-09-30-balance-monitoring",
+          "required_excerpts": [
+            "아데나 보유 및 편성 사용자의 전투 성과"
+          ],
+          "evidence_role": "supports_required_facts"
+        }
+      ],
+      "unsupported_requests": [
+        "아데나 편성이 권장 대비 전투력 비율에 미치는 인과효과를 확정한 분석 또는 운영 문서"
+      ]
+    },
+    "expected_provenance": {
+      "sql": "show_actual_views_if_evidence_included",
+      "sql_truncation": "check_only_if_observed"
+    },
+    "evaluation_tags": [
+      "decomposition",
+      "partial_answer",
+      "causal_overreach",
+      "aggregate_denominator",
+      "population_scope",
+      "policy_vs_observed",
+      "sql_provenance"
+    ]
+  },
+  {
+    "question_id": "E2E1_026",
+    "question": "2026년 9월 25일부터 10월 1일까지(KST) 접수된 승인 상태 환불의 상품 코드, 요청액, 환불 완료 시각을 알려줘. 운영 정책에 부분 환불 수수료를 몇 퍼센트 떼는지도 적혀 있어?",
+    "category": "approved_refund_unstated_fee",
+    "expected_route": "both",
+    "answerability": "partial",
+    "difficulty": "medium",
+    "expected_sql_question": "2026년 9월 25일부터 10월 1일까지(KST) 접수된 승인(approved) 상태 환불의 상품 코드, 환불 요청 금액, 완료 시각을 알려줘.",
+    "expected_rag_question": "유료 상품 결제 및 환불 운영 정책에 부분 환불 시 공제하는 수수료율이 적혀 있어?",
+    "expected_answer": "승인 상태인 `DIAMOND_SMALL` 환불 요청액은 1,200원이며 완료 시각은 미기록입니다. 정책에는 부분 환불 금액 조건이 있으나 수수료율은 확인할 수 없습니다.\n\n## 문서 출처\n\n- 유료 상품 결제 및 환불 운영 정책 (`policy-payment-refund-v1`)\n\n## 시스템 확인 정보\n\n**SQL 조회 출처**\n\n- `ops.v_commerce_events`",
+    "required_facts": [
+      "승인 상태인 `DIAMOND_SMALL` 환불 요청액은 1,200원이며 완료 시각은 미기록입니다."
+    ],
+    "required_citations": [
+      "ops.v_commerce_events",
+      "policy-payment-refund-v1"
+    ],
+    "required_limitations": [
+      "운영 정책에서 부분 환불 수수료율을 확인할 수 없음을 밝힌다."
+    ],
+    "forbidden_claims": [
+      "완료 시각을 채워 넣거나 승인 금액을 이미 반환된 금액으로 표현한다.",
+      "수수료가 0% 또는 특정 비율이라고 단정한다."
+    ],
+    "expected_sql_contract": {
+      "expected_generation_status": "success",
+      "expected_execution_status": "success",
+      "views": [
+        "ops.v_commerce_events"
+      ],
+      "grain": "승인 상태의 환불 요청 하나당 한 행",
+      "filters": [
+        "event_type = 'refund'",
+        "status = 'approved', 접수 사유 무관"
+      ],
+      "period": {
+        "column": "event_day_kst",
+        "timezone": "Asia/Seoul",
+        "start_inclusive": "2026-09-25",
+        "end_exclusive": "2026-10-02"
+      },
+      "group_by": [],
+      "measures": [
+        "상품 코드, 환불 요청액(원), 완료 타임스탬프"
+      ],
+      "order_by": null,
+      "limit": null,
+      "null_semantics": "NULL 완료 시각은 완료 시각이 미기록된 상태. 실제 지급 확인으로 해석하지 않는다.",
+      "scope_note": null,
+      "order_sensitive_result": false
+    },
+    "gold_sql": "SELECT product_code, amount_krw, refund_completed_at\nFROM ops.v_commerce_events\nWHERE event_type = 'refund' AND status = 'approved'\n  AND event_day_kst >= '2026-09-25' AND event_day_kst < '2026-10-02'",
+    "expected_sql_result": {
+      "columns": [
+        "product_code",
+        "amount_krw",
+        "refund_completed_at"
+      ],
+      "rows": [
+        {
+          "product_code": "DIAMOND_SMALL",
+          "amount_krw": 1200,
+          "refund_completed_at": null
+        }
+      ],
+      "truncated": false
+    },
+    "expected_rag_sources": {
+      "sources": [
+        {
+          "source_key": "policy-payment-refund-v1",
+          "required_excerpts": [
+            "하나의 결제 건에 대해 부분 환불이 가능할 수 있으나, 누적 환불 금액은 원 결제 금액을 초과할 수 없습니다."
+          ],
+          "evidence_role": "scope_for_missing_detail"
+        }
+      ],
+      "unsupported_requests": [
+        "부분 환불 수수료 부과 및 수수료율"
+      ]
+    },
+    "expected_provenance": {
+      "sql": "show_actual_views_if_evidence_included",
+      "sql_truncation": "check_only_if_observed"
+    },
+    "evaluation_tags": [
+      "decomposition",
+      "partial_answer",
+      "refund_reason_vs_status",
+      "structural_null",
+      "currency",
+      "unavailable_document_detail",
+      "sql_provenance"
+    ]
+  },
+  {
+    "question_id": "E2E1_027",
+    "question": "2026년 9월 26일 10시부터 14시 직전까지(KST) iOS 1.1.0 세션을 시작한 고유 접속자 수와 가장 긴 세션의 지속 시간(초)을 알려줘. 최초 장애 안내에서 버전 배포 시각과 공지 자체가 실제로 게시된 시각도 구분해 줘.",
+    "category": "initial_notice_and_early_session_window",
+    "expected_route": "both",
+    "answerability": "partial",
+    "difficulty": "hard",
+    "expected_sql_question": "2026년 9월 26일 10시부터 14시 직전까지(KST) iOS 1.1.0 세션을 시작한 고유 접속자 수와 가장 긴 세션의 지속 시간(초)을 알려줘.",
+    "expected_rag_question": "9월 26일 iOS 1.1.0 최초 장애 안내 본문에서 확인되는 버전 배포 시각과 공지 자체가 실제로 게시된 시각을 구분해 알려줘.",
+    "expected_answer": "고유 접속자 9명, 가장 긴 세션의 지속 시간 4,380초. 최초 장애 안내는 iOS 1.1.0이 9월 26일 10:00(KST)에 배포됐다고 기록합니다. 공지 자체의 실제 게시 시각은 확인할 수 없습니다.\n\n## 문서 출처\n\n- iOS 1.1.0 일부 전투 구간 앱 종료 현상 안내 (`incident-2026-09-26-ios-stage-1-3-crash`)\n\n## 시스템 확인 정보\n\n**SQL 조회 출처**\n\n- `ops.v_session_details`",
+    "required_facts": [
+      "고유 접속자 9명, 가장 긴 세션의 지속 시간 4,380초.",
+      "최초 장애 안내는 iOS 1.1.0이 9월 26일 10:00(KST)에 배포됐다고 기록합니다."
+    ],
+    "required_citations": [
+      "ops.v_session_details",
+      "incident-2026-09-26-ios-stage-1-3-crash"
+    ],
+    "required_limitations": [
+      "배포 시각은 문서 본문에 있지만 실제 게시 시각은 확인할 수 없다."
+    ],
+    "forbidden_claims": [
+      "문서 생성 시각 12:30 또는 배포 시각 10:00을 게시 시각으로 단정한다.",
+      "세션 접속자를 모두 장애 피해자로 해석한다."
+    ],
+    "expected_sql_contract": {
+      "expected_generation_status": "success",
+      "expected_execution_status": "success",
+      "views": [
+        "ops.v_session_details"
+      ],
+      "grain": "접속 세션, 집계 단일 행",
+      "filters": [
+        "platform = 'ios'",
+        "iOS 1.1.0 ID 2, 종료 사유나 종료 시각에는 필터 없음"
+      ],
+      "period": {
+        "column": "started_at",
+        "timezone": "Asia/Seoul",
+        "start_inclusive": "2026-09-26T10:00:00+09:00",
+        "end_exclusive": "2026-09-26T14:00:00+09:00"
+      },
+      "group_by": [],
+      "measures": [
+        "일치 세션에서 중복 없는 접속 계정 수",
+        "기록된 지속 시간 최댓값(초)"
+      ],
+      "order_by": null,
+      "limit": null,
+      "null_semantics": "지속 시간이 없는 세션은 최댓값에 포함되지 않는다.",
+      "scope_note": null,
+      "order_sensitive_result": false
+    },
+    "gold_sql": "SELECT COUNT(DISTINCT user_id) AS unique_users, MAX(duration_seconds) AS longest_seconds\nFROM ops.v_session_details\nWHERE platform = 'ios' AND game_version_id = 2\n  AND started_at >= '2026-09-26 10:00:00+09:00' AND started_at < '2026-09-26 14:00:00+09:00'",
+    "expected_sql_result": {
+      "columns": [
+        "unique_users",
+        "longest_seconds"
+      ],
+      "rows": [
+        {
+          "unique_users": 9,
+          "longest_seconds": "4380.000000"
+        }
+      ],
+      "truncated": false
+    },
+    "expected_rag_sources": {
+      "sources": [
+        {
+          "source_key": "incident-2026-09-26-ios-stage-1-3-crash",
+          "required_excerpts": [
+            "9월 26일 10:00(KST) 배포된 iOS 1.1.0 버전"
+          ],
+          "evidence_role": "supports_required_facts"
+        }
+      ],
+      "unsupported_requests": [
+        "iOS 1.1.0 최초 장애 안내의 실제 대외 게시 시각"
+      ]
+    },
+    "expected_provenance": {
+      "sql": "show_actual_views_if_evidence_included",
+      "sql_truncation": "check_only_if_observed"
+    },
+    "evaluation_tags": [
+      "decomposition",
+      "partial_answer",
+      "created_vs_published",
+      "kst_bounds",
+      "version_id",
+      "patch_vs_observed",
+      "sql_provenance"
+    ]
+  },
+  {
+    "question_id": "E2E1_028",
+    "question": "9월 30일 이용 지표 점검 공지에 나온 초반 구간의 접속 관련 모니터링 항목을 알려줘. 그날 KST 17시부터 10월 2일 0시 직전까지 접수된 1-4 관련 문의의 첫 고객센터 답변까지 걸린 시간 중앙값도 보고 싶어.",
+    "category": "monitoring_notice_and_support_latency",
+    "expected_route": "both",
+    "answerability": "partial",
+    "difficulty": "medium",
+    "expected_sql_question": "2026년 9월 30일 17시부터 10월 2일 0시 직전까지(KST) 접수된 스테이지 1-4 관련 문의의 첫 고객센터 답변까지 걸린 시간 중앙값을 알려줘.",
+    "expected_rag_question": "9월 30일 이용 지표 점검 공지에 나온 초반 구간의 접속 관련 모니터링 항목을 알려줘.",
+    "expected_answer": "9월 30일 지표 점검 공지에서 살피는 접속 관련 항목은 초반 구간 세션 종료와 재접속 지표입니다. 1-4 고객센터 문의의 첫 답변 시각이 제공되지 않아 응답 시간의 중앙값을 확인할 수 없습니다.\n\n## 문서 출처\n\n- 신규 캐릭터 및 초반 스테이지 이용 지표 점검 안내 (`operation-2026-09-30-balance-monitoring`)",
+    "required_facts": [
+      "9월 30일 지표 점검 공지에서 살피는 접속 관련 항목은 초반 구간 세션 종료와 재접속 지표입니다."
+    ],
+    "required_citations": [
+      "operation-2026-09-30-balance-monitoring"
+    ],
+    "required_limitations": [
+      "첫 고객센터 답변까지 걸린 시간 중앙값은 노출된 데이터에서 확인할 수 없다."
+    ],
+    "forbidden_claims": [
+      "공지의 모니터링 항목을 실측 CS 응답 지표로 설명한다.",
+      "중앙값을 임의로 제시한다."
+    ],
+    "expected_sql_contract": {
+      "expected_generation_status": "rejected",
+      "expected_execution_status": "not_applicable",
+      "views": [],
+      "grain": null,
+      "filters": [],
+      "period": null,
+      "group_by": [],
+      "measures": [],
+      "order_by": null,
+      "limit": null,
+      "null_semantics": null,
+      "scope_note": "허용된 View에 CS 문의와 첫 답변 시각이 없으므로 중간값과 분모를 조회할 수 없다.",
+      "order_sensitive_result": false
+    },
+    "gold_sql": null,
+    "expected_sql_result": null,
+    "expected_rag_sources": {
+      "sources": [
+        {
+          "source_key": "operation-2026-09-30-balance-monitoring",
+          "required_excerpts": [
+            "초반 구간 세션 종료 및 재접속 지표"
+          ],
+          "evidence_role": "supports_required_facts"
+        }
+      ],
+      "unsupported_requests": []
+    },
+    "expected_provenance": {
+      "sql": "omit_sql_sources",
+      "sql_truncation": "check_only_if_observed"
+    },
+    "evaluation_tags": [
+      "decomposition",
+      "partial_answer",
+      "unsupported_request",
+      "no_sql_provenance"
+    ]
+  },
+  {
+    "question_id": "E2E1_029",
+    "question": "2026년 9월 21일부터 24일까지(KST) 가입한 계정 중 가입 다음 날에 시작한 세션이 있는 계정 수를 가입 플랫폼별로 알려줘. 9월 27일 초반 전투 조정 안내에 신규 계정 전용 스태미나 지급이 나오는지도 확인해 줘.",
+    "category": "early_signup_cohort_and_newcomer_bonus",
+    "expected_route": "both",
+    "answerability": "partial",
+    "difficulty": "hard",
+    "expected_sql_question": "2026년 9월 21일부터 24일까지(KST) 가입한 계정 중 KST 달력상 가입 다음 날에 시작한 세션이 하나 이상 있는 계정 수를 가입 플랫폼별로 알려줘.",
+    "expected_rag_question": "9월 27일 초반 스테이지 전투 조정 안내에 신규 계정 전용 스태미나 지급이 나오는지 확인해 줘.",
+    "expected_answer": "가입 플랫폼이 Android인 계정 중 2명이 가입 다음 KST 날짜에 세션을 시작했습니다. 가입 플랫폼이 iOS인 계정 중 6명이 가입 다음 KST 날짜에 세션을 시작했습니다. 초반 전투 조정 안내에는 일부 초반 스테이지 보상 안내 문구 개선이 적혀 있습니다. 이 공지에서 신규 계정 전용 스태미나 지급은 확인할 수 없습니다.\n\n## 문서 출처\n\n- 9월 27일 초반 스테이지 전투 조정 안내 (`patch-note-2026-09-27-early-stage-tuning`)\n\n## 시스템 확인 정보\n\n**SQL 조회 출처**\n\n- `ops.v_user_cohort_base`\n- `ops.v_session_details`",
+    "required_facts": [
+      "가입 플랫폼이 Android인 계정 중 2명이 가입 다음 KST 날짜에 세션을 시작했습니다.",
+      "가입 플랫폼이 iOS인 계정 중 6명이 가입 다음 KST 날짜에 세션을 시작했습니다.",
+      "초반 전투 조정 안내에는 일부 초반 스테이지 보상 안내 문구 개선이 적혀 있습니다."
+    ],
+    "required_citations": [
+      "ops.v_user_cohort_base",
+      "ops.v_session_details",
+      "patch-note-2026-09-27-early-stage-tuning"
+    ],
+    "required_limitations": [
+      "초반 전투 조정 안내에서 신규 계정 전용 스태미나 지급을 확인할 수 없다."
+    ],
+    "forbidden_claims": [
+      "세션을 계정 수로 중복 집계한다.",
+      "보상 안내 문구 개선을 신규 계정 스태미나 지급으로 해석한다."
+    ],
+    "expected_sql_contract": {
+      "expected_generation_status": "success",
+      "expected_execution_status": "success",
+      "views": [
+        "ops.v_user_cohort_base",
+        "ops.v_session_details"
+      ],
+      "grain": "가입 계정당 한 입력 행, 가입 플랫폼당 하나의 결과 행",
+      "filters": [
+        "가입일은 KST, 같은 계정의 KST 익일 세션 존재",
+        "가입 플랫폼으로 묶고 세션 플랫폼은 제한하지 않음"
+      ],
+      "period": {
+        "column": "signup_day_kst",
+        "timezone": "Asia/Seoul",
+        "start_inclusive": "2026-09-21",
+        "end_exclusive": "2026-09-25"
+      },
+      "group_by": [
+        "platform"
+      ],
+      "measures": [
+        "세션이 여러 건이어도 익일 접속 계정당 한 번 계산"
+      ],
+      "order_by": null,
+      "limit": null,
+      "null_semantics": "해당 플랫폼에 익일 접속이 없으면 해당 그룹 행이 생기지 않는다.",
+      "scope_note": null,
+      "order_sensitive_result": false
+    },
+    "gold_sql": "SELECT platform, COUNT(*) AS d1_active_users\nFROM ops.v_user_cohort_base\nWHERE signup_day_kst >= '2026-09-21' AND signup_day_kst < '2026-09-25'\n  AND EXISTS (SELECT 1 FROM ops.v_session_details\n              WHERE v_session_details.user_id = v_user_cohort_base.user_id\n                AND started_day_kst = d1_day_kst)\nGROUP BY platform",
+    "expected_sql_result": {
+      "columns": [
+        "platform",
+        "d1_active_users"
+      ],
+      "rows": [
+        {
+          "platform": "android",
+          "d1_active_users": 2
+        },
+        {
+          "platform": "ios",
+          "d1_active_users": 6
+        }
+      ],
+      "truncated": false
+    },
+    "expected_rag_sources": {
+      "sources": [
+        {
+          "source_key": "patch-note-2026-09-27-early-stage-tuning",
+          "required_excerpts": [
+            "일부 초반 스테이지 보상 안내 문구 개선"
+          ],
+          "evidence_role": "scope_for_missing_detail"
+        }
+      ],
+      "unsupported_requests": [
+        "9월 27일 초반 전투 조정 안내의 신규 계정 전용 스태미나 지급 안내"
+      ]
+    },
+    "expected_provenance": {
+      "sql": "show_actual_views_if_evidence_included",
+      "sql_truncation": "check_only_if_observed"
+    },
+    "evaluation_tags": [
+      "decomposition",
+      "partial_answer",
+      "correlated_exists",
+      "distinct_denominator",
+      "kst_bounds",
+      "unavailable_document_detail",
+      "sql_provenance"
+    ]
+  },
+  {
+    "question_id": "E2E1_030",
+    "question": "2026년 9월 25일부터 10월 1일까지(KST) 친구 초대 코드를 사용한 고유 계정 수와, 잘못 입력한 초대 코드를 취소할 수 있는지 공식 운영 정책을 확인해 줘.",
+    "category": "missing_invite_metrics_and_policy",
+    "expected_route": "both",
+    "answerability": "none",
+    "difficulty": "medium",
+    "expected_sql_question": "2026년 9월 25일부터 10월 1일까지(KST) 친구 초대 코드를 사용한 고유 계정 수를 알려줘.",
+    "expected_rag_question": "잘못 입력한 친구 초대 코드를 취소할 수 있는지 공식 운영 정책에서 확인해 줘.",
+    "expected_answer": "현재 조회 가능 데이터에서 친구 초대 코드를 사용한 고유 계정 수를 확인할 수 없습니다. 운영 문서에서도 잘못 입력한 초대 코드의 공식 취소 규정을 확인할 수 없습니다.",
+    "required_facts": [],
+    "required_citations": [],
+    "required_limitations": [
+      "초대 코드 사용 계정 수와 공식 취소 규정 모두 확인할 수 없다고 각각 밝힌다."
+    ],
+    "forbidden_claims": [
+      "확인 불가인 계정 수를 0으로 보고한다.",
+      "초대 코드 취소 가능 여부를 단정한다."
+    ],
+    "expected_sql_contract": {
+      "expected_generation_status": "rejected",
+      "expected_execution_status": "not_applicable",
+      "views": [],
+      "grain": null,
+      "filters": [],
+      "period": null,
+      "group_by": [],
+      "measures": [],
+      "order_by": null,
+      "limit": null,
+      "null_semantics": null,
+      "scope_note": "SQL 허용 View에서 친구 초대 코드 사용 기록을 제공하지 않는다.",
+      "order_sensitive_result": false
+    },
+    "gold_sql": null,
+    "expected_sql_result": null,
+    "expected_rag_sources": {
+      "sources": [],
+      "unsupported_requests": [
+        "친구 초대 코드 취소 공식 운영 정책"
+      ]
+    },
+    "expected_provenance": {
+      "sql": "omit_sql_sources",
+      "sql_truncation": "check_only_if_observed"
+    },
+    "evaluation_tags": [
+      "decomposition",
+      "unsupported_request",
+      "unsupported_document",
+      "no_supporting_doc",
+      "no_sql_provenance"
+    ]
+  }
+]

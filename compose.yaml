@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:16.14
+    # A failed first-time seed must stay failed for inspection.
+    restart: "no"
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in your private environment}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in your private environment}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your private environment}
+      TZ: Asia/Seoul
+
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+      # 최초 데이터베이스 생성 시 번호 순서대로 자동 실행
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./db/seed_master_data.sql:/docker-entrypoint-initdb.d/02-seed-master-data.sql:ro
+      - ./db/seed_scenarios.sql:/docker-entrypoint-initdb.d/03-seed-scenarios.sql:ro
+
+    command:
+      - postgres
+      - -c
+      - timezone=Asia/Seoul
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  postgres_data:

@@ -1,0 +1,53 @@
+# Local credentials and environment
+.env
+.env.*
+!.env.example
+.envrc
+.pgpass
+.pgpass.*
+*.pem
+*.key
+
+# Dependencies, builds and caches
+/.venv/
+/gameops/
+/gameops_py39_backup/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+/frontend/node_modules/
+/frontend/dist/
+/frontend/coverage/
+/frontend/test-results/
+/frontend/playwright-report/
+
+# Local service output, generated datasets and database backups
+/.gameops-local/
+/data/generated/
+/db/dumps/
+*.log
+*.log.*
+*.dump
+*.backup
+*.sql.gz
+
+# Model files and project-local model caches
+/.ollama/
+/.cache/
+*.gguf
+*.safetensors
+*.ggml
+*.pt
+*.pth
+*.onnx
+
+# Historical scratch copies and local tooling
+/reports/**/.before/
+*.tmp
+*.swp
+.ipynb_checkpoints/
+.DS_Store
+.vscode/
+.idea/
